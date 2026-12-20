@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "castorice_scythe:item/castorice_scythe_3d"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "castorice_scythe:item/castorice_scythe_thanatos_gui_icon"
+    }
+  }
+}

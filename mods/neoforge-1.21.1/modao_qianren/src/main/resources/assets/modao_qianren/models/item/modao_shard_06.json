@@ -1,0 +1,13 @@
+{
+  "loader": "neoforge:obj",
+  "model": "modao_qianren:models/item/modao_shard_06.obj",
+  "render_type": "minecraft:translucent",
+  "automatic_culling": false,
+  "shade_quads": false,
+  "flip_v": false,
+  "emissive_ambient": true,
+  "textures": {
+    "1": "modao_qianren:item/modao_blade",
+    "particle": "modao_qianren:item/modao_blade"
+  }
+}

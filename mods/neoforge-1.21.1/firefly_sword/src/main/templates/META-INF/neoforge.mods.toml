@@ -1,0 +1,42 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Firefly Sword (流萤·春日手信 光剑)"
+logoFile="assets/firefly_sword/icon.png"
+authors="${mod_authors}"
+description='''Adds Firefly's Spring Missive luminous frosted energy sword (流萤·春日手信 光剑) with custom high-FPS fast/slow animations, 1st-person hand grip, 3rd-person two-handed IK & full-body choreography, plus full optional SlashBlade: Resharped integration (native Named Blade with SAM scabbard, custom SA "Dying Star Overload", and two custom SEs "Complete Combustion" & "Scorched Earth Resonance") and Yes Steve Model (YSM) compatibility.'''
+
+[[mixins]]
+config="firefly_sword.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="slashblade"
+    type="optional"
+    versionRange="[2.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="yes_steve_model"
+    type="optional"
+    versionRange="[2.0,)"
+    ordering="AFTER"
+    side="CLIENT"

@@ -1,0 +1,98 @@
+{
+  "project_id": "683b4ac9-1774-a3cb-0ed9-45d79afe8af3",
+  "width": 768,
+  "height": 768,
+  "pose_label": "graybox_v1",
+  "views": [
+    {
+      "name": "front",
+      "position": [
+        8,
+        9,
+        55
+      ],
+      "target": [
+        8,
+        9,
+        8
+      ],
+      "projection": "orthographic",
+      "zoom": 0.72
+    },
+    {
+      "name": "back",
+      "position": [
+        8,
+        9,
+        -39
+      ],
+      "target": [
+        8,
+        9,
+        8
+      ],
+      "projection": "orthographic",
+      "zoom": 0.72
+    },
+    {
+      "name": "side",
+      "position": [
+        55,
+        9,
+        8
+      ],
+      "target": [
+        8,
+        9,
+        8
+      ],
+      "projection": "orthographic",
+      "zoom": 0.72
+    },
+    {
+      "name": "oblique",
+      "position": [
+        36,
+        18,
+        46
+      ],
+      "target": [
+        8,
+        9,
+        8
+      ],
+      "projection": "perspective",
+      "fov": 44
+    },
+    {
+      "name": "hilt_front",
+      "position": [
+        8,
+        -1,
+        34
+      ],
+      "target": [
+        8,
+        -1,
+        8
+      ],
+      "projection": "orthographic",
+      "zoom": 1.35
+    },
+    {
+      "name": "hilt_oblique",
+      "position": [
+        22,
+        5,
+        25
+      ],
+      "target": [
+        8,
+        -1,
+        8
+      ],
+      "projection": "perspective",
+      "fov": 40
+    }
+  ]
+}

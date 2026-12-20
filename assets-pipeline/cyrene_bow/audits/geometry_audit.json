@@ -1,0 +1,416 @@
+{
+  "total_bow_parts": 38,
+  "total_bow_vertices": 2112,
+  "total_bow_triangles": 4072,
+  "channels": {
+    "body": {
+      "parts": 11,
+      "vertices": 826,
+      "triangles": 1608
+    },
+    "wings": {
+      "parts": 12,
+      "vertices": 680,
+      "triangles": 1312
+    },
+    "prism": {
+      "parts": 12,
+      "vertices": 568,
+      "triangles": 1088
+    },
+    "string": {
+      "parts": 3,
+      "vertices": 38,
+      "triangles": 64
+    },
+    "arrow_normal": {
+      "parts": 5,
+      "vertices": 66,
+      "triangles": 112
+    },
+    "arrow_star": {
+      "parts": 7,
+      "vertices": 74,
+      "triangles": 120
+    }
+  },
+  "bounds_mc_blocks": {
+    "min": [
+      0.45778,
+      -0.39444,
+      0.18889
+    ],
+    "max": [
+      0.54222,
+      1.57222,
+      0.80278
+    ],
+    "size": [
+      0.08444,
+      1.96667,
+      0.61389
+    ]
+  },
+  "nock_anchors_mc": {
+    "top": [
+      0.5,
+      1.0,
+      0.68333
+    ],
+    "mid": [
+      0.5,
+      0.48889,
+      0.68333
+    ],
+    "bot": [
+      0.5,
+      -0.11667,
+      0.68333
+    ]
+  },
+  "manifold_verified": true,
+  "parts": {
+    "Curved grip": {
+      "channel": "body",
+      "group": "01_Riser_And_Grip",
+      "material": "grip",
+      "vertices": 106,
+      "triangles": 208,
+      "volume": 0.00041042,
+      "min_tri_area": 4.6039e-05
+    },
+    "Infinity loop rib": {
+      "channel": "prism",
+      "group": "01_Riser_And_Grip",
+      "material": "filigree",
+      "vertices": 74,
+      "triangles": 144,
+      "volume": 5.3e-05,
+      "min_tri_area": 2.11805e-05
+    },
+    "Infinity loop rib R": {
+      "channel": "prism",
+      "group": "01_Riser_And_Grip",
+      "material": "filigree",
+      "vertices": 74,
+      "triangles": 144,
+      "volume": 5.3e-05,
+      "min_tri_area": 2.11805e-05
+    },
+    "Upper riser arch": {
+      "channel": "body",
+      "group": "01_Riser_And_Grip",
+      "material": "riser_core",
+      "vertices": 90,
+      "triangles": 176,
+      "volume": 0.00058046,
+      "min_tri_area": 6.58546e-05
+    },
+    "Upper riser talon": {
+      "channel": "body",
+      "group": "01_Riser_And_Grip",
+      "material": "trim_violet",
+      "vertices": 30,
+      "triangles": 56,
+      "volume": 4.067e-05,
+      "min_tri_area": 5.75943e-05
+    },
+    "Grip star jewel": {
+      "channel": "prism",
+      "group": "01_Riser_And_Grip",
+      "material": "star_jewel",
+      "vertices": 10,
+      "triangles": 16,
+      "volume": 8.28e-06,
+      "min_tri_area": 0.0002025076
+    },
+    "Grip star jewel R": {
+      "channel": "prism",
+      "group": "01_Riser_And_Grip",
+      "material": "star_jewel",
+      "vertices": 10,
+      "triangles": 16,
+      "volume": 8.28e-06,
+      "min_tri_area": 0.0002025076
+    },
+    "Lower riser wrap": {
+      "channel": "body",
+      "group": "01_Riser_And_Grip",
+      "material": "riser_core",
+      "vertices": 74,
+      "triangles": 144,
+      "volume": 0.00058158,
+      "min_tri_area": 6.83865e-05
+    },
+    "Upper main spine": {
+      "channel": "body",
+      "group": "02_Upper_Spine_Filigree",
+      "material": "spine_upper",
+      "vertices": 154,
+      "triangles": 304,
+      "volume": 0.00204364,
+      "min_tri_area": 2.32146e-05
+    },
+    "Upper openwork arch": {
+      "channel": "body",
+      "group": "02_Upper_Spine_Filigree",
+      "material": "filigree",
+      "vertices": 106,
+      "triangles": 208,
+      "volume": 0.00032693,
+      "min_tri_area": 2.42303e-05
+    },
+    "Upper filigree rib 1": {
+      "channel": "body",
+      "group": "02_Upper_Spine_Filigree",
+      "material": "filigree",
+      "vertices": 18,
+      "triangles": 32,
+      "volume": 7.44e-06,
+      "min_tri_area": 3.98405e-05
+    },
+    "Upper filigree rib 2": {
+      "channel": "body",
+      "group": "02_Upper_Spine_Filigree",
+      "material": "filigree",
+      "vertices": 18,
+      "triangles": 32,
+      "volume": 1.062e-05,
+      "min_tri_area": 5.4288e-05
+    },
+    "Upper filigree rib 3": {
+      "channel": "body",
+      "group": "02_Upper_Spine_Filigree",
+      "material": "filigree",
+      "vertices": 18,
+      "triangles": 32,
+      "volume": 1.309e-05,
+      "min_tri_area": 7.72684e-05
+    },
+    "Upper nock star": {
+      "channel": "prism",
+      "group": "02_Upper_Spine_Filigree",
+      "material": "star_jewel",
+      "vertices": 10,
+      "triangles": 16,
+      "volume": 6.87e-06,
+      "min_tri_area": 0.0001793716
+    },
+    "Lower main spine": {
+      "channel": "body",
+      "group": "03_Lower_Spine_Filigree",
+      "material": "spine_lower",
+      "vertices": 138,
+      "triangles": 272,
+      "volume": 0.00096027,
+      "min_tri_area": 2.36046e-05
+    },
+    "Lower openwork rib": {
+      "channel": "body",
+      "group": "03_Lower_Spine_Filigree",
+      "material": "filigree",
+      "vertices": 74,
+      "triangles": 144,
+      "volume": 0.0001335,
+      "min_tri_area": 3.25726e-05
+    },
+    "Lower nock star": {
+      "channel": "prism",
+      "group": "03_Lower_Spine_Filigree",
+      "material": "star_jewel",
+      "vertices": 10,
+      "triangles": 16,
+      "volume": 5.35e-06,
+      "min_tri_area": 0.0001505732
+    },
+    "Upper cyan crest": {
+      "channel": "prism",
+      "group": "04_Upper_Crystal_Wings",
+      "material": "cyan_crest",
+      "vertices": 90,
+      "triangles": 176,
+      "volume": 0.00110712,
+      "min_tri_area": 2.82987e-05
+    },
+    "Upper sapphire plume A": {
+      "channel": "wings",
+      "group": "04_Upper_Crystal_Wings",
+      "material": "sapphire_plume",
+      "vertices": 58,
+      "triangles": 112,
+      "volume": 0.00035506,
+      "min_tri_area": 8.56734e-05
+    },
+    "Upper sapphire plume B": {
+      "channel": "wings",
+      "group": "04_Upper_Crystal_Wings",
+      "material": "sapphire_plume",
+      "vertices": 58,
+      "triangles": 112,
+      "volume": 0.00021368,
+      "min_tri_area": 3.92527e-05
+    },
+    "Upper ice tip feather": {
+      "channel": "wings",
+      "group": "04_Upper_Crystal_Wings",
+      "material": "cyan_crest",
+      "vertices": 42,
+      "triangles": 80,
+      "volume": 7.341e-05,
+      "min_tri_area": 7.21442e-05
+    },
+    "Shoulder wing tall": {
+      "channel": "wings",
+      "group": "05_Mid_Upper_Wings",
+      "material": "violet_wing",
+      "vertices": 74,
+      "triangles": 144,
+      "volume": 0.00097832,
+      "min_tri_area": 5.99246e-05
+    },
+    "Front beak wing": {
+      "channel": "wings",
+      "group": "05_Mid_Upper_Wings",
+      "material": "violet_wing",
+      "vertices": 74,
+      "triangles": 144,
+      "volume": 0.00092016,
+      "min_tri_area": 0.0001133741
+    },
+    "Upper collar prism relief": {
+      "channel": "prism",
+      "group": "05_Mid_Upper_Wings",
+      "material": "prism_collar",
+      "vertices": 58,
+      "triangles": 112,
+      "volume": 0.00031597,
+      "min_tri_area": 7.26154e-05
+    },
+    "Upper collar prism relief R": {
+      "channel": "prism",
+      "group": "05_Mid_Upper_Wings",
+      "material": "prism_collar",
+      "vertices": 58,
+      "triangles": 112,
+      "volume": 0.00031597,
+      "min_tri_area": 7.26154e-05
+    },
+    "Inner upper wing A": {
+      "channel": "wings",
+      "group": "05_Mid_Upper_Wings",
+      "material": "rose_plume",
+      "vertices": 58,
+      "triangles": 112,
+      "volume": 0.00037545,
+      "min_tri_area": 0.0001069309
+    },
+    "Inner upper wing B": {
+      "channel": "wings",
+      "group": "05_Mid_Upper_Wings",
+      "material": "violet_wing",
+      "vertices": 42,
+      "triangles": 80,
+      "volume": 0.00019108,
+      "min_tri_area": 0.0001540022
+    },
+    "Lower collar crest L": {
+      "channel": "wings",
+      "group": "06_Lower_Wings_And_Tail",
+      "material": "rose_plume",
+      "vertices": 42,
+      "triangles": 80,
+      "volume": 9.219e-05,
+      "min_tri_area": 2.44077e-05
+    },
+    "Lower rainbow prism blade": {
+      "channel": "prism",
+      "group": "06_Lower_Wings_And_Tail",
+      "material": "prism_collar",
+      "vertices": 58,
+      "triangles": 112,
+      "volume": 0.00036343,
+      "min_tri_area": 9.8939e-05
+    },
+    "Lower collar relief petal": {
+      "channel": "prism",
+      "group": "06_Lower_Wings_And_Tail",
+      "material": "prism_collar",
+      "vertices": 58,
+      "triangles": 112,
+      "volume": 0.00013265,
+      "min_tri_area": 1.54995e-05
+    },
+    "Lower collar relief petal R": {
+      "channel": "prism",
+      "group": "06_Lower_Wings_And_Tail",
+      "material": "prism_collar",
+      "vertices": 58,
+      "triangles": 112,
+      "volume": 0.00013265,
+      "min_tri_area": 1.54995e-05
+    },
+    "Lower right plume A": {
+      "channel": "wings",
+      "group": "06_Lower_Wings_And_Tail",
+      "material": "rose_plume",
+      "vertices": 58,
+      "triangles": 112,
+      "volume": 0.00012138,
+      "min_tri_area": 1.06716e-05
+    },
+    "Lower right plume B": {
+      "channel": "wings",
+      "group": "06_Lower_Wings_And_Tail",
+      "material": "violet_wing",
+      "vertices": 42,
+      "triangles": 80,
+      "volume": 8.095e-05,
+      "min_tri_area": 4.61053e-05
+    },
+    "Lower tail wing A": {
+      "channel": "wings",
+      "group": "06_Lower_Wings_And_Tail",
+      "material": "tail_crystal",
+      "vertices": 58,
+      "triangles": 112,
+      "volume": 3.426e-05,
+      "min_tri_area": 2.42685e-05
+    },
+    "Lower tail wing B": {
+      "channel": "wings",
+      "group": "06_Lower_Wings_And_Tail",
+      "material": "tail_crystal",
+      "vertices": 74,
+      "triangles": 144,
+      "volume": 0.00026565,
+      "min_tri_area": 3.8261e-05
+    },
+    "Upper string beam": {
+      "channel": "string",
+      "group": "07_Starlight_String",
+      "material": "string_beam",
+      "vertices": 14,
+      "triangles": 24,
+      "volume": 3.699e-05,
+      "min_tri_area": 1.20615e-05
+    },
+    "Lower string beam": {
+      "channel": "string",
+      "group": "07_Starlight_String",
+      "material": "string_beam",
+      "vertices": 14,
+      "triangles": 24,
+      "volume": 4.382e-05,
+      "min_tri_area": 1.20615e-05
+    },
+    "Center string star": {
+      "channel": "string",
+      "group": "07_Starlight_String",
+      "material": "string_star",
+      "vertices": 10,
+      "triangles": 16,
+      "volume": 9.07e-06,
+      "min_tri_area": 0.0002335897
+    }
+  }
+}

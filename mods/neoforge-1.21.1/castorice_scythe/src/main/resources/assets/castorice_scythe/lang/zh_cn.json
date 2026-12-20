@@ -1,0 +1,51 @@
+{
+  "key.categories.castorice_scythe": "遐蝶镰刀 (Castorice's Scythe)",
+  "key.castorice_scythe.butterfly_step": "冥蝶瞬步（闪避冲刺）",
+
+  "entity.castorice_scythe.scythe_crescent": "紫晶弯月镰气",
+  "entity.castorice_scythe.nether_butterfly": "追踪冥蝶",
+  "entity.castorice_scythe.nether_rift": "冥域彼岸花阵",
+  "entity.castorice_scythe.pollux_dragon": "死龙·玻吕刻斯",
+  "entity.castorice_scythe.scythe_slash_vfx": "冥月镰斩弧光",
+  "entity.castorice_scythe.void_cleft_slash": "黑紫裂空大镰斩",
+
+  "item.castorice_scythe.castorice_scythe": "遐蝶镰刀 · 哀悼之镰",
+  "item.castorice_scythe.castorice_scythe.tooltip": "冥蝶垂影 · 弯月晶刃与死蝶追踪的基础收割形态",
+  "item.castorice_scythe.castorice_scythe.skill_tip": "左键宽弧收割吸血 · 无CD右键镰气+冥蝶（>35%血温和烧血提伤并双倍蓄新蕊）· Shift锁敌 · C键冥蝶瞬步",
+
+  "item.castorice_scythe.castorice_scythe_pollux": "遐蝶镰刀「死龙·玻吕刻斯」",
+  "item.castorice_scythe.castorice_scythe_pollux.tooltip": "进阶裂空形态 · 右键蓄力撕裂黑紫空间裂口并显现球形龙眼重创前方群敌",
+  "item.castorice_scythe.castorice_scythe_pollux.skill_tip": "右键短按双月镰气+冥蝶 · 长按蓄力斩出【裂空龙瞳大斩】（满100%新蕊触发完全态增幅）· Shift锁敌 · C键瞬步",
+
+  "item.castorice_scythe.castorice_scythe_thanatos": "遐蝶·终焉镰刀「遗世冥域」",
+  "item.castorice_scythe.castorice_scythe_thanatos.tooltip": "终焉死荫形态 · 零地形破坏瞬杀怪物与首领，瞬间展开64格紫夜冥月与巨型死龙领域",
+  "item.castorice_scythe.castorice_scythe_thanatos.skill_tip": "无CD右键三连终焉镰气+冥蝶（境界中死龙吐息连携）· 长按蓄力降临【遗世冥域】/ 提前俯冲自爆 · Shift锁敌 · C键瞬步",
+
+  "castorice_scythe.tooltip.power_sync": "✦ 全模组数值同步：最高武器【%s】%s攻 → 本阶 %s攻（%s，最低%s）",
+  "castorice_scythe.tooltip.mooncocoon_line": "✦ 固有被动·掌中月茧：受致命伤锁血并触发2秒无敌护罩+击退回血（背包内即生效）",
+  "castorice_scythe.tooltip.pollux_domain_line": "✦ 蓄力战技·裂空龙瞳：划开斜向黑紫空间裂口并凝视球形龙眼（满新蕊触发巨型完全态与回复）",
+  "castorice_scythe.tooltip.ultimate_domain_line": "✦ 终焉境界·遗世冥域：瞬开48~64格紫夜冥月领域 + 巨型3D灵体死龙·玻吕刻斯吐息与俯冲清场",
+  "castorice_scythe.tooltip.ultimate_annihilate_line": "✦ 终焉裁决：普攻 / 镰气 / 冥蝶 / 死龙均无视护甲与无敌帧秒杀怪物与Boss（零地形破坏）",
+  "castorice_scythe.tooltip.ultimate_passive_line": "✦ 冥域护佑：常驻抗火 · 迅捷II · 抗性II · 再生I · 月茧冷却缩至15秒 · 开域回满生命",
+
+  "castorice_scythe.hud.bar_newbud": "新蕊 %s%%",
+  "castorice_scythe.hud.bar_domain": "遗世冥域 %s",
+  "castorice_scythe.hud.bar_cocoon_ready": "月茧就绪",
+  "castorice_scythe.hud.bar_cocoon_cd": "月茧 %ss",
+  "castorice_scythe.hud.newbud_full": "✦ 新蕊已满 100%% · 长按右键斩出完全态【裂空龙瞳大斩】",
+  "castorice_scythe.hud.domain_ready": "✦ 蓄力完成 · 松手展开【遗世冥域 · 死龙玻吕刻斯】",
+  "castorice_scythe.hud.tier2_overdrive_ready": "✦ 满新蕊蓄力完成 · 松手斩出完全态【裂空龙瞳大斩】",
+  "castorice_scythe.hud.tier2_overdrive": "✦ 裂空龙瞳 · 黑紫空间裂口撕裂苍穹！",
+  "castorice_scythe.hud.tier2_overdrive_just": "★ 精准裂空龙瞳 JUST · 巨型空间裂隙与龙瞳凝视！ ★",
+  "castorice_scythe.hud.flower_ready": "✦ 蓄力完成 · 松手斩出【裂空龙瞳大斩】并加速积蓄新蕊",
+  "castorice_scythe.hud.dive_ready": "✦ 死龙指令就绪 · 松手引爆【灼掠晦暗的死翼】",
+  "castorice_scythe.hud.just_ready": "★ 精准冥月 JUST! 立即松手释放强化完全形态 ★",
+  "castorice_scythe.hud.domain_cast": "✦ 亡喉咆哮，苏生之铃 · 【遗世冥域】展开！",
+  "castorice_scythe.hud.domain_just_cast": "★ 精准冥域 · 死龙·玻吕刻斯降临遗世冥域！ ★",
+  "castorice_scythe.hud.ultimate_cast": "★ 终焉降临 · 【遗世冥域】吞没苍穹，死龙·玻吕刻斯苏醒！ ★",
+  "castorice_scythe.hud.ultimate_just_cast": "★ 终焉冥月 JUST · 64格【遗世冥域】与死翼俯冲！ ★",
+  "castorice_scythe.hud.dive_cast": "★ 灼掠晦暗的死翼 · 死龙俯冲引爆！ ★",
+  "castorice_scythe.hud.flower_burst": "✦ 裂空龙瞳大斩落定 · 当前新蕊 %s%%（满100%%触发完全态增幅）",
+  "castorice_scythe.hud.mooncocoon_triggered": "★ 掌中月茧发动！死兆暂缓，免疫致命伤害（新蕊 +35%%） ★",
+  "castorice_scythe.hud.perfect_dodge": "★ 完美冥蝶闪避！新蕊 +25%% ★"
+}

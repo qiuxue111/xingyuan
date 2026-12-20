@@ -1,0 +1,13 @@
+{
+  "loader": "neoforge:obj",
+  "model": "cyrene_bow:models/item/cyrene_arrow_star.obj",
+  "render_type": "cyrene_bow:item_emissive_body",
+  "automatic_culling": false,
+  "shade_quads": false,
+  "flip_v": false,
+  "emissive_ambient": true,
+  "textures": {
+    "0": "cyrene_bow:item/cyrene_arrow_star",
+    "particle": "cyrene_bow:item/cyrene_arrow_star"
+  }
+}

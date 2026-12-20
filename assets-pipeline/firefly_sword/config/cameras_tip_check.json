@@ -1,0 +1,38 @@
+{
+  "project_id": "683b4ac9-1774-a3cb-0ed9-45d79afe8af3",
+  "width": 768,
+  "height": 768,
+  "pose_label": "frosted_v6_tip_check",
+  "views": [
+    {
+      "name": "blade_front",
+      "position": [
+        0,
+        21,
+        36
+      ],
+      "target": [
+        0,
+        21,
+        0
+      ],
+      "projection": "orthographic",
+      "zoom": 1.05
+    },
+    {
+      "name": "full_front",
+      "position": [
+        0,
+        9,
+        60
+      ],
+      "target": [
+        0,
+        9,
+        0
+      ],
+      "projection": "orthographic",
+      "zoom": 0.42
+    }
+  ]
+}

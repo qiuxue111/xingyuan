@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SNS",
+    "AMA",
+    "CCC"
+  ],
+  "key": {
+    "S": { "item": "minecraft:nether_star" },
+    "N": { "item": "minecraft:netherite_ingot" },
+    "A": { "item": "minecraft:amethyst_block" },
+    "M": { "item": "modao_qianren:modao_qianren_tier2" },
+    "C": { "item": "minecraft:crying_obsidian" }
+  },
+  "result": {
+    "id": "modao_qianren:modao_qianren_tier3",
+    "count": 1
+  }
+}

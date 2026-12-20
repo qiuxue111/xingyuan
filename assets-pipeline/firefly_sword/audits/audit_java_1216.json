@@ -1,0 +1,63 @@
+{
+  "path": "firefly_sword\\deliverables\\firefly_sword_java_1.21.6.json",
+  "profile": "java-1.21.6",
+  "kind": "java-model",
+  "structural_errors_absent": true,
+  "dependencies_complete": true,
+  "counts": {
+    "elements": 102,
+    "plane_elements": 0,
+    "inverted_elements": 2,
+    "rotated_elements": 70,
+    "declared_export_faces": 612
+  },
+  "textures": {
+    "firefly_sword:item/firefly_sword": {
+      "size": [
+        128,
+        128
+      ],
+      "pixels": 16384,
+      "rgba_base_bytes": 65536,
+      "transparent_pixels": 0,
+      "partial_alpha_pixels": 0,
+      "frame_size": [
+        128,
+        128
+      ],
+      "frame_count": 1,
+      "animation_metadata_checked": false
+    },
+    "firefly_sword:item/firefly_sword_glow": {
+      "size": [
+        16,
+        16
+      ],
+      "pixels": 256,
+      "rgba_base_bytes": 1024,
+      "transparent_pixels": 0,
+      "partial_alpha_pixels": 0,
+      "frame_size": [
+        16,
+        16
+      ],
+      "frame_count": 1,
+      "animation_metadata_checked": false
+    }
+  },
+  "texture_pixels": 16640,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "inverted_geometry_review",
+      "where": "model",
+      "detail": "May be intentional outline shells; verify winding, pairing and runtime culling. Never auto-sort bounds."
+    }
+  ],
+  "limitations": [
+    "No Minecraft client render or FPS measurement",
+    "No full schema validation or arbitrary overlap/hidden-face proof",
+    "No custom animation expansion, bone transform baking or outline pairing verification",
+    "Pack version, item definitions and display contexts require separate checks"
+  ]
+}

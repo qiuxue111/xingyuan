@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.fireflysword.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ItemInHandRendererMixin",
+    "FireflyItemRendererMixin",
+    "HumanoidModelMixin",
+    "ItemInHandLayerMixin",
+    "LivingEntitySwingMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "jars": [
+    {
+      "identifier": {
+        "group": "com.fireflysword",
+        "artifact": "firefly_sword"
+      },
+      "version": {
+        "range": "[3.1.4,)",
+        "artifactVersion": "3.1.4"
+      },
+      "path": "META-INF/jarjar/firefly_sword-3.1.4-mc1.21.1-neoforge.jar",
+      "isObfuscated": false
+    },
+    {
+      "identifier": {
+        "group": "com.castoricescythe",
+        "artifact": "castorice_scythe"
+      },
+      "version": {
+        "range": "[2.11.2,)",
+        "artifactVersion": "2.11.2"
+      },
+      "path": "META-INF/jarjar/castorice_scythe-2.11.2-mc1.21.1-neoforge.jar",
+      "isObfuscated": false
+    },
+    {
+      "identifier": {
+        "group": "com.cyrenebow",
+        "artifact": "cyrene_bow"
+      },
+      "version": {
+        "range": "[1.4.7,)",
+        "artifactVersion": "1.4.7"
+      },
+      "path": "META-INF/jarjar/cyrene_bow-1.4.7-mc1.21.1-neoforge.jar",
+      "isObfuscated": false
+    }
+  ]
+}

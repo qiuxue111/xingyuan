@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "EAE",
+    "ACA",
+    " N "
+  ],
+  "key": {
+    "A": { "item": "minecraft:amethyst_block" },
+    "E": { "item": "minecraft:ender_eye" },
+    "C": { "item": "castorice_scythe:castorice_scythe" },
+    "N": { "item": "minecraft:nether_star" }
+  },
+  "result": {
+    "id": "castorice_scythe:castorice_scythe_pollux",
+    "count": 1
+  }
+}

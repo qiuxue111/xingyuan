@@ -1,0 +1,44 @@
+{
+  "key.categories.cyrene_bow": "Cyrene's Bow",
+  "key.cyrene_bow.elysium_domain": "Skill: Bloom, Elysium of Beyond (True Damage Domain)",
+  "entity.cyrene_bow.starlight_arrow": "Starlight Crystal Arrow",
+  "entity.cyrene_bow.elysium_domain": "Elysium of Beyond Domain",
+  "entity.cyrene_bow.infinity_nova": "Oath of Infinity Sky Supernova",
+  "entity.cyrene_bow.mem_spirit": "Mem Starlight Sentinel",
+  "entity.cyrene_bow.iridescent_stream": "Iridescent Cylindrical Stream",
+
+  "item.cyrene_bow.cyrene_bow_origin": "Cyrene's Bow - Origin of Hope",
+  "item.cyrene_bow.cyrene_bow_origin.tooltip": "Normal Satin Wing Form - Ammo-free crystal arrows (No Ultimate)",
+  "item.cyrene_bow.cyrene_bow_origin.skill_tip": "Right-Click: Look, the Beginning of Hope! | Left-Click: Quick Starlight Arc",
+
+  "item.cyrene_bow.cyrene_bow_elysium": "Cyrene's Bow - Elysium in Bloom",
+  "item.cyrene_bow.cyrene_bow_elysium.tooltip": "Luminous Crystal Wing Skin - Infinite RMB Charge + Precision Bar Left-Click Iridescent Stream (No Ultimate)",
+  "item.cyrene_bow.cyrene_bow_elysium.skill_tip": "Hold RMB infinitely, press LMB without breaking charge: Miss = Normal Stream / Sweet-Spot = Super Iridescent Stream (rerolls every click) | X: 22m True-Damage Domain",
+
+  "item.cyrene_bow.cyrene_bow_infinity": "Cyrene's Bow - Oath of Infinity (∞)",
+  "item.cyrene_bow.cyrene_bow_infinity.tooltip": "Astral Custom Awakened Skin - Exclusive Tier 3 Ultimate: Sky 3D ∞ plummets after 10s, turning 60m terrain & plants into flowing iridescent light (20s hold -> outside-in dissolve)",
+  "item.cyrene_bow.cyrene_bow_infinity.skill_tip": "Infinite RMB Charge (zero slowdown) + LMB Detached Super Stream (+4 Recollection) | Full Recollection Release RMB: Ultimate (1 active at a time; charged attacks stay free)",
+
+  "cyrene_bow.tooltip.power_sync": "✦ Cross-Mod Scaling: Strongest [%s] %s ATK -> Tier Base %s DMG (%s, min %s)",
+  "cyrene_bow.tooltip.stream_line": "✦ Infinite Detached Stream: Hold RMB with zero slowdown & press LMB anytime to pour an 84~92m Super Iridescent Stream (zero friendly fire)",
+  "cyrene_bow.tooltip.domain_line": "✦ Skill Domain: Allies inside deal bonus armor-ignoring True Damage on every hit",
+  "cyrene_bow.tooltip.recollection_line": "✦ Tier 3 Talent: First Ultimate needs 24 Recollection, repeat cycles 12 (Stream +4; cannot recast until current iridescent ground dissolves)",
+  "cyrene_bow.tooltip.ultimate_line": "✦ Tier 3 Ultimate: Translucent 3D Sky ∞ plummets after 10s, transforming 60m terrain blocks, grass, flowers & foliage into flowing iridescent light for 20s before dissolving outside-in",
+  "cyrene_bow.tooltip.infinity_passive_line": "✦ Oath Blessing: Speed II, Resistance II, Fire Res, Slow Falling, Zero Friendly Fire & 60m Ally Full Heal + Cooldown Reset",
+
+  "cyrene_bow.hud.recollection": "Recollection %s / %s",
+  "cyrene_bow.hud.ult_active": "Oath ∞ %ss",
+  "cyrene_bow.hud.ripple": "Ripples %ss",
+  "cyrene_bow.hud.domain": "Elysium %ss",
+  "cyrene_bow.hud.domain_eternal": "Elysium ∞",
+  "cyrene_bow.hud.ult_ready": "★ Recollection Full! Release Charged RMB to Cast Oath of Infinity ★",
+  "cyrene_bow.hud.domain_cast": "✦ Bloom, Elysium of Beyond! True-Damage Domain Deployed",
+  "cyrene_bow.hud.domain_cd": "✦ Elysium Domain Cooldown: %ss",
+  "cyrene_bow.hud.ultimate_cast": "★ Verse of ◦, Oath of ∞ — 3D Iridescent ∞ Awakens in the Sky! ★",
+  "cyrene_bow.hud.team_activate": "✦ Cyrene's Oath answers you: Full Heal, Cooldowns Reset & Positive Buffs!",
+  "cyrene_bow.hud.tier2_free_flow": "★ Full-Precision Ready · Press LMB Anytime for Super Stream ★",
+  "cyrene_bow.hud.precision_hint": "LMB: Pour Stream (keeps charging)",
+  "cyrene_bow.hud.precision_now": "★ SWEET SPOT! LMB -> SUPER STREAM ★",
+  "cyrene_bow.hud.stream_super": "★ PERFECT JUST · SUPER IRIDESCENT STREAM! ★",
+  "cyrene_bow.hud.stream_normal": "✦ Iridescent Stream"
+}

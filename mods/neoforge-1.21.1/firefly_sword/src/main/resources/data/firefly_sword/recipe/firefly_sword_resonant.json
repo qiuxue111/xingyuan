@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slashblade"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " P ",
+    "IFI",
+    " P "
+  ],
+  "key": {
+    "F": { "item": "firefly_sword:firefly_sword" },
+    "P": { "item": "slashblade:proudsoul_sphere" },
+    "I": { "item": "slashblade:proudsoul_ingot" }
+  },
+  "result": {
+    "id": "firefly_sword:firefly_sword_resonant",
+    "count": 1
+  }
+}

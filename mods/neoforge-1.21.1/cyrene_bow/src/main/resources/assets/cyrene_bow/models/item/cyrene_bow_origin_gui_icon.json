@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "gui_light": "front",
+  "render_type": "cyrene_bow:item_emissive_wings",
+  "textures": {
+    "layer0": "cyrene_bow:item/cyrene_bow_origin_gui"
+  }
+}

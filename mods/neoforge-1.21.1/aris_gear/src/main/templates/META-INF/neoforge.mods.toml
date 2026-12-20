@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Aris Armed Gear (临战爱丽丝高机动武装)"
+authors="${mod_authors}"
+description='''临战爱丽丝 (CH0334) 四件套浮游机甲装备、电磁炮光之剑、可切换Q版爱丽丝贴合OBJ人物模型，以及分部位叠加飞行系统（脚+5s / 腿+10s / 身+30s / 全套60s）与蓝白推进尾炎特效。'''
+
+[[mixins]]
+config="aris_gear.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

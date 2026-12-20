@@ -1,0 +1,168 @@
+--- a/src/main/java/com/castoricescythe/client/renderer/PolluxDragonRenderer.java
++++ b/src/main/java/com/castoricescythe/client/renderer/PolluxDragonRenderer.java
+@@ -5,6 +5,7 @@
+ import com.mojang.blaze3d.vertex.VertexConsumer;
+ import com.mojang.math.Axis;
+ import net.minecraft.client.renderer.MultiBufferSource;
++import net.minecraft.client.renderer.culling.Frustum;
+ import net.minecraft.client.renderer.entity.EntityRenderer;
+ import net.minecraft.client.renderer.entity.EntityRendererProvider;
+ import net.minecraft.resources.ResourceLocation;
+@@ -13,22 +14,22 @@
+ import org.joml.Matrix4f;
+ import org.joml.Vector3f;
+ 
+-/**
+- * Procedural 3D Amethyst-Crystal Spectral Dragon Pollux (死龙·玻吕刻斯) + Nether Realm Domain Renderer!
+- * Renders strictly in batched RenderTypes (AMETHYST_GLASS -> ADDITIVE_VOID):
+- * 1. Ground Nether Realm arcane moon-ring & outer spider-lily crystal pillars framing the domain
+- * 2. Overhead circling spectral dragon with sculpted snout/jaw, twin horns, glowing eyes,
+- *    6-segment undulating spine/neck, colossal flapping bone-wings (4 spars + scalloped crystal membranes),
+- *    and 8-segment flowing crescent tail!
+- * 3. Blazing quantum amethyst dragon-breath beam from the dragon's jaws straight to breathTarget!
+- * 4. Dramatic folded-wing dive plunge into the center for 【灼掠晦暗的死翼】 detonation!
+- */
++/** Pollux OBJ dragon with the original domain, dive and breath effects. */
+ public class PolluxDragonRenderer extends EntityRenderer<PolluxDragonEntity> {
+     private static final int RING_SEGS = 36;
++    private final PolluxDragonMesh mesh;
+ 
+     public PolluxDragonRenderer(EntityRendererProvider.Context ctx) {
+         super(ctx);
+         this.shadowRadius = 0.0F;
++        this.mesh = new PolluxDragonMesh(ctx.getResourceManager());
++    }
++
++    @Override
++    public boolean shouldRender(PolluxDragonEntity entity, Frustum frustum, double x, double y, double z) {
++        // The grounded controller is only 2.5 blocks wide. Include its orbit, full wings and domain.
++        return entity.shouldRender(x, y, z) && (entity.noCulling
++                || frustum.isVisible(entity.getBoundingBoxForCulling().inflate(46.0)));
+     }
+ 
+     @Override
+@@ -76,9 +77,6 @@
+         int gG = just ? 168 : (ult ? 124 : 104);
+         int gB = 255;
+ 
+-        VertexConsumer glass = buffer.getBuffer(CastoriceRenderTypes.AMETHYST_GLASS);
+-        VertexConsumer add = buffer.getBuffer(CastoriceRenderTypes.ADDITIVE_VOID);
+-
+         // =========================================================================
+         // 1. Ground Nether Realm Arcane Ring + Outer Crystal Spires
+         // =========================================================================
+@@ -87,23 +85,32 @@
+         poseStack.translate(0.0, 0.18, 0.0);
+         poseStack.pushPose();
+         poseStack.mulPose(Axis.YP.rotationDegrees(age * 0.65F));
+-        drawDomainRing(poseStack.last().pose(), glass, visualRingR, visualRingR - 1.6F, gR, gG, gB, Math.round(masterAlpha * 165.0F));
+-        drawDomainRing(poseStack.last().pose(), add, visualRingR + 0.3F, visualRingR - 0.5F, 250, 232, 255, Math.round(masterAlpha * 190.0F));
+-        drawDomainRing(poseStack.last().pose(), add, visualRingR * 0.52F, visualRingR * 0.48F, gR, gG, gB, Math.round(masterAlpha * 135.0F));
+-        // 12 outer crystal spider-lily spires around perimeter
+-        for (int i = 0; i < 12; i++) {
+-            float a = (float) (Math.PI * 2.0 * i / 12.0);
+-            float sx = Mth.cos(a) * visualRingR;
+-            float sz = Mth.sin(a) * visualRingR;
+-            float sh = (ult ? 7.5F : 4.2F) + Mth.sin(age * 0.15F + i) * 0.6F;
+-            drawCrystalSpire(poseStack.last().pose(), glass, sx, sz, 0.55F, sh, gR, gG, gB, Math.round(masterAlpha * 155.0F));
+-            drawCrystalSpire(poseStack.last().pose(), add, sx, sz, 0.28F, sh * 1.08F, 252, 236, 255, Math.round(masterAlpha * 155.0F));
++        // Acquire one dynamic buffer at a time. A switch may close the previous builder.
++        for (int pass = 0; pass < 2; pass++) {
++            boolean glow = pass == 1;
++            VertexConsumer vc = buffer.getBuffer(glow
++                    ? CastoriceRenderTypes.ADDITIVE_VOID : CastoriceRenderTypes.AMETHYST_GLASS);
++            Matrix4f ring = poseStack.last().pose();
++            if (glow) {
++                drawDomainRing(ring, vc, visualRingR + 0.3F, visualRingR - 0.5F, 250, 232, 255, Math.round(masterAlpha * 190.0F));
++                drawDomainRing(ring, vc, visualRingR * 0.52F, visualRingR * 0.48F, gR, gG, gB, Math.round(masterAlpha * 135.0F));
++            } else {
++                drawDomainRing(ring, vc, visualRingR, visualRingR - 1.6F, gR, gG, gB, Math.round(masterAlpha * 165.0F));
++            }
++            for (int i = 0; i < 12; i++) {
++                float a = (float) (Math.PI * 2.0 * i / 12.0);
++                float sx = Mth.cos(a) * visualRingR;
++                float sz = Mth.sin(a) * visualRingR;
++                float sh = (ult ? 7.5F : 4.2F) + Mth.sin(age * 0.15F + i) * 0.6F;
++                if (glow) drawCrystalSpire(ring, vc, sx, sz, 0.28F, sh * 1.08F, 252, 236, 255, Math.round(masterAlpha * 155.0F));
++                else drawCrystalSpire(ring, vc, sx, sz, 0.55F, sh, gR, gG, gB, Math.round(masterAlpha * 155.0F));
++            }
+         }
+         poseStack.popPose();
+         poseStack.popPose();
+ 
+         // =========================================================================
+-        // 2. Procedural 3D Spectral Dragon Pollux (hidden after dive detonation)
++        // 2. Spectral dragon (hidden after dive detonation)
+         // =========================================================================
+         if (!postImpact) {
+             float dragonAlpha = masterAlpha * (1.0F - 0.35F * diveProgress);
+@@ -113,22 +120,19 @@
+             poseStack.mulPose(Axis.XP.rotationDegrees(pitchDeg));
+             poseStack.scale(dragonScale, dragonScale, dragonScale);
+ 
+-            renderDragonBody(poseStack, glass, add, age, wingFlap, breathing, gR, gG, gB, dragonAlpha);
++            float jaw = breathing ? PolluxDragonMesh.jawDegrees(breathTicks - partialTicks) : 0;
++            mesh.draw(poseStack, buffer, packedLight, age, wingFlap, jaw, dragonAlpha);
+             poseStack.popPose();
+ 
+             // 3. Quantum Amethyst Dragon Breath Beam (dragon jaws -> breathTarget!)
+             if (breathing) {
+                 Vec3 breathWorld = entity.getBreathTarget();
+                 Vec3 localTarget = breathWorld.subtract(entity.position());
+-                // Approximate dragon jaw offset in local domain space
+-                float rad = (float) Math.toRadians(headingYawDeg);
+-                Vec3 jawPos = new Vec3(
+-                        dragonX + Mth.sin(rad) * 3.8 * dragonScale,
+-                        dragonY - 0.4 * dragonScale,
+-                        dragonZ + Mth.cos(rad) * 3.8 * dragonScale
+-                );
+-                float breathEnv = Mth.clamp(breathTicks / 5.0F, 0.0F, 1.0F);
+-                renderQuantumBreathBeam(poseStack.last().pose(), glass, add, jawPos, localTarget, age, ult ? 1.55F : 0.95F, breathEnv * masterAlpha, gR, gG, gB);
++                Vec3 jawPos = PolluxDragonMesh.breathOrigin(dragonX, dragonY, dragonZ,
++                        headingYawDeg, pitchDeg, dragonScale, jaw);
++                float breathEnv = Mth.clamp((breathTicks - partialTicks) / 5.0F, 0.0F, 1.0F);
++                renderQuantumBreathBeam(poseStack.last().pose(), buffer, jawPos, localTarget, age,
++                        ult ? 1.55F : 0.95F, breathEnv * masterAlpha, gR, gG, gB);
+             }
+         }
+     }
+@@ -244,7 +248,7 @@
+     }
+ 
+     private static void renderQuantumBreathBeam(
+-            Matrix4f m, VertexConsumer glass, VertexConsumer add,
++            Matrix4f m, MultiBufferSource buffer,
+             Vec3 from, Vec3 to, float age, float beamRadius, float alpha,
+             int r, int g, int b
+     ) {
+@@ -260,7 +264,8 @@
+ 
+         int segs = 12;
+         for (int pass = 0; pass < 2; pass++) {
+-            VertexConsumer vc = pass == 0 ? glass : add;
++            VertexConsumer vc = buffer.getBuffer(pass == 0
++                    ? CastoriceRenderTypes.AMETHYST_GLASS : CastoriceRenderTypes.ADDITIVE_VOID);
+             float rad = pass == 0 ? beamRadius : beamRadius * 0.48F;
+             int cr = pass == 0 ? r : 255;
+             int cg = pass == 0 ? g : 244;
+@@ -276,10 +281,10 @@
+                 float ox0 = right.x * c0 + up.x * s0, oy0 = right.y * c0 + up.y * s0, oz0 = right.z * c0 + up.z * s0;
+                 float ox1 = right.x * c1 + up.x * s1, oy1 = right.y * c1 + up.y * s1, oz1 = right.z * c1 + up.z * s1;
+ 
+-                vc.addVertex(m, (float) from.x + ox0 * 0.45F, (float) from.y + oy0 * 0.45F, (float) from.z + oz0 * 0.45F).setColor(cr, cg, cb, ca);
++                vc.addVertex(m, (float) from.x + ox0 * 0.115F, (float) from.y + oy0 * 0.115F, (float) from.z + oz0 * 0.115F).setColor(cr, cg, cb, ca);
+                 vc.addVertex(m, (float) to.x + ox0 * 1.45F,   (float) to.y + oy0 * 1.45F,   (float) to.z + oz0 * 1.45F).setColor(cr, cg, cb, Math.round(ca * 0.85F));
+                 vc.addVertex(m, (float) to.x + ox1 * 1.45F,   (float) to.y + oy1 * 1.45F,   (float) to.z + oz1 * 1.45F).setColor(cr, cg, cb, Math.round(ca * 0.85F));
+-                vc.addVertex(m, (float) from.x + ox1 * 0.45F, (float) from.y + oy1 * 0.45F, (float) from.z + oz1 * 0.45F).setColor(cr, cg, cb, ca);
++                vc.addVertex(m, (float) from.x + ox1 * 0.115F, (float) from.y + oy1 * 0.115F, (float) from.z + oz1 * 0.115F).setColor(cr, cg, cb, ca);
+             }
+         }
+     }
+@@ -353,6 +358,6 @@
+ 
+     @Override
+     public ResourceLocation getTextureLocation(PolluxDragonEntity entity) {
+-        return ResourceLocation.withDefaultNamespace("textures/misc/white.png");
++        return PolluxDragonMesh.BODY;
+     }
+ }

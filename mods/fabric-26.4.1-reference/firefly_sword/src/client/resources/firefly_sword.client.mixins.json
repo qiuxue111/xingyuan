@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.fireflysword.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"FirstPersonHandsAndItemsRendererMixin",
+		"HumanoidModelMixin",
+		"ItemInHandLayerMixin",
+		"LivingEntitySwingMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cyrenebow.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CyreneItemRendererMixin",
+    "CyreneItemInHandRendererMixin",
+    "CyreneLocalPlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

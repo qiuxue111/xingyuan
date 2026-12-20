@@ -1,0 +1,230 @@
+{
+  "credit": "Modao Qianren Low-Poly Edition (MC 1.21.1 java_block)",
+  "gui_light": "front",
+  "textures": {
+    "1": "modao_qianren:item/modao_lowpoly_blade",
+    "particle": "modao_qianren:item/modao_lowpoly_blade"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "gui": {
+      "rotation": [
+        0,
+        90,
+        -45
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        -90,
+        45
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    }
+  },
+  "elements": [
+    {
+      "name": "s8_spine",
+      "from": [
+        7.83,
+        -2.3,
+        7.15
+      ],
+      "to": [
+        8.17,
+        2.3,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.34375,
+            12.25,
+            15.71875,
+            15.75
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            13.34375,
+            12.25,
+            15.71875,
+            15.75
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            13.34375,
+            12.25,
+            15.71875,
+            15.75
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            13.34375,
+            12.25,
+            15.71875,
+            15.75
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            13.34375,
+            12.25,
+            15.71875,
+            15.75
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            13.34375,
+            12.25,
+            15.71875,
+            15.75
+          ],
+          "texture": "#1"
+        }
+      },
+      "shade": false
+    },
+    {
+      "name": "s8_bevel",
+      "from": [
+        7.87,
+        -1.7,
+        8.05
+      ],
+      "to": [
+        8.13,
+        2.1,
+        8.85
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.34375,
+            12.25,
+            15.71875,
+            15.75
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            13.34375,
+            12.25,
+            15.71875,
+            15.75
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            13.34375,
+            12.25,
+            15.71875,
+            15.75
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            13.34375,
+            12.25,
+            15.71875,
+            15.75
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            13.34375,
+            12.25,
+            15.71875,
+            15.75
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            13.34375,
+            12.25,
+            15.71875,
+            15.75
+          ],
+          "texture": "#1"
+        }
+      },
+      "shade": false,
+      "rotation": {
+        "axis": "x",
+        "angle": -45.0,
+        "origin": [
+          8.0,
+          -0.9,
+          8.6
+        ]
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

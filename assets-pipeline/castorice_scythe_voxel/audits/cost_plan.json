@@ -1,0 +1,7 @@
+{
+    "budgets": {"components": 150, "declared_faces": 900, "texture_pixels": 32768, "textures": 2, "inverted_components": 0, "partial_alpha_textures": 1},
+    "lanes": [],
+    "target": "1 static java_block candidate, 2 x 128px, no shells or animation, both Java profiles",
+    "estimates": {"blade": 35, "orb": 24, "spurs": 24, "neck": 28, "shaft": 15, "finial": 21}
+}
+

@@ -1,0 +1,24 @@
+{
+  "project_uuid": "683b4ac9-1774-a3cb-0ed9-45d79afe8af3",
+  "counts": {
+    "cubes": 102,
+    "meshes": 0,
+    "groups": 7,
+    "textures": 3,
+    "outliner_elements": 102
+  },
+  "textures": {
+    "firefly_sword": "d77a1ad2-36d4-e4a7-030f-577765c036a5",
+    "firefly_sword_blade": "112c72bd-a663-7c28-6749-a5c68bb9d853",
+    "firefly_sword_glow": "a4206d1c-0637-d4ac-c75f-341f39d26eb6"
+  },
+  "groups": {
+    "pommel": 24,
+    "grip": 13,
+    "guard_core": 22,
+    "guard_wings": 22,
+    "helix_braid": 8,
+    "main_blade": 11,
+    "glow_outline": 2
+  }
+}

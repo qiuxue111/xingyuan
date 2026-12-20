@@ -1,0 +1,63 @@
+{
+  "path": "modao_qianren\\lowpoly\\resourcepack_1.21.1\\assets\\modao_qianren\\models\\item\\modao_qianren.json",
+  "profile": "java-legacy",
+  "kind": "java-model",
+  "structural_errors_absent": true,
+  "dependencies_complete": true,
+  "counts": {
+    "elements": 51,
+    "plane_elements": 0,
+    "inverted_elements": 0,
+    "rotated_elements": 19,
+    "declared_export_faces": 306
+  },
+  "textures": {
+    "modao_qianren:item/modao_lowpoly_body": {
+      "size": [
+        128,
+        128
+      ],
+      "pixels": 16384,
+      "rgba_base_bytes": 65536,
+      "transparent_pixels": 0,
+      "partial_alpha_pixels": 0,
+      "frame_size": [
+        128,
+        128
+      ],
+      "frame_count": 1,
+      "animation_metadata_checked": false
+    },
+    "modao_qianren:item/modao_lowpoly_blade": {
+      "size": [
+        512,
+        512
+      ],
+      "pixels": 262144,
+      "rgba_base_bytes": 1048576,
+      "transparent_pixels": 0,
+      "partial_alpha_pixels": 262144,
+      "frame_size": [
+        512,
+        512
+      ],
+      "frame_count": 1,
+      "animation_metadata_checked": false
+    }
+  },
+  "texture_pixels": 278528,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "translucency_review",
+      "where": "modao_qianren:item/modao_lowpoly_blade",
+      "detail": "Partial alpha exists; inspect target render pass and sorting."
+    }
+  ],
+  "limitations": [
+    "No Minecraft client render or FPS measurement",
+    "No full schema validation or arbitrary overlap/hidden-face proof",
+    "No custom animation expansion, bone transform baking or outline pairing verification",
+    "Pack version, item definitions and display contexts require separate checks"
+  ]
+}

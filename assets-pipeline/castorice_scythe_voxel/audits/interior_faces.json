@@ -1,0 +1,175 @@
+{
+  "cup_02": [
+    "east"
+  ],
+  "cup_03": [
+    "up"
+  ],
+  "cup_04": [
+    "west"
+  ],
+  "talon-1_01": [
+    "south"
+  ],
+  "talon-1_02": [
+    "up",
+    "south"
+  ],
+  "talon1_01": [
+    "north"
+  ],
+  "talon1_02": [
+    "up",
+    "north"
+  ],
+  "arch_01": [
+    "east"
+  ],
+  "arch_03": [
+    "west"
+  ],
+  "arch_04": [
+    "west"
+  ],
+  "horn_01": [
+    "east"
+  ],
+  "horn_03": [
+    "down"
+  ],
+  "curl_01": [
+    "up",
+    "east",
+    "west"
+  ],
+  "sepal_03": [
+    "west"
+  ],
+  "sepal_04": [
+    "west"
+  ],
+  "fluke_02": [
+    "west"
+  ],
+  "fluke_03": [
+    "west"
+  ],
+  "rose_01": [
+    "up"
+  ],
+  "rose_02": [
+    "west"
+  ],
+  "rose_03": [
+    "up"
+  ],
+  "lily_tip": [
+    "west"
+  ],
+  "vine_01": [
+    "up",
+    "west"
+  ],
+  "vine_02": [
+    "west"
+  ],
+  "vine_03": [
+    "up",
+    "west"
+  ],
+  "vine_04": [
+    "up",
+    "west"
+  ],
+  "thorn_01": [
+    "west"
+  ],
+  "bud_01": [
+    "up",
+    "west"
+  ],
+  "bud_02": [
+    "up"
+  ],
+  "peduncle_01": [
+    "down"
+  ],
+  "curling_stem_01": [
+    "east"
+  ],
+  "wing_ne_02": [
+    "west"
+  ],
+  "wing_ne_03": [
+    "down"
+  ],
+  "wing_se_01": [
+    "up",
+    "west"
+  ],
+  "wing_se_02": [
+    "west"
+  ],
+  "wing_nw_02": [
+    "up",
+    "east"
+  ],
+  "sheath_01": [
+    "up",
+    "down"
+  ],
+  "sheath_04": [
+    "up"
+  ],
+  "petal_02": [
+    "down"
+  ],
+  "petal_hook": [
+    "down"
+  ],
+  "upper_01": [
+    "up"
+  ],
+  "upper_02": [
+    "up"
+  ],
+  "eye_e_01": [
+    "up"
+  ],
+  "eye_e_02": [
+    "down"
+  ],
+  "bow_02": [
+    "up",
+    "down"
+  ],
+  "bow_03": [
+    "down"
+  ],
+  "bow_04": [
+    "down"
+  ],
+  "bow_05": [
+    "down"
+  ],
+  "bow_08": [
+    "up",
+    "down"
+  ],
+  "ear_edge_02": [
+    "west"
+  ],
+  "downspur_01": [
+    "up"
+  ],
+  "downspur_02": [
+    "up"
+  ],
+  "rim_l_03": [
+    "up"
+  ],
+  "rim_r_03": [
+    "up",
+    "down"
+  ]
+}

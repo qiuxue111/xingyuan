@@ -1,0 +1,189 @@
+{
+  "method": "Orthographic projected solid silhouette at reference pixel centers. Fixed camera for both projects, front x=107+15.35X, y=494-15.35Y. Back uses horizontally mirrored x. Foreground max absolute RGB delta from upper left > threshold. No inverted glow shells, no lighting, no material comparison, no per-region alignment or scores for game performance.",
+  "baseline": "castorice_scythe\\deliverables\\castorice_scythe.bbmodel",
+  "candidate": "castorice_gpt.bbmodel",
+  "results": {
+    "front": {
+      "baseline": {
+        "10": {
+          "silhouette_iou": 0.62204,
+          "by_crop_iou": {
+            "1": 0.66277,
+            "2": 0.6516,
+            "3": 0.51611,
+            "4": 0.62955,
+            "5": 0.616,
+            "6": 0.66309
+          }
+        },
+        "20": {
+          "silhouette_iou": 0.6185,
+          "by_crop_iou": {
+            "1": 0.64923,
+            "2": 0.63935,
+            "3": 0.50458,
+            "4": 0.62996,
+            "5": 0.63876,
+            "6": 0.67007
+          }
+        },
+        "30": {
+          "silhouette_iou": 0.61647,
+          "by_crop_iou": {
+            "1": 0.64601,
+            "2": 0.63267,
+            "3": 0.49851,
+            "4": 0.62707,
+            "5": 0.64571,
+            "6": 0.66995
+          }
+        }
+      },
+      "candidate": {
+        "10": {
+          "silhouette_iou": 0.85723,
+          "by_crop_iou": {
+            "1": 0.89928,
+            "2": 0.87793,
+            "3": 0.79293,
+            "4": 0.85637,
+            "5": 0.81769,
+            "6": 0.87248
+          }
+        },
+        "20": {
+          "silhouette_iou": 0.87568,
+          "by_crop_iou": {
+            "1": 0.92149,
+            "2": 0.8824,
+            "3": 0.82276,
+            "4": 0.84889,
+            "5": 0.85141,
+            "6": 0.88944
+          }
+        },
+        "30": {
+          "silhouette_iou": 0.87124,
+          "by_crop_iou": {
+            "1": 0.92146,
+            "2": 0.87214,
+            "3": 0.82149,
+            "4": 0.82863,
+            "5": 0.85886,
+            "6": 0.89466
+          }
+        }
+      }
+    },
+    "back": {
+      "baseline": {
+        "10": {
+          "silhouette_iou": 0.60625,
+          "by_crop_iou": {
+            "1": 0.70538,
+            "2": 0.64627,
+            "3": 0.51216,
+            "4": 0.6216,
+            "5": 0.57854,
+            "6": 0.51333
+          }
+        },
+        "20": {
+          "silhouette_iou": 0.60214,
+          "by_crop_iou": {
+            "1": 0.69598,
+            "2": 0.63681,
+            "3": 0.50116,
+            "4": 0.62458,
+            "5": 0.59978,
+            "6": 0.5162
+          }
+        },
+        "30": {
+          "silhouette_iou": 0.59969,
+          "by_crop_iou": {
+            "1": 0.69373,
+            "2": 0.62883,
+            "3": 0.49372,
+            "4": 0.62214,
+            "5": 0.6077,
+            "6": 0.51447
+          }
+        }
+      },
+      "candidate": {
+        "10": {
+          "silhouette_iou": 0.81811,
+          "by_crop_iou": {
+            "1": 0.86909,
+            "2": 0.86651,
+            "3": 0.79858,
+            "4": 0.82813,
+            "5": 0.70848,
+            "6": 0.7501
+          }
+        },
+        "20": {
+          "silhouette_iou": 0.8316,
+          "by_crop_iou": {
+            "1": 0.89958,
+            "2": 0.86839,
+            "3": 0.81914,
+            "4": 0.8146,
+            "5": 0.71264,
+            "6": 0.75636
+          }
+        },
+        "30": {
+          "silhouette_iou": 0.83185,
+          "by_crop_iou": {
+            "1": 0.90748,
+            "2": 0.861,
+            "3": 0.8201,
+            "4": 0.79899,
+            "5": 0.70669,
+            "6": 0.75789
+          }
+        }
+      }
+    }
+  },
+  "crops": [
+    [
+      12,
+      15,
+      238,
+      193
+    ],
+    [
+      220,
+      38,
+      363,
+      156
+    ],
+    [
+      312,
+      55,
+      470,
+      180
+    ],
+    [
+      207,
+      103,
+      318,
+      255
+    ],
+    [
+      202,
+      235,
+      262,
+      355
+    ],
+    [
+      222,
+      581,
+      298,
+      704
+    ]
+  ]
+}

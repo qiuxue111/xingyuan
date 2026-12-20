@@ -1,0 +1,33 @@
+{
+  "editor_file": "castorice_mesh_final.bbmodel",
+  "sha256": "1f901ad97a5a21258e9afdff871eb2bc5fb2a222c3645375f1f90816b07c8a2a",
+  "triangles": 6000,
+  "meshes": 65,
+  "groups": 6,
+  "channels": {
+    "body": {
+      "triangles": 5192,
+      "texture": "castorice_scythe_body.png",
+      "texture_sha256": "17f78a0ba70a8d043e6b2afe675b66037445c95739cdb4a9706a9c3e2547895e"
+    },
+    "blade": {
+      "triangles": 808,
+      "texture": "castorice_scythe_blade.png",
+      "texture_sha256": "a74f7a80f9120e810d4261b2223376c6404d36c86a96359bd9011964042e799b"
+    }
+  },
+  "errors": [],
+  "projection": {
+    "method": "Solid silhouette only. Fixed orthographic front x=224+15.5X and y=484-15.5Y. Back mirrors x within the supplied back image. Pixel-centre membership versus maximum channel deviation from top-left RGB, threshold 20. No per-region fitting or opacity weighting.",
+    "front": 0.87873,
+    "back": 0.8129
+  },
+  "verified": [
+    "Geometry identical in clay and finished model",
+    "BB face indices, positions, UVs equal to exported OBJ within text precision",
+    "Both PNGs match embedded data",
+    "All required orthographic captures and local comparison files decoded",
+    "Baseline snapshot checksum",
+    "Java model and cost audits rechecked"
+  ]
+}

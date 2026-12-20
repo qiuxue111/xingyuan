@@ -1,0 +1,49 @@
+# Gradle & Java Build Outputs
+.gradle/
+build/
+out/
+run/
+*.class
+*.log
+hs_err_pid*
+
+# Binary Deliverables & Archives (keep Gradle wrapper jar only)
+*.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+*.zip
+*.7z
+*.rar
+backup_old_jars/
+mods/neoforge-1.21.1/modao_qianren/bundled_mods/*.jar
+
+# Python & Node Caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+
+# Strictly Excluded Third-Party / Local Working Assets
+# (Never commit downloaded original models or AI-generated reference images)
+ref/
+source/
+work/
+references/
+tools/
+*.blend
+*.blend1
+*.pmx
+*.pmd
+*.vmd
+*.fbx
+*.glb
+*.gltf
+*.vrm
+*.psd
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "firefly_sword",
+	"version": "${version}",
+	"name": "Firefly Sword (流萤·春日手信 光剑)",
+	"description": "Adds Firefly's Spring Missive luminous energy sword (流萤·春日手信 光剑) with sculpted 3D hilt, frosted translucent energy blade, and custom 3-hit combo & skill slash animations.",
+	"authors": [
+		"User & Antigravity"
+	],
+	"license": "All Rights Reserved",
+	"icon": "assets/firefly_sword/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.fireflysword.FireflySwordMod"
+		],
+		"client": [
+			"com.fireflysword.client.FireflySwordClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "firefly_sword.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

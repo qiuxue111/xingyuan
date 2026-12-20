@@ -1,0 +1,160 @@
+{
+  "credit": "Modao Qianren Low-Poly Edition (MC 1.21.1 java_block)",
+  "gui_light": "front",
+  "textures": {
+    "1": "modao_qianren:item/modao_lowpoly_blade",
+    "particle": "modao_qianren:item/modao_lowpoly_blade"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "gui": {
+      "rotation": [
+        0,
+        90,
+        -45
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        -90,
+        45
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    }
+  },
+  "elements": [
+    {
+      "name": "s6_rhombus",
+      "from": [
+        7.83,
+        -1.6,
+        6.8
+      ],
+      "to": [
+        8.17,
+        1.6,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.34375,
+            8.25,
+            15.71875,
+            11.75
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            13.34375,
+            8.25,
+            15.71875,
+            11.75
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            13.34375,
+            8.25,
+            15.71875,
+            11.75
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            13.34375,
+            8.25,
+            15.71875,
+            11.75
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            13.34375,
+            8.25,
+            15.71875,
+            11.75
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            13.34375,
+            8.25,
+            15.71875,
+            11.75
+          ],
+          "texture": "#1"
+        }
+      },
+      "shade": false,
+      "rotation": {
+        "axis": "x",
+        "angle": 45.0,
+        "origin": [
+          8.0,
+          0.0,
+          8.0
+        ]
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

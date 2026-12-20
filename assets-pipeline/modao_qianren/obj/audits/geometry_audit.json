@@ -1,0 +1,126 @@
+{
+  "parts": {
+    "pommel": {
+      "vertices": 47,
+      "triangles": 80,
+      "min_tri_area": 0.0275886,
+      "closed_positive_volume": true
+    },
+    "grip_bands": {
+      "vertices": 443,
+      "triangles": 784,
+      "min_tri_area": 0.0024956,
+      "closed_positive_volume": true
+    },
+    "hilt_collar": {
+      "vertices": 38,
+      "triangles": 64,
+      "min_tri_area": 0.0169721,
+      "closed_positive_volume": true
+    },
+    "guard_plate": {
+      "vertices": 38,
+      "triangles": 64,
+      "min_tri_area": 0.0686076,
+      "closed_positive_volume": true
+    },
+    "guard_socket": {
+      "vertices": 38,
+      "triangles": 64,
+      "min_tri_area": 0.005636,
+      "closed_positive_volume": true
+    },
+    "black_demon_spine": {
+      "vertices": 172,
+      "triangles": 188,
+      "min_tri_area": 0.00095,
+      "closed_positive_volume": true
+    },
+    "crystal_blade": {
+      "vertices": 222,
+      "triangles": 248,
+      "min_tri_area": 9e-07,
+      "closed_positive_volume": true
+    },
+    "scabbard_throat": {
+      "vertices": 38,
+      "triangles": 64,
+      "min_tri_area": 0.0330305,
+      "closed_positive_volume": true
+    },
+    "scabbard_body": {
+      "vertices": 20,
+      "triangles": 32,
+      "min_tri_area": 0.18564,
+      "closed_positive_volume": true
+    },
+    "scabbard_band": {
+      "vertices": 38,
+      "triangles": 64,
+      "min_tri_area": 0.0331155,
+      "closed_positive_volume": true
+    },
+    "scabbard_chape": {
+      "vertices": 38,
+      "triangles": 64,
+      "min_tri_area": 0.0331155,
+      "closed_positive_volume": true
+    },
+    "shard_01": {
+      "vertices": 12,
+      "triangles": 20,
+      "min_tri_area": 0.0617381,
+      "closed_positive_volume": true
+    },
+    "shard_02": {
+      "vertices": 12,
+      "triangles": 20,
+      "min_tri_area": 0.0474313,
+      "closed_positive_volume": true
+    },
+    "shard_03": {
+      "vertices": 8,
+      "triangles": 12,
+      "min_tri_area": 0.0481726,
+      "closed_positive_volume": true
+    },
+    "shard_04": {
+      "vertices": 10,
+      "triangles": 16,
+      "min_tri_area": 0.0465487,
+      "closed_positive_volume": true
+    },
+    "shard_05": {
+      "vertices": 10,
+      "triangles": 16,
+      "min_tri_area": 0.0675678,
+      "closed_positive_volume": true
+    },
+    "shard_06": {
+      "vertices": 10,
+      "triangles": 16,
+      "min_tri_area": 0.0868332,
+      "closed_positive_volume": true
+    },
+    "shard_07": {
+      "vertices": 12,
+      "triangles": 20,
+      "min_tri_area": 0.0453852,
+      "closed_positive_volume": true
+    },
+    "shard_08": {
+      "vertices": 10,
+      "triangles": 16,
+      "min_tri_area": 0.06256,
+      "closed_positive_volume": true
+    }
+  },
+  "totals": {
+    "body_triangles": 1244,
+    "blade_triangles": 248,
+    "scabbard_triangles": 224,
+    "shards_8_triangles": 136,
+    "grand_total_triangles": 1852,
+    "grand_total_vertices": 1216
+  }
+}

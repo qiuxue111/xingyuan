@@ -1,0 +1,545 @@
+{
+  "surface_intersection_groups": [
+    [
+      "Bowed grip",
+      "Briar barb",
+      "Bud flute",
+      "Bud flute reverse",
+      "Carved collar",
+      "Chalice fang",
+      "Chalice fang reverse",
+      "Crown thorn",
+      "Dawn rim",
+      "Drooping barb",
+      "Dusk rim",
+      "Eye ivory",
+      "Eye shadow",
+      "Floret",
+      "Inner briar",
+      "Inner briar reverse",
+      "Inward cusp",
+      "Ivory prickle",
+      "Ivory sprig",
+      "Leaflet",
+      "Lilac reflection",
+      "Lilac reflection reverse",
+      "Lower floret",
+      "Lower socket",
+      "Lunar edge",
+      "Moon pearl",
+      "Moon rim",
+      "Moon rim reverse",
+      "Orbit sickle",
+      "Orbit sickle reverse",
+      "Pearl prong",
+      "Pearl prong reverse",
+      "Pendant wing",
+      "Pendant wing reverse",
+      "Porcelain bridge",
+      "Rose lance",
+      "Satellite thorn",
+      "Scroll",
+      "Sepal hook",
+      "Sepal hook reverse",
+      "Shard spur",
+      "Short wing",
+      "Short wing reverse",
+      "Socket point",
+      "Socket point reverse",
+      "Socket relief",
+      "Socket relief reverse",
+      "Spine crystal",
+      "Split wing",
+      "Split wing reverse",
+      "Swan neck",
+      "Swan neck reverse",
+      "Tear crystal",
+      "Thorn heel",
+      "Umbral bowl",
+      "Unfurling sepal",
+      "Upper socket",
+      "Upper wing",
+      "Upper wing reverse",
+      "Upright sepal",
+      "Vine heart",
+      "Violet talon",
+      "White crook",
+      "Winged ear",
+      "Winged ear reverse"
+    ]
+  ],
+  "intersections": {
+    "Briar barb": [
+      "Lunar edge"
+    ],
+    "Lunar edge": [
+      "Briar barb",
+      "Porcelain bridge",
+      "Pearl prong",
+      "Pearl prong reverse",
+      "Chalice fang",
+      "Chalice fang reverse",
+      "Scroll",
+      "Crown thorn"
+    ],
+    "Porcelain bridge": [
+      "Lunar edge",
+      "Inward cusp",
+      "Pearl prong",
+      "Pearl prong reverse",
+      "Chalice fang",
+      "Chalice fang reverse"
+    ],
+    "Inward cusp": [
+      "Porcelain bridge",
+      "Vine heart"
+    ],
+    "Pearl prong": [
+      "Lunar edge",
+      "Moon pearl",
+      "Porcelain bridge",
+      "Pearl prong reverse",
+      "Chalice fang",
+      "Chalice fang reverse"
+    ],
+    "Moon pearl": [
+      "Pearl prong",
+      "Pearl prong reverse",
+      "Umbral bowl",
+      "Orbit sickle",
+      "Orbit sickle reverse",
+      "Moon rim",
+      "Moon rim reverse",
+      "Violet talon",
+      "Vine heart"
+    ],
+    "Pearl prong reverse": [
+      "Lunar edge",
+      "Moon pearl",
+      "Porcelain bridge",
+      "Pearl prong",
+      "Chalice fang",
+      "Chalice fang reverse"
+    ],
+    "Chalice fang": [
+      "Lunar edge",
+      "Porcelain bridge",
+      "Pearl prong",
+      "Pearl prong reverse"
+    ],
+    "Chalice fang reverse": [
+      "Lunar edge",
+      "Porcelain bridge",
+      "Pearl prong",
+      "Pearl prong reverse"
+    ],
+    "Umbral bowl": [
+      "Moon pearl",
+      "Orbit sickle",
+      "Orbit sickle reverse",
+      "Moon rim",
+      "Moon rim reverse",
+      "Lilac reflection",
+      "Lilac reflection reverse",
+      "Spine crystal",
+      "Scroll",
+      "Lower floret",
+      "Rose lance",
+      "Violet talon",
+      "Ivory sprig",
+      "Inner briar",
+      "Inner briar reverse",
+      "Vine heart",
+      "Satellite thorn",
+      "White crook",
+      "Upright sepal",
+      "Upper wing",
+      "Upper wing reverse"
+    ],
+    "Orbit sickle": [
+      "Moon pearl",
+      "Umbral bowl",
+      "Moon rim",
+      "Lilac reflection",
+      "Spine crystal",
+      "Scroll",
+      "Inner briar"
+    ],
+    "Orbit sickle reverse": [
+      "Moon pearl",
+      "Umbral bowl",
+      "Moon rim reverse",
+      "Lilac reflection reverse",
+      "Spine crystal",
+      "Scroll",
+      "Inner briar reverse"
+    ],
+    "Moon rim": [
+      "Moon pearl",
+      "Umbral bowl",
+      "Orbit sickle",
+      "Lilac reflection"
+    ],
+    "Moon rim reverse": [
+      "Moon pearl",
+      "Umbral bowl",
+      "Orbit sickle reverse",
+      "Lilac reflection reverse"
+    ],
+    "Lilac reflection": [
+      "Umbral bowl",
+      "Orbit sickle",
+      "Moon rim"
+    ],
+    "Lilac reflection reverse": [
+      "Umbral bowl",
+      "Orbit sickle reverse",
+      "Moon rim reverse"
+    ],
+    "Spine crystal": [
+      "Umbral bowl",
+      "Orbit sickle",
+      "Orbit sickle reverse",
+      "Shard spur",
+      "Scroll",
+      "Unfurling sepal",
+      "Lower floret"
+    ],
+    "Shard spur": [
+      "Spine crystal",
+      "Unfurling sepal"
+    ],
+    "Scroll": [
+      "Lunar edge",
+      "Umbral bowl",
+      "Orbit sickle",
+      "Orbit sickle reverse",
+      "Spine crystal",
+      "Unfurling sepal",
+      "Crown thorn",
+      "Lower floret"
+    ],
+    "Unfurling sepal": [
+      "Spine crystal",
+      "Shard spur",
+      "Scroll",
+      "Crown thorn"
+    ],
+    "Crown thorn": [
+      "Lunar edge",
+      "Scroll",
+      "Unfurling sepal"
+    ],
+    "Lower floret": [
+      "Umbral bowl",
+      "Spine crystal",
+      "Scroll",
+      "Rose lance"
+    ],
+    "Rose lance": [
+      "Umbral bowl",
+      "Lower floret"
+    ],
+    "Violet talon": [
+      "Moon pearl",
+      "Umbral bowl",
+      "Ivory sprig",
+      "Inner briar",
+      "Inner briar reverse"
+    ],
+    "Ivory sprig": [
+      "Umbral bowl",
+      "Violet talon"
+    ],
+    "Inner briar": [
+      "Umbral bowl",
+      "Orbit sickle",
+      "Violet talon",
+      "Vine heart",
+      "Satellite thorn",
+      "Upper wing"
+    ],
+    "Inner briar reverse": [
+      "Umbral bowl",
+      "Orbit sickle reverse",
+      "Violet talon",
+      "Vine heart",
+      "Satellite thorn",
+      "Upper wing reverse"
+    ],
+    "Vine heart": [
+      "Moon pearl",
+      "Inward cusp",
+      "Umbral bowl",
+      "Inner briar",
+      "Inner briar reverse",
+      "Satellite thorn",
+      "White crook",
+      "Upright sepal",
+      "Upper wing",
+      "Upper wing reverse",
+      "Split wing",
+      "Split wing reverse",
+      "Pendant wing",
+      "Pendant wing reverse",
+      "Swan neck",
+      "Swan neck reverse",
+      "Ivory prickle",
+      "Thorn heel",
+      "Upper socket",
+      "Socket relief",
+      "Socket relief reverse"
+    ],
+    "Satellite thorn": [
+      "Umbral bowl",
+      "Inner briar",
+      "Inner briar reverse",
+      "Vine heart",
+      "White crook",
+      "Upright sepal",
+      "Upper wing",
+      "Upper wing reverse",
+      "Split wing",
+      "Split wing reverse"
+    ],
+    "White crook": [
+      "Umbral bowl",
+      "Vine heart",
+      "Satellite thorn",
+      "Upright sepal"
+    ],
+    "Upright sepal": [
+      "Umbral bowl",
+      "Vine heart",
+      "Satellite thorn",
+      "White crook"
+    ],
+    "Upper wing": [
+      "Umbral bowl",
+      "Inner briar",
+      "Vine heart",
+      "Satellite thorn",
+      "Split wing",
+      "Pendant wing",
+      "Short wing",
+      "Swan neck"
+    ],
+    "Upper wing reverse": [
+      "Umbral bowl",
+      "Inner briar reverse",
+      "Vine heart",
+      "Satellite thorn",
+      "Split wing reverse",
+      "Pendant wing reverse",
+      "Short wing reverse",
+      "Swan neck reverse"
+    ],
+    "Split wing": [
+      "Vine heart",
+      "Satellite thorn",
+      "Upper wing",
+      "Pendant wing",
+      "Short wing"
+    ],
+    "Split wing reverse": [
+      "Vine heart",
+      "Satellite thorn",
+      "Upper wing reverse",
+      "Pendant wing reverse",
+      "Short wing reverse"
+    ],
+    "Pendant wing": [
+      "Vine heart",
+      "Upper wing",
+      "Split wing"
+    ],
+    "Pendant wing reverse": [
+      "Vine heart",
+      "Upper wing reverse",
+      "Split wing reverse"
+    ],
+    "Short wing": [
+      "Upper wing",
+      "Split wing",
+      "Swan neck"
+    ],
+    "Short wing reverse": [
+      "Upper wing reverse",
+      "Split wing reverse",
+      "Swan neck reverse"
+    ],
+    "Swan neck": [
+      "Vine heart",
+      "Upper wing",
+      "Short wing",
+      "Swan neck reverse",
+      "Ivory prickle",
+      "Thorn heel"
+    ],
+    "Swan neck reverse": [
+      "Vine heart",
+      "Upper wing reverse",
+      "Short wing reverse",
+      "Swan neck",
+      "Ivory prickle",
+      "Thorn heel"
+    ],
+    "Floret": [
+      "Leaflet",
+      "Ivory prickle"
+    ],
+    "Leaflet": [
+      "Floret",
+      "Ivory prickle"
+    ],
+    "Ivory prickle": [
+      "Vine heart",
+      "Swan neck",
+      "Swan neck reverse",
+      "Leaflet",
+      "Floret"
+    ],
+    "Thorn heel": [
+      "Vine heart",
+      "Swan neck",
+      "Swan neck reverse",
+      "Upper socket"
+    ],
+    "Upper socket": [
+      "Vine heart",
+      "Thorn heel",
+      "Socket relief",
+      "Socket relief reverse",
+      "Eye ivory",
+      "Eye shadow"
+    ],
+    "Socket relief": [
+      "Vine heart",
+      "Upper socket"
+    ],
+    "Socket relief reverse": [
+      "Vine heart",
+      "Upper socket"
+    ],
+    "Eye ivory": [
+      "Upper socket",
+      "Eye shadow",
+      "Bowed grip"
+    ],
+    "Eye shadow": [
+      "Upper socket",
+      "Eye ivory",
+      "Bowed grip"
+    ],
+    "Bowed grip": [
+      "Eye ivory",
+      "Eye shadow",
+      "Lower socket",
+      "Socket point",
+      "Socket point reverse"
+    ],
+    "Lower socket": [
+      "Bowed grip",
+      "Socket point",
+      "Socket point reverse",
+      "Carved collar",
+      "Winged ear",
+      "Winged ear reverse"
+    ],
+    "Socket point": [
+      "Bowed grip",
+      "Lower socket",
+      "Socket point reverse"
+    ],
+    "Socket point reverse": [
+      "Bowed grip",
+      "Lower socket",
+      "Socket point"
+    ],
+    "Carved collar": [
+      "Lower socket",
+      "Winged ear",
+      "Winged ear reverse",
+      "Sepal hook",
+      "Sepal hook reverse",
+      "Drooping barb",
+      "Tear crystal",
+      "Bud flute",
+      "Bud flute reverse",
+      "Dusk rim"
+    ],
+    "Winged ear": [
+      "Lower socket",
+      "Carved collar",
+      "Winged ear reverse",
+      "Sepal hook",
+      "Drooping barb",
+      "Tear crystal",
+      "Bud flute"
+    ],
+    "Winged ear reverse": [
+      "Lower socket",
+      "Carved collar",
+      "Winged ear",
+      "Sepal hook reverse",
+      "Drooping barb",
+      "Tear crystal",
+      "Bud flute reverse"
+    ],
+    "Sepal hook": [
+      "Carved collar",
+      "Winged ear",
+      "Bud flute"
+    ],
+    "Sepal hook reverse": [
+      "Carved collar",
+      "Winged ear reverse",
+      "Bud flute reverse"
+    ],
+    "Drooping barb": [
+      "Carved collar",
+      "Winged ear",
+      "Winged ear reverse",
+      "Tear crystal",
+      "Bud flute",
+      "Bud flute reverse",
+      "Dawn rim"
+    ],
+    "Tear crystal": [
+      "Carved collar",
+      "Winged ear",
+      "Winged ear reverse",
+      "Drooping barb",
+      "Bud flute",
+      "Bud flute reverse",
+      "Dawn rim",
+      "Dusk rim"
+    ],
+    "Bud flute": [
+      "Carved collar",
+      "Winged ear",
+      "Sepal hook",
+      "Drooping barb",
+      "Tear crystal",
+      "Dusk rim"
+    ],
+    "Bud flute reverse": [
+      "Carved collar",
+      "Winged ear reverse",
+      "Sepal hook reverse",
+      "Drooping barb",
+      "Tear crystal",
+      "Dusk rim"
+    ],
+    "Dawn rim": [
+      "Drooping barb",
+      "Tear crystal"
+    ],
+    "Dusk rim": [
+      "Carved collar",
+      "Tear crystal",
+      "Bud flute",
+      "Bud flute reverse"
+    ]
+  }
+}

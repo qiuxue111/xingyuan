@@ -1,0 +1,46 @@
+{
+  "key.categories.firefly_sword": "Firefly Sword",
+  "key.firefly_sword.dodge": "SAM Dodge Dash / Locked Air-Trick",
+
+  "entity.firefly_sword.firefly_drive": "Firefly Crescent Sword Wave",
+  "entity.firefly_sword.firefly_phantom_sword": "SAM Phantom Firefly Blade",
+  "entity.firefly_sword.firefly_nova": "Scorched Starlight Rift",
+  "entity.firefly_sword.firefly_cataclysm": "Scorched Star Apocalypse Domain",
+
+  "item.firefly_sword.firefly_sword": "Firefly's Spring Missive Sword",
+  "item.firefly_sword.firefly_sword.tooltip": "Luminous SAM frosted crystal-glass energy blade",
+  "item.firefly_sword.firefly_sword.skill_tip": "LMB: Fast/Slow Slash · Shift: Lock-On · V: SAM Dodge Dash · No-CD RMB: Crescent Wave",
+  "item.firefly_sword.firefly_sword_resonant": "Firefly's Spring Missive \"Starlight Overdrive\"",
+  "item.firefly_sword.firefly_sword_resonant.tooltip": "SAM Overdrive Crystal-Glass Blade · Crescent Waves, Phantom Blades & Remote Starlight Rift",
+  "item.firefly_sword.firefly_sword_resonant.skill_tip": "No-CD RMB: Tap Cross Wave / Hold Overdrive (Gold Flash = Empowered) · Shift: Lock-On · V: Dodge / Blink",
+  "item.firefly_sword.firefly_sword_ultimate": "Firefly's Final Missive \"Scorched Star Apocalypse\"",
+  "item.firefly_sword.firefly_sword_ultimate.tooltip": "Final Form · Sky-Eclipse Cataclysm that annihilates all monsters & bosses with ZERO block damage",
+  "item.firefly_sword.firefly_sword_ultimate.skill_tip": "No-CD RMB: 3-Way Annihilation Waves / Hold Finale [Scorched Star Apocalypse] · Shift: Lock-On · V: Dodge",
+
+  "firefly_sword.tooltip.power_sync": "✦ Modpack Power Sync: Top [%s] %s ATK -> This Tier %s ATK (%s, min %s)",
+  "firefly_sword.tooltip.ultimate_apocalypse_line": "✦ Finale: Scorched Star Apocalypse (Sky Eclipse · 90-Block Orbital Beam · 48~64-Block Wipe)",
+  "firefly_sword.tooltip.ultimate_annihilate_line": "✦ Absolute Verdict: Melee, Waves & Domain one-shot monsters & bosses (zero terrain break)",
+  "firefly_sword.tooltip.ultimate_passive_line": "✦ Final Aegis: Permanent Fire Resist · Swiftness II · Resistance II · Full Heal on Finale",
+
+  "firefly_sword.tooltip.sa_line": "✦ Skill: %s (Charged Surge · Remote Scorched Starlight Rift)",
+  "firefly_sword.tooltip.se_combustion_line": "✦ Talent: %s [Lv.20] (Fire Resist · Swiftness / Crit Bonus / Burn Siphon)",
+  "firefly_sword.tooltip.se_scorched_line": "✦ Resonance: %s [Lv.30] (Emerald Burn Implant · Remote & Burning AoE Super Break)",
+
+  "firefly_sword.hud.sa_charged": "✦ Charged · Release RMB for [Dying Star Overload]",
+  "firefly_sword.hud.sa_just_ready": "★ JUST OVERDRIVE READY! Release now for Full Form ★",
+  "firefly_sword.hud.sa_cast": "✦ Dying Star Overload · Scorched Starlight",
+  "firefly_sword.hud.sa_just_cast": "★ Dying Star Overload · I will set the seas ablaze! ★",
+  "firefly_sword.hud.combustion_active": "✦ Complete Combustion · SAM Overdrive Active ✦",
+  "firefly_sword.hud.perfect_dodge": "★ PERFECT DODGE! Combustion Heat Surged ★",
+  "firefly_sword.hud.ultimate_charged": "✦ Apocalypse Ready · Release RMB for [Scorched Star Apocalypse]",
+  "firefly_sword.hud.ultimate_just_ready": "★ PERFECT FINALE JUST! Release to unleash 64-Block Sky Cataclysm ★",
+  "firefly_sword.hud.ultimate_cast": "★ APOCALYPSE UNLEASHED · Scorched Star Cataclysm! ★",
+  "firefly_sword.hud.ultimate_just_cast": "★ FINAL COMBUSTION · I will set the heavens and seas ablaze! ★",
+
+  "slash_art.firefly_sword.dying_star_overload": "Dying Star Overload · Scorched Starlight",
+  "slash_art.firefly_sword.dying_star_overload.desc": "Launches forward with SAM thrusters, unleashes twin crossed cyan-mint energy drives, and triggers a remote Starlight Rift detonation that ignites and marks enemies.\nJust-Frame Release: heals 1 heart, upgrades to a 3-way drive fan, summons 4 emerald Phantom Blades, and fires a delayed aftershock nova.",
+  "se.firefly_sword.complete_combustion": "Complete Combustion",
+  "se.firefly_sword.complete_combustion.desc": "Active at Lv.20+ (or Creative): grants Fire Resistance and bonus slash damage; at >=50% combat heat or <=65% HP enters Complete Combustion for Swiftness, stronger crit bonus damage, and periodic life siphon on burning foes.",
+  "se.firefly_sword.scorched_earth_resonance": "Scorched Earth Resonance",
+  "se.firefly_sword.scorched_earth_resonance.desc": "Active at Lv.30+ (or Creative): implants 4s emerald burn and Glowing mark on hit; remote empowered hits or hitting an already-burning enemy detonates Scorched Super Break (1.5s per-target cooldown), dealing magic break damage and splashing 50% damage + flame within 3.2 blocks."
+}

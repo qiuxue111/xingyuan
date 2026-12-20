@@ -1,0 +1,121 @@
+{
+  "minecraft": "1.21.1",
+  "target_neoforge": "21.1.268",
+  "pack_format": 34,
+  "item_model": "assets/castorice_scythe/models/item/castorice_scythe.json",
+  "triangles": 6000,
+  "expected_baked_quads": 6000,
+  "passes": {
+    "body": {
+      "positions": 2722,
+      "uvs": 2722,
+      "normals": 4933,
+      "triangles": 5192,
+      "bounds_blocks": [
+        [
+          0.463709675,
+          -0.851209675,
+          0.3974194062
+        ],
+        [
+          1.4794354812,
+          1.7169354812,
+          0.6025805937
+        ]
+      ],
+      "uv_range": [
+        [
+          0.00878906,
+          0.00878906
+        ],
+        [
+          0.99121094,
+          0.99023438
+        ]
+      ],
+      "opposed_normals": 0,
+      "duplicate_triangles": 0,
+      "boundary_edges": 0,
+      "edges_over_two_faces": 0,
+      "render_type": "minecraft:solid",
+      "baked_light": 0,
+      "texture": "assets/castorice_scythe/textures/item/castorice_scythe_body.png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "translucent_texels": 0
+    },
+    "blade": {
+      "positions": 408,
+      "uvs": 408,
+      "normals": 669,
+      "triangles": 808,
+      "bounds_blocks": [
+        [
+          -0.3201612875,
+          1.1935483875,
+          0.4653225812
+        ],
+        [
+          1.2274193562,
+          1.87419355,
+          0.5346774187
+        ]
+      ],
+      "uv_range": [
+        [
+          0.01171875,
+          0.01171875
+        ],
+        [
+          0.98828125,
+          0.98339844
+        ]
+      ],
+      "opposed_normals": 0,
+      "duplicate_triangles": 0,
+      "boundary_edges": 0,
+      "edges_over_two_faces": 0,
+      "render_type": "minecraft:translucent",
+      "baked_light": 15,
+      "texture": "assets/castorice_scythe/textures/item/castorice_scythe_blade.png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        195,
+        251
+      ],
+      "translucent_texels": 1048576
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "verified": [
+    "ZIP CRC and expanded file equality",
+    "JSON > OBJ > MTL > PNG resolution",
+    "Vertex, normal, winding-index and UV round trip",
+    "PNG size and alpha"
+  ],
+  "limitations": [
+    "Static resource checks only. No game launch or model baking.",
+    "Item registration, shaders, transparency sorting and frame rate untested."
+  ],
+  "zip_sha256": "a11a1a8f39fdd64ab2dbbe6a9a11db25a2c4cf80ea75e4967baba20e145ed930",
+  "files_sha256": {
+    "assets/castorice_scythe/models/item/castorice_scythe.json": "8f2c5ddbd554d02feeab71c4711bc73389ac618709b6e764993eb21db83c3cfa",
+    "assets/castorice_scythe/models/item/castorice_scythe_blade.mtl": "0b6f9e05fe222ab71313ef91500bdae1ad98138df8e7c3596a6fb4b4b95299b1",
+    "assets/castorice_scythe/models/item/castorice_scythe_blade.obj": "c626a3be7b281f8473c23d15f83c84a8f3329ff13b3c2d10550c496ee7c7e5eb",
+    "assets/castorice_scythe/models/item/castorice_scythe_body.mtl": "db2d2bf2ae5aa0db73bc8b88571d639060328c4ca8ef97f8c916e170594ec693",
+    "assets/castorice_scythe/models/item/castorice_scythe_body.obj": "3c3f478aeef64c08f21f1e0f06b5318c41b564495c518b89e29a8adacedf1b1d",
+    "assets/castorice_scythe/textures/item/castorice_scythe_blade.png": "a74f7a80f9120e810d4261b2223376c6404d36c86a96359bd9011964042e799b",
+    "assets/castorice_scythe/textures/item/castorice_scythe_body.png": "17f78a0ba70a8d043e6b2afe675b66037445c95739cdb4a9706a9c3e2547895e",
+    "pack.mcmeta": "f1adaa6a33e4069d69da0939394c5b2c230efcb1cc0f3ad6fad1ccb6450c249d"
+  }
+}

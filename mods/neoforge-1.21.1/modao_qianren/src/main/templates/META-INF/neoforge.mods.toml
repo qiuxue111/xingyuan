@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Thousand Demon Daggers (魔刀千刃)"
+authors="${mod_authors}"
+description='''Adds the three-tier Thousand Demon Daggers (魔刀千刃) Tang-dao weapon series for Minecraft 1.21.1 NeoForge with translucent amethyst OBJ mesh, 136-220 batched 3D flying crystal shards, Stage 1 split 3-beat linear extension slashes, Stage 2 hold-to-channel auto-homing shard swarm, Stage 3 LMB->RMB ultimate (cone burst -> self orbit -> 60m high-speed homing storm), and one-by-one fly-in crystal blade reassembly in hand.'''
+
+[[mixins]]
+config="modao_qianren.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

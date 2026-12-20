@@ -1,0 +1,28 @@
+# Pollux | diffuse RGBA only. The separate emission pass uses additive RGB.
+
+newmtl body
+Ka 0.000 0.000 0.000
+Kd 1.000 1.000 1.000
+Ks 0.000 0.000 0.000
+d 1.000
+illum 1
+map_Kd ../../../textures/entity/pollux_dragon/pollux_body_spectral.png
+# RenderType.eyes ../../../textures/entity/pollux_dragon/pollux_body_glow.png
+
+newmtl eyes
+Ka 0.000 0.000 0.000
+Kd 1.000 1.000 1.000
+Ks 0.000 0.000 0.000
+d 1.000
+illum 1
+map_Kd ../../../textures/entity/pollux_dragon/pollux_body_spectral.png
+# RenderType.eyes ../../../textures/entity/pollux_dragon/pollux_body_glow.png
+
+newmtl wings
+Ka 0.000 0.000 0.000
+Kd 1.000 1.000 1.000
+Ks 0.000 0.000 0.000
+d 1.000
+illum 1
+map_Kd ../../../textures/entity/pollux_dragon/pollux_wing_spectral.png
+# RenderType.eyes ../../../textures/entity/pollux_dragon/pollux_wing_glow.png

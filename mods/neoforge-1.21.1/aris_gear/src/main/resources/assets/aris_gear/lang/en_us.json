@@ -1,0 +1,22 @@
+{
+  "itemGroup.aris_gear.main": "Aris Armed Gear",
+  "item.aris_gear.aris_helmet": "Aris Gear - Halo & Cyber Ears",
+  "item.aris_gear.aris_chestplate": "Aris Gear - Floating Wing Carrier",
+  "item.aris_gear.aris_leggings": "Aris Gear - Waist Wing Stabilizers",
+  "item.aris_gear.aris_boots": "Aris Gear - Vernier Thruster Boots",
+  "item.aris_gear.aris_railgun": "Sword of Light - Railgun",
+  "key.categories.aris_gear": "Aris Armed Gear",
+  "key.aris_gear.toggle_avatar": "Toggle Steve Floating / Aris OBJ Model",
+  "key.aris_gear.toggle_steve_boots": "Toggle Steve Heel Thruster Pods",
+  "tooltip.aris_gear.flight_none": "Flight Time: +0s (Full-Set Core Controller)",
+  "tooltip.aris_gear.flight_bonus": "Flight Time: +%ss",
+  "tooltip.aris_gear.full_set": "Full Set (4/4): 60s Flight + Blue-White Thruster Plumes",
+  "tooltip.aris_gear.mode_hint": "Press [%s] to toggle Steve Floating / Aris Fitted OBJ",
+  "tooltip.aris_gear.railgun_hint": "Right-click to fire a high-velocity cyan-white rail beam",
+  "message.aris_gear.mode_aris": "§b[Aris Gear] §fSwitched to: §bChibi Aris Fitted OBJ Model",
+  "message.aris_gear.mode_steve": "§b[Aris Gear] §fSwitched to: §eSteve Floating Gear Mode",
+  "message.aris_gear.steve_boots_on": "§b[Aris Gear] §fSteve Heel Thruster Pods: §aON",
+  "message.aris_gear.steve_boots_off": "§b[Aris Gear] §fSteve Heel Thruster Pods: §7OFF",
+  "hud.aris_gear.flight_title": "THRUST",
+  "hud.aris_gear.full_set_tag": "FULL SET 60s"
+}

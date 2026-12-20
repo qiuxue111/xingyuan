@@ -1,0 +1,461 @@
+{
+  "parts": {
+    "Lunar edge": {
+      "section": "01   Frost crescent",
+      "material": "blade",
+      "vertices": 370,
+      "triangles": 736,
+      "smallest_area": 0.004504829
+    },
+    "Briar barb": {
+      "section": "01   Frost crescent",
+      "material": "barb",
+      "vertices": 38,
+      "triangles": 72,
+      "smallest_area": 0.004924203
+    },
+    "Moon pearl": {
+      "section": "02   Pearl and chalice",
+      "material": "pearl",
+      "vertices": 314,
+      "triangles": 624,
+      "smallest_area": 0.014390802
+    },
+    "Porcelain bridge": {
+      "section": "02   Pearl and chalice",
+      "material": "white",
+      "vertices": 68,
+      "triangles": 132,
+      "smallest_area": 0.023720098
+    },
+    "Inward cusp": {
+      "section": "02   Pearl and chalice",
+      "material": "lace",
+      "vertices": 50,
+      "triangles": 96,
+      "smallest_area": 0.01718733
+    },
+    "Pearl prong": {
+      "section": "02   Pearl and chalice",
+      "material": "thorn",
+      "vertices": 34,
+      "triangles": 64,
+      "smallest_area": 0.04226455
+    },
+    "Pearl prong reverse": {
+      "section": "02   Pearl and chalice",
+      "material": "thorn",
+      "vertices": 34,
+      "triangles": 64,
+      "smallest_area": 0.04226455
+    },
+    "Chalice fang": {
+      "section": "02   Pearl and chalice",
+      "material": "rose",
+      "vertices": 22,
+      "triangles": 40,
+      "smallest_area": 0.014934202
+    },
+    "Chalice fang reverse": {
+      "section": "02   Pearl and chalice",
+      "material": "rose",
+      "vertices": 22,
+      "triangles": 40,
+      "smallest_area": 0.014934202
+    },
+    "Umbral bowl": {
+      "section": "02   Pearl and chalice",
+      "material": "violet",
+      "vertices": 74,
+      "triangles": 144,
+      "smallest_area": 0.069262069
+    },
+    "Orbit sickle": {
+      "section": "02   Pearl and chalice",
+      "material": "rose",
+      "vertices": 80,
+      "triangles": 156,
+      "smallest_area": 0.013032097
+    },
+    "Orbit sickle reverse": {
+      "section": "02   Pearl and chalice",
+      "material": "rose",
+      "vertices": 80,
+      "triangles": 156,
+      "smallest_area": 0.013032097
+    },
+    "Moon rim": {
+      "section": "02   Pearl and chalice",
+      "material": "iris",
+      "vertices": 38,
+      "triangles": 72,
+      "smallest_area": 0.016394011
+    },
+    "Moon rim reverse": {
+      "section": "02   Pearl and chalice",
+      "material": "iris",
+      "vertices": 38,
+      "triangles": 72,
+      "smallest_area": 0.016394011
+    },
+    "Lilac reflection": {
+      "section": "02   Pearl and chalice",
+      "material": "iris",
+      "vertices": 22,
+      "triangles": 40,
+      "smallest_area": 0.031618196
+    },
+    "Lilac reflection reverse": {
+      "section": "02   Pearl and chalice",
+      "material": "iris",
+      "vertices": 22,
+      "triangles": 40,
+      "smallest_area": 0.031618196
+    },
+    "Spine crystal": {
+      "section": "03   Amethyst thorn",
+      "material": "lance",
+      "vertices": 74,
+      "triangles": 144,
+      "smallest_area": 0.003254971
+    },
+    "Shard spur": {
+      "section": "03   Amethyst thorn",
+      "material": "violet",
+      "vertices": 18,
+      "triangles": 32,
+      "smallest_area": 0.059827575
+    },
+    "Scroll": {
+      "section": "03   Amethyst thorn",
+      "material": "lace",
+      "vertices": 104,
+      "triangles": 204,
+      "smallest_area": 0.005031991
+    },
+    "Unfurling sepal": {
+      "section": "03   Amethyst thorn",
+      "material": "white",
+      "vertices": 62,
+      "triangles": 120,
+      "smallest_area": 0.023424197
+    },
+    "Crown thorn": {
+      "section": "03   Amethyst thorn",
+      "material": "shell",
+      "vertices": 18,
+      "triangles": 32,
+      "smallest_area": 0.052073184
+    },
+    "Lower floret": {
+      "section": "03   Amethyst thorn",
+      "material": "shell",
+      "vertices": 38,
+      "triangles": 72,
+      "smallest_area": 0.013825692
+    },
+    "Rose lance": {
+      "section": "03   Amethyst thorn",
+      "material": "rose",
+      "vertices": 34,
+      "triangles": 64,
+      "smallest_area": 0.040065189
+    },
+    "Violet talon": {
+      "section": "03   Amethyst thorn",
+      "material": "violet",
+      "vertices": 30,
+      "triangles": 56,
+      "smallest_area": 0.084924298
+    },
+    "Ivory sprig": {
+      "section": "03   Amethyst thorn",
+      "material": "lily",
+      "vertices": 32,
+      "triangles": 60,
+      "smallest_area": 0.013073385
+    },
+    "Inner briar": {
+      "section": "03   Amethyst thorn",
+      "material": "violet",
+      "vertices": 30,
+      "triangles": 56,
+      "smallest_area": 0.039376154
+    },
+    "Inner briar reverse": {
+      "section": "03   Amethyst thorn",
+      "material": "violet",
+      "vertices": 30,
+      "triangles": 56,
+      "smallest_area": 0.039376154
+    },
+    "Vine heart": {
+      "section": "04   Butterfly vine",
+      "material": "violet",
+      "vertices": 122,
+      "triangles": 240,
+      "smallest_area": 0.058749777
+    },
+    "Satellite thorn": {
+      "section": "04   Butterfly vine",
+      "material": "iris",
+      "vertices": 22,
+      "triangles": 40,
+      "smallest_area": 0.060402269
+    },
+    "White crook": {
+      "section": "04   Butterfly vine",
+      "material": "lily",
+      "vertices": 62,
+      "triangles": 120,
+      "smallest_area": 0.00485648
+    },
+    "Upright sepal": {
+      "section": "04   Butterfly vine",
+      "material": "lace",
+      "vertices": 32,
+      "triangles": 60,
+      "smallest_area": 0.028151271
+    },
+    "Upper wing": {
+      "section": "04   Butterfly vine",
+      "material": "lily",
+      "vertices": 44,
+      "triangles": 84,
+      "smallest_area": 0.009699924
+    },
+    "Upper wing reverse": {
+      "section": "04   Butterfly vine",
+      "material": "lily",
+      "vertices": 44,
+      "triangles": 84,
+      "smallest_area": 0.009699924
+    },
+    "Split wing": {
+      "section": "04   Butterfly vine",
+      "material": "shell",
+      "vertices": 20,
+      "triangles": 36,
+      "smallest_area": 0.030594411
+    },
+    "Split wing reverse": {
+      "section": "04   Butterfly vine",
+      "material": "shell",
+      "vertices": 20,
+      "triangles": 36,
+      "smallest_area": 0.030594411
+    },
+    "Pendant wing": {
+      "section": "04   Butterfly vine",
+      "material": "white",
+      "vertices": 32,
+      "triangles": 60,
+      "smallest_area": 0.017608448
+    },
+    "Pendant wing reverse": {
+      "section": "04   Butterfly vine",
+      "material": "white",
+      "vertices": 32,
+      "triangles": 60,
+      "smallest_area": 0.017608448
+    },
+    "Short wing": {
+      "section": "04   Butterfly vine",
+      "material": "shell",
+      "vertices": 20,
+      "triangles": 36,
+      "smallest_area": 0.020578867
+    },
+    "Short wing reverse": {
+      "section": "04   Butterfly vine",
+      "material": "shell",
+      "vertices": 20,
+      "triangles": 36,
+      "smallest_area": 0.020578867
+    },
+    "Swan neck": {
+      "section": "04   Butterfly vine",
+      "material": "white",
+      "vertices": 50,
+      "triangles": 96,
+      "smallest_area": 0.033863552
+    },
+    "Swan neck reverse": {
+      "section": "04   Butterfly vine",
+      "material": "white",
+      "vertices": 50,
+      "triangles": 96,
+      "smallest_area": 0.033863552
+    },
+    "Leaflet": {
+      "section": "04   Butterfly vine",
+      "material": "lace",
+      "vertices": 32,
+      "triangles": 60,
+      "smallest_area": 0.011105763
+    },
+    "Floret": {
+      "section": "04   Butterfly vine",
+      "material": "shell",
+      "vertices": 14,
+      "triangles": 24,
+      "smallest_area": 0.040802245
+    },
+    "Ivory prickle": {
+      "section": "04   Butterfly vine",
+      "material": "lily",
+      "vertices": 18,
+      "triangles": 32,
+      "smallest_area": 0.043807425
+    },
+    "Thorn heel": {
+      "section": "04   Butterfly vine",
+      "material": "rose",
+      "vertices": 26,
+      "triangles": 48,
+      "smallest_area": 0.056837152
+    },
+    "Upper socket": {
+      "section": "05   Openwork bow",
+      "material": "stem",
+      "vertices": 66,
+      "triangles": 128,
+      "smallest_area": 0.017810898
+    },
+    "Socket relief": {
+      "section": "05   Openwork bow",
+      "material": "opal",
+      "vertices": 22,
+      "triangles": 40,
+      "smallest_area": 0.033797756
+    },
+    "Socket relief reverse": {
+      "section": "05   Openwork bow",
+      "material": "opal",
+      "vertices": 22,
+      "triangles": 40,
+      "smallest_area": 0.033797756
+    },
+    "Eye ivory": {
+      "section": "05   Openwork bow",
+      "material": "lace",
+      "vertices": 26,
+      "triangles": 48,
+      "smallest_area": 0.058044346
+    },
+    "Eye shadow": {
+      "section": "05   Openwork bow",
+      "material": "iris",
+      "vertices": 32,
+      "triangles": 60,
+      "smallest_area": 0.038260041
+    },
+    "Bowed grip": {
+      "section": "05   Openwork bow",
+      "material": "shaft",
+      "vertices": 114,
+      "triangles": 224,
+      "smallest_area": 0.021102232
+    },
+    "Lower socket": {
+      "section": "05   Openwork bow",
+      "material": "root",
+      "vertices": 58,
+      "triangles": 112,
+      "smallest_area": 0.048819071
+    },
+    "Socket point": {
+      "section": "05   Openwork bow",
+      "material": "lily",
+      "vertices": 14,
+      "triangles": 24,
+      "smallest_area": 0.130558673
+    },
+    "Socket point reverse": {
+      "section": "05   Openwork bow",
+      "material": "lily",
+      "vertices": 14,
+      "triangles": 24,
+      "smallest_area": 0.130558673
+    },
+    "Carved collar": {
+      "section": "06   Lotus blade",
+      "material": "lace",
+      "vertices": 34,
+      "triangles": 64,
+      "smallest_area": 0.054781174
+    },
+    "Winged ear": {
+      "section": "06   Lotus blade",
+      "material": "opal",
+      "vertices": 44,
+      "triangles": 84,
+      "smallest_area": 0.009504362
+    },
+    "Winged ear reverse": {
+      "section": "06   Lotus blade",
+      "material": "opal",
+      "vertices": 44,
+      "triangles": 84,
+      "smallest_area": 0.009504362
+    },
+    "Sepal hook": {
+      "section": "06   Lotus blade",
+      "material": "white",
+      "vertices": 10,
+      "triangles": 16,
+      "smallest_area": 0.063322179
+    },
+    "Sepal hook reverse": {
+      "section": "06   Lotus blade",
+      "material": "white",
+      "vertices": 10,
+      "triangles": 16,
+      "smallest_area": 0.063322179
+    },
+    "Drooping barb": {
+      "section": "06   Lotus blade",
+      "material": "shell",
+      "vertices": 32,
+      "triangles": 60,
+      "smallest_area": 0.016872531
+    },
+    "Tear crystal": {
+      "section": "06   Lotus blade",
+      "material": "bud",
+      "vertices": 72,
+      "triangles": 140,
+      "smallest_area": 0.013518915
+    },
+    "Bud flute": {
+      "section": "06   Lotus blade",
+      "material": "white",
+      "vertices": 20,
+      "triangles": 36,
+      "smallest_area": 0.055435603
+    },
+    "Bud flute reverse": {
+      "section": "06   Lotus blade",
+      "material": "white",
+      "vertices": 20,
+      "triangles": 36,
+      "smallest_area": 0.055435603
+    },
+    "Dawn rim": {
+      "section": "06   Lotus blade",
+      "material": "shell",
+      "vertices": 22,
+      "triangles": 40,
+      "smallest_area": 0.037825138
+    },
+    "Dusk rim": {
+      "section": "06   Lotus blade",
+      "material": "lace",
+      "vertices": 18,
+      "triangles": 32,
+      "smallest_area": 0.042227372
+    }
+  },
+  "triangles": 6000,
+  "closed_components": 65
+}

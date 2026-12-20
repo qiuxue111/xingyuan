@@ -1,0 +1,8 @@
+{
+  "budgets": {
+    "components": 120,
+    "declared_faces": 650,
+    "texture_pixels": 20000
+  },
+  "lanes": []
+}

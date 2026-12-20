@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Cyrene's Bow (昔涟之弓 · 『∞』的誓约)"
+logoFile="assets/cyrene_bow/icon.png"
+authors="${mod_authors}"
+description='''Adds Cyrene's three-tier sculpted crystal-wing bow (昔涟之弓: 往昔的起点 / 盛放的乐土 / 星旅定制『∞』的誓约) for Minecraft 1.21.1 NeoForge with Normal & Luminous Crystal Skin OBJ models, dynamic animated starlight bowstring & golden starburst charge flares, HSR-inspired Recollection (追忆) HUD, Elysium True-Damage Domain (盛放吧！来世的乐土), Enhanced Ripple Arrows (向着爱与明天♪), Orbiting Mem-Spirit Sentinel (花与箭的舞曲), and Infinity Oath Ultimate (诗的「◦」誓约的「∞」).'''
+
+[[mixins]]
+config="cyrene_bow.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

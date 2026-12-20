@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "gui_light": "front",
+  "render_type": "castorice_scythe:item_emissive_blade",
+  "textures": {
+    "layer0": "castorice_scythe:item/castorice_scythe_pollux_gui"
+  }
+}

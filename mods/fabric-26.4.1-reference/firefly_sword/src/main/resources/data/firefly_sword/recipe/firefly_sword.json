@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "D": "minecraft:diamond",
+    "P": "minecraft:prismarine_crystals",
+    "G": "minecraft:gold_ingot",
+    "B": "minecraft:blaze_rod"
+  },
+  "pattern": [
+    " D ",
+    "PDP",
+    "GBG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "firefly_sword:firefly_sword"
+  }
+}

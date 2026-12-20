@@ -1,0 +1,702 @@
+{
+  "asset": "死龙·玻吕刻斯 / Pollux",
+  "minecraft": "1.21.1",
+  "loader": "NeoForge",
+  "namespace": "castorice_scythe",
+  "source": {
+    "archive": "Pollux_by_Pandappuccino_0badc4a97ab1d1b4043f660a19599687.zip",
+    "archive_sha256": "7acdfc135bc8852ea4478702b5e06de1aadd5cec10ed763622182b10f6c16519",
+    "sha256": {
+      "Pollux.pmx": "0b5022dea9bd408bf0ec6cb6121c45f8f75c400450f51a6426707a6659fdb285",
+      "Servant_CastoriceServant_00_Body_Color_A_L.png": "3258ecba0aab13b31dab8f243332f0a2a9bf4cf27743e977ee89934d3646a141",
+      "Servant_CastoriceServant_00_Wing_Color.png": "2238dbab6d50aefb3d362f673ac3d496621d7f08f80e6585b8400ff251893677"
+    },
+    "vertices": 31218,
+    "triangles": 34780,
+    "bones": 165,
+    "unreferenced_vertices": 1768,
+    "wing_alpha_u8_histogram": {
+      "254": 853722,
+      "255": 3340582
+    },
+    "wing_alpha_note": "原图没有透明孔。保留翼面几何轮廓，依照 UV 岛、原图明暗和色度生成翼骨与翼膜透明度，乘回原 Alpha。"
+  },
+  "transform": {
+    "origin_pmx": [
+      0,
+      44.05,
+      -4.68
+    ],
+    "axis_scale": [
+      0.042,
+      0.042,
+      -0.042
+    ],
+    "forward": "+Z",
+    "up": "+Y",
+    "uv_obj": [
+      "u_pmx",
+      "1-v_pmx"
+    ],
+    "uv_renderer": [
+      "u_obj",
+      "1-v_obj"
+    ],
+    "winding": "CCW",
+    "source_corner_order_zero_based": [
+      0,
+      2,
+      1
+    ],
+    "negative_dot_faces_if_source_index_order_kept": 34728,
+    "corrected_normal_corners": 252,
+    "local_rule": "local_mc = transform(pmx_vertex) - pivot_mc. Use pivot_mc for assembly. raw_bone_mc is for reference only."
+  },
+  "assembled": {
+    "vertices": 29890,
+    "triangles": 34780,
+    "material_triangles": {
+      "body": 27348,
+      "eyes": 224,
+      "wings": 7208
+    },
+    "aabb_mc": {
+      "min": [
+        -7.353433777,
+        -2.463296852,
+        -8.514599246
+      ],
+      "max": [
+        7.353433777,
+        4.382916357,
+        1.475849065
+      ]
+    },
+    "wingspan_mc": 14.706867554,
+    "ultimate_scale": 2.15,
+    "wingspan_blocks_at_2_15": 31.6197652411,
+    "aabb_at_2_15": {
+      "min": [
+        -15.8098826206,
+        -5.2960882318,
+        -18.3063883789
+      ],
+      "max": [
+        15.8098826206,
+        9.4232701676,
+        3.1730754898
+      ]
+    },
+    "uv_obj_bounds": {
+      "min": [
+        0.000386,
+        0.001686096
+      ],
+      "max": [
+        0.998535156,
+        0.998535156
+      ]
+    }
+  },
+  "pivots_mc": {
+    "body": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "jaw": [
+      0.0,
+      1.577,
+      1.027
+    ],
+    "wing_l": [
+      0.167,
+      0.418,
+      0.407
+    ],
+    "wing_r": [
+      -0.167,
+      0.418,
+      0.407
+    ],
+    "tail": [
+      0.0,
+      -0.008,
+      -1.59
+    ]
+  },
+  "breath_origin_mc": [
+    0.0,
+    1.43378365,
+    1.466998665
+  ],
+  "breath": {
+    "space": "assembled model before entity translation, yaw, pitch and uniform scale",
+    "basis": "midpoint of paired forward lip vertices on bones 36 and 25",
+    "upper_lip_mc": [
+      0.0,
+      1.43557584,
+      1.47584907
+    ],
+    "lower_lip_bind_mc": [
+      0.0,
+      1.43199146,
+      1.45814826
+    ],
+    "lower_lip_jaw_local": [
+      0.0,
+      -0.14500854,
+      0.43114826
+    ],
+    "closed_mc": [
+      0.0,
+      1.43378365,
+      1.466998665
+    ],
+    "jaw_x_22deg_mc": [
+      0.0,
+      1.358307641,
+      1.4241408102
+    ],
+    "closed_scaled_2_15": [
+      0.0,
+      3.0826348475,
+      3.1540471298
+    ],
+    "formula": "0.5 * (upper_lip_mc + jaw_pivot_mc + Rx(jaw_degrees) * lower_lip_jaw_local)"
+  },
+  "parts": {
+    "body": {
+      "file": "export/neoforge_1.21.1/models/entity/pollux_dragon/pollux_body.obj",
+      "bone_index": 3,
+      "bone": "upper_body3",
+      "pivot_mc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "raw_bone_mc": [
+        0.0,
+        -0.0002067123,
+        -0.0001965538
+      ],
+      "vertices": 20398,
+      "triangles": 24218,
+      "material_triangles": {
+        "body": 23702,
+        "eyes": 224,
+        "wings": 292
+      },
+      "aabb_local": {
+        "min": [
+          -0.914505684,
+          -2.463296852,
+          -2.212970156
+        ],
+        "max": [
+          0.914505684,
+          2.469808539,
+          1.475849065
+        ]
+      },
+      "aabb_mc": {
+        "min": [
+          -0.914505684,
+          -2.463296852,
+          -2.212970156
+        ],
+        "max": [
+          0.914505684,
+          2.469808539,
+          1.475849065
+        ]
+      },
+      "min_triangle_area_mc2": 2.2263629952394826e-06,
+      "degenerate_faces": 0,
+      "reversed_faces": 0,
+      "min_corner_normal_cosine": 0.0006214386541728012,
+      "normal_max_length_error": 8.085015990033639e-10,
+      "roundtrip_max_position_error": 5.000000413701855e-10,
+      "roundtrip_max_uv_error": 5.000000413701855e-10
+    },
+    "jaw": {
+      "file": "export/neoforge_1.21.1/models/entity/pollux_dragon/pollux_jaw.obj",
+      "bone_index": 25,
+      "bone": "lower_jaw",
+      "pivot_mc": [
+        0.0,
+        1.577,
+        1.027
+      ],
+      "raw_bone_mc": [
+        0.0,
+        1.5772998871,
+        1.0272027754
+      ],
+      "vertices": 1560,
+      "triangles": 1862,
+      "material_triangles": {
+        "body": 1862
+      },
+      "aabb_local": {
+        "min": [
+          -0.257816669,
+          -0.169742242,
+          -0.035308665
+        ],
+        "max": [
+          0.257816669,
+          -0.020382562,
+          0.43114826
+        ]
+      },
+      "aabb_mc": {
+        "min": [
+          -0.257816669,
+          1.407257758,
+          0.991691335
+        ],
+        "max": [
+          0.257816669,
+          1.556617438,
+          1.45814826
+        ]
+      },
+      "min_triangle_area_mc2": 1.4142737741326165e-06,
+      "degenerate_faces": 0,
+      "reversed_faces": 0,
+      "min_corner_normal_cosine": 0.01628255193114181,
+      "normal_max_length_error": 7.204994378895435e-10,
+      "roundtrip_max_position_error": 4.999998193255806e-10,
+      "roundtrip_max_uv_error": 5.000000413701855e-10
+    },
+    "wing_l": {
+      "file": "export/neoforge_1.21.1/models/entity/pollux_dragon/pollux_wing_l.obj",
+      "bone_index": 135,
+      "bone": "wing_arm_L",
+      "pivot_mc": [
+        0.167,
+        0.418,
+        0.407
+      ],
+      "raw_bone_mc": [
+        0.1673300014,
+        0.4179201874,
+        0.4072625784
+      ],
+      "vertices": 3303,
+      "triangles": 3488,
+      "material_triangles": {
+        "body": 30,
+        "wings": 3458
+      },
+      "aabb_local": {
+        "min": [
+          -0.052113412,
+          -1.365457124,
+          -3.231430773
+        ],
+        "max": [
+          7.186433777,
+          3.964916357,
+          0.745251005
+        ]
+      },
+      "aabb_mc": {
+        "min": [
+          0.114886588,
+          -0.947457124,
+          -2.824430773
+        ],
+        "max": [
+          7.353433777,
+          4.382916357,
+          1.152251005
+        ]
+      },
+      "min_triangle_area_mc2": 6.89715602469401e-05,
+      "degenerate_faces": 0,
+      "reversed_faces": 0,
+      "min_corner_normal_cosine": 0.09975159250882469,
+      "normal_max_length_error": 7.79693198893483e-10,
+      "roundtrip_max_position_error": 5.000000413701855e-10,
+      "roundtrip_max_uv_error": 5.000000413701855e-10
+    },
+    "wing_r": {
+      "file": "export/neoforge_1.21.1/models/entity/pollux_dragon/pollux_wing_r.obj",
+      "bone_index": 57,
+      "bone": "wing_arm_R",
+      "pivot_mc": [
+        -0.167,
+        0.418,
+        0.407
+      ],
+      "raw_bone_mc": [
+        -0.1673300014,
+        0.4179201874,
+        0.4072625784
+      ],
+      "vertices": 3303,
+      "triangles": 3488,
+      "material_triangles": {
+        "body": 30,
+        "wings": 3458
+      },
+      "aabb_local": {
+        "min": [
+          -7.186433777,
+          -1.365457124,
+          -3.231430773
+        ],
+        "max": [
+          0.052113412,
+          3.964916357,
+          0.745251005
+        ]
+      },
+      "aabb_mc": {
+        "min": [
+          -7.353433777,
+          -0.947457124,
+          -2.824430773
+        ],
+        "max": [
+          -0.114886588,
+          4.382916357,
+          1.152251005
+        ]
+      },
+      "min_triangle_area_mc2": 6.89715602469401e-05,
+      "degenerate_faces": 0,
+      "reversed_faces": 0,
+      "min_corner_normal_cosine": 0.09975159250882469,
+      "normal_max_length_error": 7.79693198893483e-10,
+      "roundtrip_max_position_error": 5.000000413701855e-10,
+      "roundtrip_max_uv_error": 5.000000413701855e-10
+    },
+    "tail": {
+      "file": "export/neoforge_1.21.1/models/entity/pollux_dragon/pollux_tail.obj",
+      "bone_index": 84,
+      "bone": "tail1",
+      "pivot_mc": [
+        0.0,
+        -0.008,
+        -1.59
+      ],
+      "raw_bone_mc": [
+        0.0,
+        -0.0076927048,
+        -1.5900913339
+      ],
+      "vertices": 1326,
+      "triangles": 1724,
+      "material_triangles": {
+        "body": 1724
+      },
+      "aabb_local": {
+        "min": [
+          -0.891900787,
+          -0.591267793,
+          -6.924599246
+        ],
+        "max": [
+          0.891900787,
+          0.308339606,
+          -0.038646021
+        ]
+      },
+      "aabb_mc": {
+        "min": [
+          -0.891900787,
+          -0.599267793,
+          -8.514599246
+        ],
+        "max": [
+          0.891900787,
+          0.300339606,
+          -1.628646021
+        ]
+      },
+      "min_triangle_area_mc2": 0.0001950419834636344,
+      "degenerate_faces": 0,
+      "reversed_faces": 0,
+      "min_corner_normal_cosine": 0.2873872899879062,
+      "normal_max_length_error": 6.962812548749753e-10,
+      "roundtrip_max_position_error": 5.000000413701855e-10,
+      "roundtrip_max_uv_error": 5.000000413701855e-10
+    }
+  },
+  "motion_checks": {
+    "jaw": {
+      "samples": 45,
+      "locked_vertices": 116,
+      "blended_vertices": 1088,
+      "blend_radius_mc": 0.16,
+      "max_seam_gap_mc": 3.1401849173675503e-16,
+      "rigid_only_max_gap_mc": 0.07352435688409997,
+      "min_area_ratio": 0.36858082302795175,
+      "min_face_normal_cosine": 0.3280695064718004
+    },
+    "wing_l": {
+      "samples": 173,
+      "locked_vertices": 69,
+      "blended_vertices": 273,
+      "blend_radius_mc": 0.72,
+      "max_seam_gap_mc": 1.1443916996305594e-16,
+      "rigid_only_max_gap_mc": 0.2630598093990319,
+      "min_area_ratio": 0.37584330694343726,
+      "min_face_normal_cosine": 0.21008388469569073
+    },
+    "wing_r": {
+      "samples": 173,
+      "locked_vertices": 69,
+      "blended_vertices": 273,
+      "blend_radius_mc": 0.72,
+      "max_seam_gap_mc": 1.1443916996305594e-16,
+      "rigid_only_max_gap_mc": 0.2630598093990319,
+      "min_area_ratio": 0.37584330694343726,
+      "min_face_normal_cosine": 0.21008388469569078
+    },
+    "tail": {
+      "samples": 377,
+      "locked_vertices": 78,
+      "blended_vertices": 246,
+      "blend_radius_mc": 0.5,
+      "max_seam_gap_mc": 2.237726045655905e-16,
+      "rigid_only_max_gap_mc": 0.05521044228468642,
+      "min_area_ratio": 0.8270027855630304,
+      "min_face_normal_cosine": 0.483321950622323
+    }
+  },
+  "textures": {
+    "pollux_body_glow.png": {
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_u8": [
+        0,
+        255
+      ],
+      "black_rgb_fraction": 0.895282745,
+      "transparent_pixels": 1877544,
+      "nonblack_pixels_at_alpha_zero": 0,
+      "eye_faces_with_emission_at_centroid": 224
+    },
+    "pollux_body_spectral.png": {
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_u8": [
+        115,
+        230
+      ],
+      "black_rgb_fraction": 0.0,
+      "transparent_pixels": 0,
+      "nonblack_pixels_at_alpha_zero": 0,
+      "rgba_bilinear_taps_at_corners_and_centroids": 441152,
+      "alpha_u8_at_these_taps": [
+        115,
+        230
+      ]
+    },
+    "pollux_wing_glow.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_u8": [
+        0,
+        255
+      ],
+      "black_rgb_fraction": 0.812548637,
+      "transparent_pixels": 852019,
+      "nonblack_pixels_at_alpha_zero": 0
+    },
+    "pollux_wing_spectral.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_u8": [
+        0,
+        205
+      ],
+      "black_rgb_fraction": 0.324226379,
+      "transparent_pixels": 339976,
+      "nonblack_pixels_at_alpha_zero": 0,
+      "rgba_bilinear_taps_at_corners_and_centroids": 115328,
+      "alpha_u8_at_these_taps": [
+        89,
+        205
+      ]
+    }
+  },
+  "animation": {
+    "step_degrees": 0.5,
+    "angle_limits_degrees": {
+      "jaw_x": [
+        0,
+        22
+      ],
+      "left_z": [
+        -58,
+        28
+      ],
+      "right_z": [
+        -28,
+        58
+      ],
+      "tail_x": [
+        -3,
+        3
+      ],
+      "tail_y": [
+        -7,
+        7
+      ]
+    },
+    "seam": "Shared vertices locked at 1e-6 MC. Lerp rest and rotated positions by smoothstep(0, radius, distance to nearest locked point). Normalize blended normals."
+  },
+  "validation": {
+    "offline": true,
+    "game_launched": false,
+    "iris_complementary_tested": false,
+    "java": "JDK 21 / NeoForge 21.1.268 on isolated copy, real OBJ parser and vertex submission test",
+    "preview_method": "Offline OBJ readback, depth-sorted translucency, separate additive RGB and simulated bloom. Voxel meadow is procedural.",
+    "part_pose_samples": 768,
+    "max_seam_gap_mc": 3.1401849173675503e-16,
+    "degenerate_faces": 0,
+    "reversed_faces": 0,
+    "corners_compared": 104340
+  },
+  "renders": {
+    "01_three_quarter.png": {
+      "size": [
+        2800,
+        1800
+      ],
+      "azimuth_deg": 37,
+      "elevation_deg": -12,
+      "pose_degrees": {},
+      "scale": 1,
+      "global_pitch_deg": 0
+    },
+    "02_side.png": {
+      "size": [
+        2400,
+        1800
+      ],
+      "azimuth_deg": 90,
+      "elevation_deg": 0,
+      "pose_degrees": {},
+      "scale": 1,
+      "global_pitch_deg": 0
+    },
+    "03_top.png": {
+      "size": [
+        2400,
+        1750
+      ],
+      "azimuth_deg": 0,
+      "elevation_deg": 90,
+      "pose_degrees": {},
+      "scale": 1,
+      "global_pitch_deg": 0
+    },
+    "04_meadow.png": {
+      "size": [
+        2560,
+        1440
+      ],
+      "azimuth_deg": 27,
+      "elevation_deg": 2,
+      "pose_degrees": {
+        "flap": -6,
+        "sway": -6,
+        "lift": 2,
+        "jaw": 12
+      },
+      "scale": 2.15,
+      "global_pitch_deg": 6
+    },
+    "05_breath.png": {
+      "size": [
+        2100,
+        1500
+      ],
+      "azimuth_deg": 62,
+      "elevation_deg": 1,
+      "pose_degrees": {
+        "jaw": 22,
+        "flap": -28
+      },
+      "scale": 1,
+      "global_pitch_deg": 0
+    },
+    "06_front.png": {
+      "size": [
+        2880,
+        1536
+      ],
+      "azimuth_deg": 0,
+      "elevation_deg": 0,
+      "pose_degrees": {},
+      "scale": 1,
+      "global_pitch_deg": 0
+    },
+    "07_dive.png": {
+      "size": [
+        2560,
+        1440
+      ],
+      "azimuth_deg": 19,
+      "elevation_deg": -13,
+      "pose_degrees": {
+        "jaw": 0,
+        "flap": -58,
+        "sway": 7,
+        "lift": 3
+      },
+      "scale": 1,
+      "global_pitch_deg": 0
+    }
+  },
+  "hash_base": "projects/pollux_dragon_mesh/ (all exported files, renders, resource ZIP, integration, guide and build scripts. Excludes this manifest and scratch work/.)",
+  "files_sha256": {
+    "export/neoforge_1.21.1/models/entity/pollux_dragon/pollux_body.obj": "45ab49b7eb15ec7ccfc3eb3fb2e474c48a5aae30270e6b6b85c9c1161ab2ba79",
+    "export/neoforge_1.21.1/models/entity/pollux_dragon/pollux_dragon.mtl": "9e5ec3f329c9b19456cf3cda7be8b692b6760bfc1355be3d381290da2c544b1a",
+    "export/neoforge_1.21.1/models/entity/pollux_dragon/pollux_jaw.obj": "1cfbdc2dc9b2a2e35f2c01b8bfe01506b022a9aa6f5c0cdae415f3ff88d01fd4",
+    "export/neoforge_1.21.1/models/entity/pollux_dragon/pollux_tail.obj": "7c96cb7f9b3f2011a0c919dbf1d8318d8c5f7dfe11934919914d986b96528242",
+    "export/neoforge_1.21.1/models/entity/pollux_dragon/pollux_wing_l.obj": "78c9c750bc3c68eb27350f68151f558f6f307f0e57fe51f3c1cff5911db0ca6b",
+    "export/neoforge_1.21.1/models/entity/pollux_dragon/pollux_wing_r.obj": "8a13bc9a7c4e9ca51c880e8b243f051605ebe13f82d07fda25e27c8f6b7550f8",
+    "export/neoforge_1.21.1/textures/entity/pollux_dragon/pollux_body_glow.png": "1cc62644fb0781324070075edd5bf0dd4031e9017e9cacae4823c1b2d04f476e",
+    "export/neoforge_1.21.1/textures/entity/pollux_dragon/pollux_body_spectral.png": "391130d542171869970ddc6fb5d36f34c5192122ac5bdfd96d52cc2b27fd9f09",
+    "export/neoforge_1.21.1/textures/entity/pollux_dragon/pollux_wing_glow.png": "8c8211ce50f6f493f41bdebae54129ed125b77ae6171d1b42efaf8f262c84689",
+    "export/neoforge_1.21.1/textures/entity/pollux_dragon/pollux_wing_spectral.png": "93d888d339a17ffc75ed833dab7bd73f0493cee61c44a0d683002017edd308aa",
+    "integration/PolluxDragonMesh.java": "2f58cabc20d797c9e2ec790f4c6c257b55fac8bb2b1038aa3094de0251dd5332",
+    "integration/PolluxDragonRenderer.patch": "128fd75ec2f117d825d7bbe3abbc0a7a5ea0a59b3ee6e1462ec7bca531b1344c",
+    "integration/README.md": "f35bdd45b9421e6e730cab4f89ded4111715b51ec18f44bd5685bab6e9542db2",
+    "pollux_dragon_neoforge_1.21.1.zip": "ce7ecb261cda323fb6c04c2562ce767ac447b1f9051eb130f4c67d4d46f5c47c",
+    "README.md": "623df3bef506ff24ece8afe03a8ef52e0ab40937e3455cfafd01fd9fee1d85d8",
+    "renders/01_three_quarter.png": "f069afaf1ba145bd33e25e92e0a63d5ff32f4e631bcd558d11bedf5223783590",
+    "renders/02_side.png": "a5da9566641529f41e638bdee46a5d930913ab3000b31e7baaea22f0ccdac839",
+    "renders/03_top.png": "d323da3967089330573ed01b96e390ebfcd3fd498f10bf5b4409ab95d7f44ef8",
+    "renders/04_meadow.png": "ae0bbaeae64047987a21b5f366114ee2be3653014df74a2c4466b31656f5d6c4",
+    "renders/05_breath.png": "0b3ce338987ca68e6f029379cc2f7ed8faa115081b1cc0c2dcc260e62110231a",
+    "renders/06_front.png": "731aa738735ded24aa340aa87ff192d53c8c6057f09847117fef45a020065694",
+    "renders/07_dive.png": "25095a1858f92e99f66fd102d27a8c39c5488d107f8cfc4979a35a7295a906e8",
+    "src/atlas.cjs": "f9c6f70de5a459392f2b5458e8565e0c3aba73aa16158c0709094ec434e1a1af",
+    "src/check.py": "b8cec92a5ad8aaeee6918c73e7c7e67009354dc417a55e27ebc6e9f6fbef54b7",
+    "src/export_mesh.py": "754995565d28c9f95ef9e5dbedd51164b20a33d750c5c3cc61bad49742e85e50",
+    "src/grass_scene.py": "616f4fea4c8aa516e44dcbcbd5db41acfb73b2d44a707b211d57218a38540338",
+    "src/model.py": "57985d0dc83bac92fb68ddaf62ef6764926e2558a20050659d6447f66ab51ae6",
+    "src/pmx.py": "eb0b2cba18299ebe9061d2394468f306babbe852c03aa379ed1646924d76f9ba",
+    "src/preview.py": "76c5d20fd0e45d590c399151d5793937743900973f26583cfaa25a9be6d2c71c"
+  }
+}

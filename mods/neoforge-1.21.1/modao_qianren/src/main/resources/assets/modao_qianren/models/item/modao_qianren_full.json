@@ -1,0 +1,177 @@
+{
+  "loader": "neoforge:composite",
+  "gui_light": "front",
+  "textures": {
+    "particle": "modao_qianren:item/modao_body"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        8.8,
+        1.4
+      ],
+      "scale": [
+        0.58,
+        0.58,
+        0.58
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        8.8,
+        1.4
+      ],
+      "scale": [
+        0.58,
+        0.58,
+        0.58
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        -17.0,
+        35.2,
+        4.2
+      ],
+      "translation": [
+        2.22,
+        3.97,
+        -0.75
+      ],
+      "scale": [
+        0.32,
+        0.32,
+        0.32
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -17.0,
+        35.2,
+        4.2
+      ],
+      "translation": [
+        2.22,
+        3.97,
+        -0.75
+      ],
+      "scale": [
+        0.32,
+        0.32,
+        0.32
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "translation": [
+        0,
+        4.0,
+        0
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "gui": {
+      "rotation": [
+        90,
+        45,
+        -90
+      ],
+      "translation": [
+        -1.64,
+        -1.64,
+        0
+      ],
+      "scale": [
+        0.37,
+        0.37,
+        0.86
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        90,
+        -45
+      ],
+      "translation": [
+        0,
+        12.0,
+        0
+      ],
+      "scale": [
+        0.48,
+        0.48,
+        0.48
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        -90,
+        45
+      ],
+      "translation": [
+        1.2,
+        -1.6,
+        0
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    }
+  },
+  "children": {
+    "body": {
+      "loader": "neoforge:obj",
+      "model": "modao_qianren:models/item/modao_body.obj",
+      "render_type": "minecraft:solid",
+      "automatic_culling": false,
+      "shade_quads": true,
+      "flip_v": false,
+      "emissive_ambient": false,
+      "textures": {
+        "0": "modao_qianren:item/modao_body",
+        "particle": "modao_qianren:item/modao_body"
+      }
+    },
+    "blade": {
+      "loader": "neoforge:obj",
+      "model": "modao_qianren:models/item/modao_blade.obj",
+      "render_type": "modao_qianren:amethyst",
+      "automatic_culling": false,
+      "shade_quads": false,
+      "flip_v": false,
+      "emissive_ambient": true,
+      "textures": {
+        "1": "modao_qianren:item/modao_blade",
+        "particle": "modao_qianren:item/modao_blade"
+      }
+    }
+  },
+  "item_render_order": [
+    "body",
+    "blade"
+  ]
+}

@@ -1,0 +1,844 @@
+{
+  "schema_version": 1,
+  "mod_id": "aris_gear",
+  "minecraft_target": "1.21.1 / NeoForge 21.1.x",
+  "aris_character": {
+    "coordinate_system": "+X left, +Y up, +Z forward (Minecraft/NeoForge blocks)",
+    "mc_scale": 1.72,
+    "total_height_unarmored_blocks": 1.5921,
+    "total_height_armored_with_halo_blocks": 1.8926,
+    "eye_height_blocks": 1.22,
+    "arm_rest_apose_roll_deg": 52.18,
+    "note": "In rest pose, arms angle outward by arm_rest_apose_roll_deg around Z. Rotate arm_l by -42 deg Z and arm_r by +42 deg Z for relaxed straight-down Minecraft idle arms.",
+    "parts": {
+      "aris_torso": {
+        "obj": "models/entity/aris_gear/character/aris_torso.obj",
+        "parent": "root",
+        "world_pivot": [
+          0.0,
+          0.612308,
+          0.065375
+        ],
+        "offset_from_parent": [
+          0.0,
+          0.612308,
+          0.065375
+        ],
+        "mc_part": "body"
+      },
+      "aris_head": {
+        "obj": "models/entity/aris_gear/character/aris_head.obj",
+        "parent": "aris_torso",
+        "world_pivot": [
+          0.0,
+          1.036049,
+          0.007449
+        ],
+        "offset_from_parent": [
+          0.0,
+          0.423741,
+          -0.057926
+        ],
+        "mc_part": "head"
+      },
+      "aris_hair_tail_l": {
+        "obj": "models/entity/aris_gear/character/aris_hair_tail_l.obj",
+        "parent": "aris_head",
+        "world_pivot": [
+          0.29427,
+          1.334601,
+          -0.133319
+        ],
+        "offset_from_parent": [
+          0.29427,
+          0.298552,
+          -0.140768
+        ],
+        "mc_part": "head_secondary_sway"
+      },
+      "aris_hair_tail_r": {
+        "obj": "models/entity/aris_gear/character/aris_hair_tail_r.obj",
+        "parent": "aris_head",
+        "world_pivot": [
+          -0.294275,
+          1.334601,
+          -0.133319
+        ],
+        "offset_from_parent": [
+          -0.294275,
+          0.298552,
+          -0.140768
+        ],
+        "mc_part": "head_secondary_sway"
+      },
+      "aris_arm_l": {
+        "obj": "models/entity/aris_gear/character/aris_arm_l.obj",
+        "parent": "aris_torso",
+        "world_pivot": [
+          0.119408,
+          0.969502,
+          0.016443
+        ],
+        "offset_from_parent": [
+          0.119408,
+          0.357194,
+          -0.048932
+        ],
+        "mc_part": "left_arm"
+      },
+      "aris_arm_r": {
+        "obj": "models/entity/aris_gear/character/aris_arm_r.obj",
+        "parent": "aris_torso",
+        "world_pivot": [
+          -0.119408,
+          0.969502,
+          0.016445
+        ],
+        "offset_from_parent": [
+          -0.119408,
+          0.357194,
+          -0.04893
+        ],
+        "mc_part": "right_arm"
+      },
+      "aris_leg_l": {
+        "obj": "models/entity/aris_gear/character/aris_leg_l.obj",
+        "parent": "root",
+        "world_pivot": [
+          0.109287,
+          0.612308,
+          0.065375
+        ],
+        "offset_from_parent": [
+          0.109287,
+          0.612308,
+          0.065375
+        ],
+        "mc_part": "left_leg"
+      },
+      "aris_leg_r": {
+        "obj": "models/entity/aris_gear/character/aris_leg_r.obj",
+        "parent": "root",
+        "world_pivot": [
+          -0.109287,
+          0.612308,
+          0.065375
+        ],
+        "offset_from_parent": [
+          -0.109287,
+          0.612308,
+          0.065375
+        ],
+        "mc_part": "right_leg"
+      }
+    },
+    "full_references": {
+      "unarmored": "models/entity/aris_gear/character/aris_unarmored_full.obj",
+      "armored": "models/entity/aris_gear/character/aris_armored_full.obj"
+    }
+  },
+  "aris_fitted_mode": {
+    "helmet": {
+      "combined_obj": "models/entity/aris_gear/armor_slots/armor_helmet.obj",
+      "combined_attach_to": "aris_head",
+      "combined_offset": [
+        0.0,
+        0.086165,
+        0.010057
+      ],
+      "subparts": [
+        {
+          "name": "gear_halo",
+          "obj": "models/entity/aris_gear/gear_parts/gear_halo.obj",
+          "attach_to": "aris_head",
+          "offset": [
+            0.0,
+            0.735642,
+            -0.377301
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ],
+          "emissive": true
+        },
+        {
+          "name": "gear_headset_l",
+          "obj": "models/entity/aris_gear/gear_parts/gear_headset_l.obj",
+          "attach_to": "aris_head",
+          "offset": [
+            0.230177,
+            0.519177,
+            -0.178569
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "gear_headset_r",
+          "obj": "models/entity/aris_gear/gear_parts/gear_headset_r.obj",
+          "attach_to": "aris_head",
+          "offset": [
+            -0.230177,
+            0.519176,
+            -0.178569
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "chestplate": {
+      "combined_obj": "models/entity/aris_gear/armor_slots/armor_chestplate_fitted.obj",
+      "combined_attach_to": "aris_torso",
+      "combined_offset": [
+        0.0,
+        0.249974,
+        -0.006936
+      ],
+      "subparts": [
+        {
+          "name": "gear_backpack_core",
+          "obj": "models/entity/aris_gear/gear_parts/gear_backpack_core.obj",
+          "attach_to": "aris_torso",
+          "offset": [
+            0.0,
+            0.257004,
+            -0.093268
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "gear_wing_l",
+          "obj": "models/entity/aris_gear/gear_parts/gear_wing_l.obj",
+          "attach_to": "gear_backpack_core",
+          "offset": [
+            0.089531,
+            0.033456,
+            -0.139164
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "gear_wing_r",
+          "obj": "models/entity/aris_gear/gear_parts/gear_wing_r.obj",
+          "attach_to": "gear_backpack_core",
+          "offset": [
+            -0.089526,
+            0.033454,
+            -0.139164
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "gear_cannon_l",
+          "obj": "models/entity/aris_gear/gear_parts/gear_cannon_l.obj",
+          "attach_to": "gear_backpack_core",
+          "offset": [
+            0.167762,
+            0.136104,
+            -0.298922
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "gear_cannon_r",
+          "obj": "models/entity/aris_gear/gear_parts/gear_cannon_r.obj",
+          "attach_to": "gear_backpack_core",
+          "offset": [
+            -0.167769,
+            0.136104,
+            -0.298922
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "gear_missilepod_l",
+          "obj": "models/entity/aris_gear/gear_parts/gear_missilepod_l.obj",
+          "attach_to": "gear_backpack_core",
+          "offset": [
+            0.198055,
+            0.185208,
+            -0.214995
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "gear_missilepod_r",
+          "obj": "models/entity/aris_gear/gear_parts/gear_missilepod_r.obj",
+          "attach_to": "gear_backpack_core",
+          "offset": [
+            -0.198058,
+            0.185208,
+            -0.214995
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "gear_chest_plate",
+          "obj": "models/entity/aris_gear/gear_parts/gear_chest_plate.obj",
+          "attach_to": "aris_torso",
+          "offset": [
+            0.0,
+            0.249974,
+            -0.006936
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "gear_arm_bracer_l",
+          "obj": "models/entity/aris_gear/gear_parts/gear_arm_bracer_l.obj",
+          "attach_to": "aris_arm_l",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "gear_arm_bracer_r",
+          "obj": "models/entity/aris_gear/gear_parts/gear_arm_bracer_r.obj",
+          "attach_to": "aris_arm_r",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "leggings": {
+      "combined_obj": "models/entity/aris_gear/armor_slots/armor_leggings_fitted.obj",
+      "combined_attach_to": "aris_torso",
+      "combined_offset": [
+        0.0,
+        0.139659,
+        -0.11062
+      ],
+      "subparts": [
+        {
+          "name": "gear_waist_wings",
+          "obj": "models/entity/aris_gear/gear_parts/gear_waist_wings.obj",
+          "attach_to": "aris_torso",
+          "offset": [
+            0.0,
+            0.139659,
+            -0.11062
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "gear_knee_thruster_l",
+          "obj": "models/entity/aris_gear/gear_parts/gear_knee_thruster_l.obj",
+          "attach_to": "aris_leg_l",
+          "offset": [
+            0.008655,
+            -0.231847,
+            0.056717
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "gear_knee_thruster_r",
+          "obj": "models/entity/aris_gear/gear_parts/gear_knee_thruster_r.obj",
+          "attach_to": "aris_leg_r",
+          "offset": [
+            -0.008659,
+            -0.231847,
+            0.056717
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "boots": {
+      "combined_obj": "models/entity/aris_gear/armor_slots/armor_boots_fitted.obj",
+      "combined_attach_to": "root",
+      "combined_offset": [
+        0.0,
+        0.136257,
+        0.03067
+      ],
+      "subparts": [
+        {
+          "name": "gear_boot_l",
+          "obj": "models/entity/aris_gear/gear_parts/gear_boot_l.obj",
+          "attach_to": "aris_leg_l",
+          "offset": [
+            0.018519,
+            -0.476051,
+            -0.034704
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "gear_boot_r",
+          "obj": "models/entity/aris_gear/gear_parts/gear_boot_r.obj",
+          "attach_to": "aris_leg_r",
+          "offset": [
+            -0.018518,
+            -0.476051,
+            -0.034706
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "steve_floating_mode": {
+    "steve_reference_dimensions": {
+      "total_height": 1.875,
+      "legs_y": [
+        0.0,
+        0.703125
+      ],
+      "torso_y": [
+        0.703125,
+        1.40625
+      ],
+      "torso_x": [
+        -0.234375,
+        0.234375
+      ],
+      "torso_z": [
+        -0.117188,
+        0.117188
+      ],
+      "head_y": [
+        1.40625,
+        1.875
+      ],
+      "head_x": [
+        -0.234375,
+        0.234375
+      ],
+      "head_z": [
+        -0.234375,
+        0.234375
+      ]
+    },
+    "helmet": {
+      "slot_description": "Floating above/behind Steve's head (Halo + Twin Cyber Antenna Ears)",
+      "combined_obj": "models/entity/aris_gear/armor_slots/armor_helmet.obj",
+      "combined_attach_to": "steve_head",
+      "combined_world_pos": [
+        0.0,
+        1.45,
+        -0.1
+      ],
+      "subparts": [
+        {
+          "name": "gear_halo",
+          "obj": "models/entity/aris_gear/gear_parts/gear_halo.obj",
+          "attach_to": "steve_head",
+          "world_pos": [
+            0.0,
+            2.12,
+            -0.34
+          ],
+          "rotation_deg": [
+            -12.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.05,
+          "emissive": true,
+          "hover_hint": {
+            "bob_amp_y": 0.025,
+            "bob_freq_hz": 0.55,
+            "spin_deg_per_sec": 12.0
+          }
+        },
+        {
+          "name": "gear_headset_l",
+          "obj": "models/entity/aris_gear/gear_parts/gear_headset_l.obj",
+          "attach_to": "steve_head",
+          "world_pos": [
+            0.36,
+            1.83,
+            -0.32
+          ],
+          "rotation_deg": [
+            -12.0,
+            10.0,
+            -8.0
+          ],
+          "scale": 1.0,
+          "hover_hint": {
+            "bob_amp_y": 0.018,
+            "bob_freq_hz": 0.7,
+            "phase_rad": 0.6
+          }
+        },
+        {
+          "name": "gear_headset_r",
+          "obj": "models/entity/aris_gear/gear_parts/gear_headset_r.obj",
+          "attach_to": "steve_head",
+          "world_pos": [
+            -0.36,
+            1.83,
+            -0.32
+          ],
+          "rotation_deg": [
+            -12.0,
+            -10.0,
+            8.0
+          ],
+          "scale": 1.0,
+          "hover_hint": {
+            "bob_amp_y": 0.018,
+            "bob_freq_hz": 0.7,
+            "phase_rad": 0.6
+          }
+        }
+      ]
+    },
+    "chestplate": {
+      "slot_description": "Floating behind Steve's upper back (Backpack Core + Dual Wings + Dual Rail-Cannons + Missile Pods)",
+      "combined_obj": "models/entity/aris_gear/armor_slots/armor_chestplate_floating.obj",
+      "combined_attach_to": "steve_body",
+      "combined_world_pos": [
+        0.0,
+        1.24,
+        -0.24
+      ],
+      "subparts": [
+        {
+          "name": "gear_backpack_core",
+          "obj": "models/entity/aris_gear/gear_parts/gear_backpack_core.obj",
+          "attach_to": "steve_body",
+          "world_pos": [
+            0.0,
+            1.24,
+            -0.24
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "hover_hint": {
+            "bob_amp_y": 0.02,
+            "bob_freq_hz": 0.45
+          }
+        },
+        {
+          "name": "gear_wing_l",
+          "obj": "models/entity/aris_gear/gear_parts/gear_wing_l.obj",
+          "attach_to": "gear_backpack_core",
+          "offset_from_parent": [
+            0.089531,
+            0.033456,
+            -0.139164
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "hover_hint": {
+            "flap_amp_deg_y": 6.0,
+            "flap_freq_hz": 0.5
+          }
+        },
+        {
+          "name": "gear_wing_r",
+          "obj": "models/entity/aris_gear/gear_parts/gear_wing_r.obj",
+          "attach_to": "gear_backpack_core",
+          "offset_from_parent": [
+            -0.089526,
+            0.033454,
+            -0.139164
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "hover_hint": {
+            "flap_amp_deg_y": -6.0,
+            "flap_freq_hz": 0.5
+          }
+        },
+        {
+          "name": "gear_cannon_l",
+          "obj": "models/entity/aris_gear/gear_parts/gear_cannon_l.obj",
+          "attach_to": "gear_backpack_core",
+          "offset_from_parent": [
+            0.167762,
+            0.136104,
+            -0.298922
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "hover_hint": {
+            "aim_pitch_axis": "X",
+            "idle_sway_deg": 2.5
+          }
+        },
+        {
+          "name": "gear_cannon_r",
+          "obj": "models/entity/aris_gear/gear_parts/gear_cannon_r.obj",
+          "attach_to": "gear_backpack_core",
+          "offset_from_parent": [
+            -0.167769,
+            0.136104,
+            -0.298922
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "hover_hint": {
+            "aim_pitch_axis": "X",
+            "idle_sway_deg": 2.5
+          }
+        },
+        {
+          "name": "gear_missilepod_l",
+          "obj": "models/entity/aris_gear/gear_parts/gear_missilepod_l.obj",
+          "attach_to": "gear_backpack_core",
+          "offset_from_parent": [
+            0.198055,
+            0.185208,
+            -0.214995
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0
+        },
+        {
+          "name": "gear_missilepod_r",
+          "obj": "models/entity/aris_gear/gear_parts/gear_missilepod_r.obj",
+          "attach_to": "gear_backpack_core",
+          "offset_from_parent": [
+            -0.198058,
+            0.185208,
+            -0.214995
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0
+        }
+      ]
+    },
+    "leggings": {
+      "slot_description": "Floating behind Steve's waist/hips (Waist Wing Stabilizers ONLY — hollow leg rings omitted on Steve, kept for Aris fitted mode)",
+      "combined_obj": "models/entity/aris_gear/armor_slots/armor_leggings_floating.obj",
+      "combined_attach_to": "steve_body",
+      "combined_world_pos": [
+        0.0,
+        0.78,
+        -0.43
+      ],
+      "subparts": [
+        {
+          "name": "gear_waist_wings",
+          "obj": "models/entity/aris_gear/gear_parts/gear_waist_wings.obj",
+          "attach_to": "steve_body",
+          "world_pos": [
+            0.0,
+            0.78,
+            -0.43
+          ],
+          "rotation_deg": [
+            6.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.08,
+          "hover_hint": {
+            "bob_amp_y": 0.015,
+            "bob_freq_hz": 0.6,
+            "phase_rad": 1.2
+          }
+        }
+      ]
+    },
+    "boots": {
+      "slot_description": "Optional pure vernier jet thruster pods floating behind Steve's ankles/heels (NO hollow shoe/calf shells; full mecha boots reserved for Aris fitted mode)",
+      "optional_on_steve": true,
+      "combined_obj": "models/entity/aris_gear/armor_slots/armor_boots_floating.obj",
+      "combined_attach_to": "steve_body",
+      "combined_world_pos": [
+        0.0,
+        0.28,
+        -0.34
+      ],
+      "subparts": [
+        {
+          "name": "gear_thruster_pod_l",
+          "obj": "models/entity/aris_gear/gear_parts/gear_thruster_pod_l.obj",
+          "attach_to": "steve_body",
+          "world_pos": [
+            0.24,
+            0.28,
+            -0.34
+          ],
+          "rotation_deg": [
+            10.0,
+            10.0,
+            6.0
+          ],
+          "scale": 1.15,
+          "hover_hint": {
+            "bob_amp_y": 0.022,
+            "bob_freq_hz": 0.85,
+            "phase_rad": 3.1,
+            "flying_pitch_deg": 20.0
+          }
+        },
+        {
+          "name": "gear_thruster_pod_r",
+          "obj": "models/entity/aris_gear/gear_parts/gear_thruster_pod_r.obj",
+          "attach_to": "steve_body",
+          "world_pos": [
+            -0.24,
+            0.28,
+            -0.34
+          ],
+          "rotation_deg": [
+            10.0,
+            -10.0,
+            -6.0
+          ],
+          "scale": 1.15,
+          "hover_hint": {
+            "bob_amp_y": 0.022,
+            "bob_freq_hz": 0.85,
+            "phase_rad": 3.1,
+            "flying_pitch_deg": 20.0
+          }
+        }
+      ]
+    }
+  },
+  "weapon": {
+    "item_model_id": "aris_gear:item/aris_railgun",
+    "full_obj": "models/entity/aris_gear/weapon/weapon_railgun_full.obj",
+    "orientation": "+Z muzzle forward, +Y blue top sight rail up, (0,0,0) = exact center of tan pistol grip handle",
+    "recommended_mc_arm_pose": "HumanoidModel.ArmPose.CROSSBOW_HOLD (or BOW_AND_ARROW when aiming; right arm pitched forward ~78 deg, hand gripping pistol grip at (0,0,0))",
+    "subparts": {
+      "weapon_railgun_body": {
+        "obj": "models/entity/aris_gear/weapon/weapon_railgun_body.obj",
+        "offset_from_grip": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tris": 1720
+      },
+      "weapon_railgun_stock": {
+        "obj": "models/entity/aris_gear/weapon/weapon_railgun_stock.obj",
+        "offset_from_grip": [
+          -0.0,
+          0.151381,
+          -0.155383
+        ],
+        "tris": 294
+      },
+      "weapon_railgun_pack_01": {
+        "obj": "models/entity/aris_gear/weapon/weapon_railgun_pack_01.obj",
+        "offset_from_grip": [
+          -0.0,
+          0.016543,
+          0.29562
+        ],
+        "tris": 156
+      },
+      "weapon_railgun_pack_02": {
+        "obj": "models/entity/aris_gear/weapon/weapon_railgun_pack_02.obj",
+        "offset_from_grip": [
+          -0.0,
+          -0.115735,
+          0.29562
+        ],
+        "tris": 156
+      }
+    }
+  }
+}

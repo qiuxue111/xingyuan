@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "AAQ",
+    "AE ",
+    " N "
+  ],
+  "key": {
+    "A": { "item": "minecraft:amethyst_shard" },
+    "Q": { "item": "minecraft:quartz" },
+    "E": { "item": "minecraft:ender_pearl" },
+    "N": { "item": "minecraft:netherite_sword" }
+  },
+  "result": {
+    "id": "castorice_scythe:castorice_scythe",
+    "count": 1
+  }
+}

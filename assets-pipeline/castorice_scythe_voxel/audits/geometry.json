@@ -1,0 +1,68 @@
+{
+  "sha256": "e706401ae74b119e7b44abaa5ccda26248cb66733d3d592549cbfabf4994cc62",
+  "count": 150,
+  "connected_3D": 150,
+  "common_z_planes_overlap": [],
+  "group_sizes": {
+    "lunar_frost": 33,
+    "pearl_chalice": 24,
+    "counterweight": 31,
+    "butterfly_vine": 29,
+    "crescent_staff": 15,
+    "lotus_finial": 18
+  },
+  "rotated_vertices_min": [
+    -5.727032,
+    -13.134561,
+    6.423453
+  ],
+  "rotated_vertices_max": [
+    23.416826,
+    30.941061,
+    9.576547
+  ],
+  "max_abs_z_rotation": 45.0,
+  "gray_same_geometry": true,
+  "front_projection_holes": [
+    {
+      "area": 0.42169,
+      "bbox": [
+        7.662634,
+        10.804383,
+        8.176915,
+        12.40071
+      ]
+    },
+    {
+      "area": 1.83936,
+      "bbox": [
+        10.4884,
+        25.578207,
+        12.668771,
+        27.62572
+      ]
+    },
+    {
+      "area": 2.67706,
+      "bbox": [
+        13.017436,
+        24.914955,
+        16.313616,
+        27.791337
+      ]
+    }
+  ],
+  "blade_holes": 0,
+  "pearl_hull_error": 1.9014361347657882e-06,
+  "pearl_facets": 8,
+  "alpha_ranges": [
+    [
+      255,
+      255
+    ],
+    [
+      128,
+      247
+    ]
+  ]
+}

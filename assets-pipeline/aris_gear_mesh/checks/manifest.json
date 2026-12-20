@@ -1,0 +1,1628 @@
+{
+  "pass": true,
+  "generic_objs": {
+    "obj/armor_slots/armor_boots_fitted.obj": {
+      "verts": 7538,
+      "tris": 3668,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05074,
+      "bbox_min": [
+        -0.20972,
+        -0.13626,
+        -0.15239
+      ],
+      "bbox_max": [
+        0.20972,
+        0.23208,
+        0.09934
+      ]
+    },
+    "obj/armor_slots/armor_boots_floating.obj": {
+      "verts": 1750,
+      "tris": 952,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.06395,
+      "bbox_min": [
+        -0.21987,
+        -0.16148,
+        -0.08415
+      ],
+      "bbox_max": [
+        0.21987,
+        0.02591,
+        0.04457
+      ]
+    },
+    "obj/armor_slots/armor_chestplate_fitted.obj": {
+      "verts": 23878,
+      "tris": 12360,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05011,
+      "bbox_min": [
+        -0.93842,
+        -0.65729,
+        -1.07266
+      ],
+      "bbox_max": [
+        0.93842,
+        0.39321,
+        0.12674
+      ]
+    },
+    "obj/armor_slots/armor_chestplate_floating.obj": {
+      "verts": 20879,
+      "tris": 11096,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05011,
+      "bbox_min": [
+        -0.93842,
+        -0.66432,
+        -0.98633
+      ],
+      "bbox_max": [
+        0.93842,
+        0.38618,
+        -0.00871
+      ]
+    },
+    "obj/armor_slots/armor_helmet.obj": {
+      "verts": 1506,
+      "tris": 920,
+      "materials": [
+        "aris_armor",
+        "aris_body",
+        "aris_halo"
+      ],
+      "min_normal_dot": 0.3015,
+      "bbox_min": [
+        -0.28898,
+        0.18373,
+        -0.58221
+      ],
+      "bbox_max": [
+        0.28898,
+        0.77037,
+        -0.05283
+      ]
+    },
+    "obj/armor_slots/armor_leggings_fitted.obj": {
+      "verts": 6535,
+      "tris": 3424,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05012,
+      "bbox_min": [
+        -0.36011,
+        -0.47821,
+        -0.37298
+      ],
+      "bbox_max": [
+        0.36011,
+        0.10027,
+        0.25339
+      ]
+    },
+    "obj/armor_slots/armor_leggings_floating.obj": {
+      "verts": 2631,
+      "tris": 1396,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05012,
+      "bbox_min": [
+        -0.36011,
+        -0.2397,
+        -0.37298
+      ],
+      "bbox_max": [
+        0.36011,
+        0.10027,
+        0.25339
+      ]
+    },
+    "obj/character/aris_arm_l.obj": {
+      "verts": 1656,
+      "tris": 2914,
+      "materials": [
+        "aris_body"
+      ],
+      "min_normal_dot": 0.41121,
+      "bbox_min": [
+        -0.00167,
+        -0.34537,
+        -0.06811
+      ],
+      "bbox_max": [
+        0.42885,
+        0.04313,
+        0.06577
+      ]
+    },
+    "obj/character/aris_arm_r.obj": {
+      "verts": 1656,
+      "tris": 2914,
+      "materials": [
+        "aris_body"
+      ],
+      "min_normal_dot": 0.41122,
+      "bbox_min": [
+        -0.42885,
+        -0.34537,
+        -0.06811
+      ],
+      "bbox_max": [
+        0.00167,
+        0.04313,
+        0.06577
+      ]
+    },
+    "obj/character/aris_armored_full.obj": {
+      "verts": 66696,
+      "tris": 56568,
+      "materials": [
+        "aris_armor",
+        "aris_body",
+        "aris_eyemouth",
+        "aris_face",
+        "aris_hair",
+        "aris_halo"
+      ],
+      "min_normal_dot": 0.05011,
+      "bbox_min": [
+        -0.93842,
+        0.0,
+        -1.01422
+      ],
+      "bbox_max": [
+        0.93842,
+        1.89259,
+        0.22861
+      ]
+    },
+    "obj/character/aris_hair_tail_l.obj": {
+      "verts": 1162,
+      "tris": 1883,
+      "materials": [
+        "aris_hair"
+      ],
+      "min_normal_dot": 0.05447,
+      "bbox_min": [
+        -0.03099,
+        -1.1599,
+        -0.30811
+      ],
+      "bbox_max": [
+        0.29529,
+        0.02457,
+        0.10481
+      ]
+    },
+    "obj/character/aris_hair_tail_r.obj": {
+      "verts": 1158,
+      "tris": 1883,
+      "materials": [
+        "aris_hair"
+      ],
+      "min_normal_dot": 0.05447,
+      "bbox_min": [
+        -0.29529,
+        -1.1599,
+        -0.30811
+      ],
+      "bbox_max": [
+        0.031,
+        0.02457,
+        0.10481
+      ]
+    },
+    "obj/character/aris_head.obj": {
+      "verts": 7329,
+      "tris": 11074,
+      "materials": [
+        "aris_eyemouth",
+        "aris_face",
+        "aris_hair"
+      ],
+      "min_normal_dot": 0.05106,
+      "bbox_min": [
+        -0.35983,
+        -0.19585,
+        -0.31389
+      ],
+      "bbox_max": [
+        0.29677,
+        0.55608,
+        0.22116
+      ]
+    },
+    "obj/character/aris_leg_l.obj": {
+      "verts": 1016,
+      "tris": 1724,
+      "materials": [
+        "aris_body"
+      ],
+      "min_normal_dot": 0.5219,
+      "bbox_min": [
+        -0.08703,
+        -0.60887,
+        -0.11365
+      ],
+      "bbox_max": [
+        0.08522,
+        0.02403,
+        0.1081
+      ]
+    },
+    "obj/character/aris_leg_r.obj": {
+      "verts": 1026,
+      "tris": 1724,
+      "materials": [
+        "aris_body"
+      ],
+      "min_normal_dot": 0.5219,
+      "bbox_min": [
+        -0.08522,
+        -0.60887,
+        -0.11365
+      ],
+      "bbox_max": [
+        0.08703,
+        0.02403,
+        0.1081
+      ]
+    },
+    "obj/character/aris_torso.obj": {
+      "verts": 5195,
+      "tris": 8428,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05014,
+      "bbox_min": [
+        -0.22142,
+        -0.07963,
+        -0.15549
+      ],
+      "bbox_max": [
+        0.22142,
+        0.49219,
+        0.13789
+      ]
+    },
+    "obj/character/aris_unarmored_full.obj": {
+      "verts": 19982,
+      "tris": 32544,
+      "materials": [
+        "aris_armor",
+        "aris_body",
+        "aris_eyemouth",
+        "aris_face",
+        "aris_hair"
+      ],
+      "min_normal_dot": 0.05017,
+      "bbox_min": [
+        -0.58956,
+        0.00344,
+        -0.44143
+      ],
+      "bbox_max": [
+        0.58956,
+        1.59213,
+        0.22861
+      ]
+    },
+    "obj/gear_parts/gear_arm_bracer_l.obj": {
+      "verts": 3655,
+      "tris": 1826,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.16782,
+      "bbox_min": [
+        0.01373,
+        -0.27388,
+        -0.08194
+      ],
+      "bbox_max": [
+        0.32993,
+        0.02868,
+        0.05702
+      ]
+    },
+    "obj/gear_parts/gear_arm_bracer_r.obj": {
+      "verts": 3652,
+      "tris": 1826,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.1674,
+      "bbox_min": [
+        -0.32993,
+        -0.27388,
+        -0.08194
+      ],
+      "bbox_max": [
+        -0.01373,
+        0.02868,
+        0.05702
+      ]
+    },
+    "obj/gear_parts/gear_backpack_core.obj": {
+      "verts": 627,
+      "tris": 480,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05011,
+      "bbox_min": [
+        -0.12197,
+        -0.30421,
+        -0.43015
+      ],
+      "bbox_max": [
+        0.12197,
+        0.0819,
+        -0.00871
+      ]
+    },
+    "obj/gear_parts/gear_boot_l.obj": {
+      "verts": 3773,
+      "tris": 1834,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05089,
+      "bbox_min": [
+        -0.07161,
+        -0.13626,
+        -0.15239
+      ],
+      "bbox_max": [
+        0.08191,
+        0.23208,
+        0.09934
+      ]
+    },
+    "obj/gear_parts/gear_boot_r.obj": {
+      "verts": 3765,
+      "tris": 1834,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05074,
+      "bbox_min": [
+        -0.08191,
+        -0.13626,
+        -0.15239
+      ],
+      "bbox_max": [
+        0.07161,
+        0.23208,
+        0.09934
+      ]
+    },
+    "obj/gear_parts/gear_cannon_l.obj": {
+      "verts": 5009,
+      "tris": 2526,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.24136,
+      "bbox_min": [
+        -0.06737,
+        -0.80043,
+        -0.68741
+      ],
+      "bbox_max": [
+        0.23518,
+        0.25008,
+        0.01553
+      ]
+    },
+    "obj/gear_parts/gear_cannon_r.obj": {
+      "verts": 5008,
+      "tris": 2526,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.24124,
+      "bbox_min": [
+        -0.23518,
+        -0.80043,
+        -0.68741
+      ],
+      "bbox_max": [
+        0.06738,
+        0.25008,
+        0.01553
+      ]
+    },
+    "obj/gear_parts/gear_chest_plate.obj": {
+      "verts": 2999,
+      "tris": 1264,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05138,
+      "bbox_min": [
+        -0.15271,
+        -0.20555,
+        -0.10846
+      ],
+      "bbox_max": [
+        0.15271,
+        0.03806,
+        0.12674
+      ]
+    },
+    "obj/gear_parts/gear_halo.obj": {
+      "verts": 72,
+      "tris": 140,
+      "materials": [
+        "aris_halo"
+      ],
+      "min_normal_dot": 0.3015,
+      "bbox_min": [
+        -0.24246,
+        -0.1914,
+        -0.19485
+      ],
+      "bbox_max": [
+        0.24246,
+        0.12089,
+        0.15206
+      ]
+    },
+    "obj/gear_parts/gear_headset_l.obj": {
+      "verts": 719,
+      "tris": 390,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.91316,
+      "bbox_min": [
+        -0.07267,
+        -0.24928,
+        -0.0983
+      ],
+      "bbox_max": [
+        0.05881,
+        0.32718,
+        0.13579
+      ]
+    },
+    "obj/gear_parts/gear_headset_r.obj": {
+      "verts": 715,
+      "tris": 390,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.91316,
+      "bbox_min": [
+        -0.05881,
+        -0.24928,
+        -0.0983
+      ],
+      "bbox_max": [
+        0.07267,
+        0.32718,
+        0.13579
+      ]
+    },
+    "obj/gear_parts/gear_knee_thruster_l.obj": {
+      "verts": 1950,
+      "tris": 1014,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.06399,
+      "bbox_min": [
+        -0.08989,
+        -0.1067,
+        -0.26164
+      ],
+      "bbox_max": [
+        0.11163,
+        0.08069,
+        0.06306
+      ]
+    },
+    "obj/gear_parts/gear_knee_thruster_r.obj": {
+      "verts": 1954,
+      "tris": 1014,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.06395,
+      "bbox_min": [
+        -0.11163,
+        -0.1067,
+        -0.26164
+      ],
+      "bbox_max": [
+        0.08989,
+        0.08069,
+        0.06306
+      ]
+    },
+    "obj/gear_parts/gear_missilepod_l.obj": {
+      "verts": 74,
+      "tris": 40,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 1.0,
+      "bbox_min": [
+        -0.0424,
+        -0.04344,
+        -0.01662
+      ],
+      "bbox_max": [
+        0.05777,
+        0.00816,
+        0.05461
+      ]
+    },
+    "obj/gear_parts/gear_missilepod_r.obj": {
+      "verts": 72,
+      "tris": 40,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 1.0,
+      "bbox_min": [
+        -0.05777,
+        -0.04344,
+        -0.01662
+      ],
+      "bbox_max": [
+        0.04241,
+        0.00816,
+        0.05461
+      ]
+    },
+    "obj/gear_parts/gear_thruster_pod_l.obj": {
+      "verts": 873,
+      "tris": 476,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.06399,
+      "bbox_min": [
+        -0.07009,
+        -0.16148,
+        -0.08415
+      ],
+      "bbox_max": [
+        0.08466,
+        0.02591,
+        0.04457
+      ]
+    },
+    "obj/gear_parts/gear_thruster_pod_r.obj": {
+      "verts": 877,
+      "tris": 476,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.06395,
+      "bbox_min": [
+        -0.08466,
+        -0.16148,
+        -0.08415
+      ],
+      "bbox_max": [
+        0.07009,
+        0.02591,
+        0.04457
+      ]
+    },
+    "obj/gear_parts/gear_waist_wings.obj": {
+      "verts": 2631,
+      "tris": 1396,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05012,
+      "bbox_min": [
+        -0.36011,
+        -0.2397,
+        -0.37298
+      ],
+      "bbox_max": [
+        0.36011,
+        0.10027,
+        0.25339
+      ]
+    },
+    "obj/gear_parts/gear_wing_l.obj": {
+      "verts": 5044,
+      "tris": 2742,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.24477,
+      "bbox_min": [
+        -0.00959,
+        -0.45686,
+        -0.78482
+      ],
+      "bbox_max": [
+        0.84889,
+        0.15241,
+        0.02404
+      ]
+    },
+    "obj/gear_parts/gear_wing_r.obj": {
+      "verts": 5045,
+      "tris": 2742,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.24476,
+      "bbox_min": [
+        -0.8489,
+        -0.45686,
+        -0.78482
+      ],
+      "bbox_max": [
+        0.00959,
+        0.15242,
+        0.02404
+      ]
+    },
+    "obj/weapon/weapon_railgun_body.obj": {
+      "verts": 1189,
+      "tris": 1720,
+      "materials": [
+        "aris_weapon"
+      ],
+      "min_normal_dot": 0.05539,
+      "bbox_min": [
+        -0.05489,
+        -0.04817,
+        -0.07016
+      ],
+      "bbox_max": [
+        0.05489,
+        0.34137,
+        0.79875
+      ]
+    },
+    "obj/weapon/weapon_railgun_full.obj": {
+      "verts": 1531,
+      "tris": 2170,
+      "materials": [
+        "aris_weapon"
+      ],
+      "min_normal_dot": 0.05539,
+      "bbox_min": [
+        -0.05489,
+        -0.04817,
+        -0.27226
+      ],
+      "bbox_max": [
+        0.05489,
+        0.34137,
+        0.79875
+      ]
+    },
+    "obj/weapon/weapon_railgun_pack_01.obj": {
+      "verts": 128,
+      "tris": 156,
+      "materials": [
+        "aris_weapon"
+      ],
+      "min_normal_dot": 0.66112,
+      "bbox_min": [
+        -0.03337,
+        -0.05235,
+        -0.05023
+      ],
+      "bbox_max": [
+        0.03337,
+        0.04886,
+        0.04873
+      ]
+    },
+    "obj/weapon/weapon_railgun_pack_02.obj": {
+      "verts": 128,
+      "tris": 156,
+      "materials": [
+        "aris_weapon"
+      ],
+      "min_normal_dot": 0.66111,
+      "bbox_min": [
+        -0.03554,
+        -0.04433,
+        -0.05023
+      ],
+      "bbox_max": [
+        0.03121,
+        0.05688,
+        0.04873
+      ]
+    },
+    "obj/weapon/weapon_railgun_stock.obj": {
+      "verts": 214,
+      "tris": 294,
+      "materials": [
+        "aris_weapon"
+      ],
+      "min_normal_dot": 0.13518,
+      "bbox_min": [
+        -0.0389,
+        -0.09457,
+        -0.11688
+      ],
+      "bbox_max": [
+        0.0389,
+        0.09754,
+        0.1106
+      ]
+    }
+  },
+  "neoforge_objs": {
+    "assets/aris_gear/models/entity/aris_gear/armor_slots/armor_boots_fitted.obj": {
+      "verts": 7538,
+      "tris": 3668,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05074,
+      "bbox_min": [
+        -0.20972,
+        -0.13626,
+        -0.15239
+      ],
+      "bbox_max": [
+        0.20972,
+        0.23208,
+        0.09934
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/armor_slots/armor_boots_floating.obj": {
+      "verts": 1750,
+      "tris": 952,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.06395,
+      "bbox_min": [
+        -0.21987,
+        -0.16148,
+        -0.08415
+      ],
+      "bbox_max": [
+        0.21987,
+        0.02591,
+        0.04457
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/armor_slots/armor_chestplate_fitted.obj": {
+      "verts": 23878,
+      "tris": 12360,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05011,
+      "bbox_min": [
+        -0.93842,
+        -0.65729,
+        -1.07266
+      ],
+      "bbox_max": [
+        0.93842,
+        0.39321,
+        0.12674
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/armor_slots/armor_chestplate_floating.obj": {
+      "verts": 20879,
+      "tris": 11096,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05011,
+      "bbox_min": [
+        -0.93842,
+        -0.66432,
+        -0.98633
+      ],
+      "bbox_max": [
+        0.93842,
+        0.38618,
+        -0.00871
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/armor_slots/armor_helmet.obj": {
+      "verts": 1506,
+      "tris": 920,
+      "materials": [
+        "aris_armor",
+        "aris_body",
+        "aris_halo"
+      ],
+      "min_normal_dot": 0.3015,
+      "bbox_min": [
+        -0.28898,
+        0.18373,
+        -0.58221
+      ],
+      "bbox_max": [
+        0.28898,
+        0.77037,
+        -0.05283
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/armor_slots/armor_leggings_fitted.obj": {
+      "verts": 6535,
+      "tris": 3424,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05012,
+      "bbox_min": [
+        -0.36011,
+        -0.47821,
+        -0.37298
+      ],
+      "bbox_max": [
+        0.36011,
+        0.10027,
+        0.25339
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/armor_slots/armor_leggings_floating.obj": {
+      "verts": 2631,
+      "tris": 1396,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05012,
+      "bbox_min": [
+        -0.36011,
+        -0.2397,
+        -0.37298
+      ],
+      "bbox_max": [
+        0.36011,
+        0.10027,
+        0.25339
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/character/aris_arm_l.obj": {
+      "verts": 1656,
+      "tris": 2914,
+      "materials": [
+        "aris_body"
+      ],
+      "min_normal_dot": 0.41121,
+      "bbox_min": [
+        -0.00167,
+        -0.34537,
+        -0.06811
+      ],
+      "bbox_max": [
+        0.42885,
+        0.04313,
+        0.06577
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/character/aris_arm_r.obj": {
+      "verts": 1656,
+      "tris": 2914,
+      "materials": [
+        "aris_body"
+      ],
+      "min_normal_dot": 0.41122,
+      "bbox_min": [
+        -0.42885,
+        -0.34537,
+        -0.06811
+      ],
+      "bbox_max": [
+        0.00167,
+        0.04313,
+        0.06577
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/character/aris_armored_full.obj": {
+      "verts": 66696,
+      "tris": 56568,
+      "materials": [
+        "aris_armor",
+        "aris_body",
+        "aris_eyemouth",
+        "aris_face",
+        "aris_hair",
+        "aris_halo"
+      ],
+      "min_normal_dot": 0.05011,
+      "bbox_min": [
+        -0.93842,
+        0.0,
+        -1.01422
+      ],
+      "bbox_max": [
+        0.93842,
+        1.89259,
+        0.22861
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/character/aris_hair_tail_l.obj": {
+      "verts": 1162,
+      "tris": 1883,
+      "materials": [
+        "aris_hair"
+      ],
+      "min_normal_dot": 0.05447,
+      "bbox_min": [
+        -0.03099,
+        -1.1599,
+        -0.30811
+      ],
+      "bbox_max": [
+        0.29529,
+        0.02457,
+        0.10481
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/character/aris_hair_tail_r.obj": {
+      "verts": 1158,
+      "tris": 1883,
+      "materials": [
+        "aris_hair"
+      ],
+      "min_normal_dot": 0.05447,
+      "bbox_min": [
+        -0.29529,
+        -1.1599,
+        -0.30811
+      ],
+      "bbox_max": [
+        0.031,
+        0.02457,
+        0.10481
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/character/aris_head.obj": {
+      "verts": 7329,
+      "tris": 11074,
+      "materials": [
+        "aris_eyemouth",
+        "aris_face",
+        "aris_hair"
+      ],
+      "min_normal_dot": 0.05106,
+      "bbox_min": [
+        -0.35983,
+        -0.19585,
+        -0.31389
+      ],
+      "bbox_max": [
+        0.29677,
+        0.55608,
+        0.22116
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/character/aris_leg_l.obj": {
+      "verts": 1016,
+      "tris": 1724,
+      "materials": [
+        "aris_body"
+      ],
+      "min_normal_dot": 0.5219,
+      "bbox_min": [
+        -0.08703,
+        -0.60887,
+        -0.11365
+      ],
+      "bbox_max": [
+        0.08522,
+        0.02403,
+        0.1081
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/character/aris_leg_r.obj": {
+      "verts": 1026,
+      "tris": 1724,
+      "materials": [
+        "aris_body"
+      ],
+      "min_normal_dot": 0.5219,
+      "bbox_min": [
+        -0.08522,
+        -0.60887,
+        -0.11365
+      ],
+      "bbox_max": [
+        0.08703,
+        0.02403,
+        0.1081
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/character/aris_torso.obj": {
+      "verts": 5195,
+      "tris": 8428,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05014,
+      "bbox_min": [
+        -0.22142,
+        -0.07963,
+        -0.15549
+      ],
+      "bbox_max": [
+        0.22142,
+        0.49219,
+        0.13789
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/character/aris_unarmored_full.obj": {
+      "verts": 19982,
+      "tris": 32544,
+      "materials": [
+        "aris_armor",
+        "aris_body",
+        "aris_eyemouth",
+        "aris_face",
+        "aris_hair"
+      ],
+      "min_normal_dot": 0.05017,
+      "bbox_min": [
+        -0.58956,
+        0.00344,
+        -0.44143
+      ],
+      "bbox_max": [
+        0.58956,
+        1.59213,
+        0.22861
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_arm_bracer_l.obj": {
+      "verts": 3655,
+      "tris": 1826,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.16782,
+      "bbox_min": [
+        0.01373,
+        -0.27388,
+        -0.08194
+      ],
+      "bbox_max": [
+        0.32993,
+        0.02868,
+        0.05702
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_arm_bracer_r.obj": {
+      "verts": 3652,
+      "tris": 1826,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.1674,
+      "bbox_min": [
+        -0.32993,
+        -0.27388,
+        -0.08194
+      ],
+      "bbox_max": [
+        -0.01373,
+        0.02868,
+        0.05702
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_backpack_core.obj": {
+      "verts": 627,
+      "tris": 480,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05011,
+      "bbox_min": [
+        -0.12197,
+        -0.30421,
+        -0.43015
+      ],
+      "bbox_max": [
+        0.12197,
+        0.0819,
+        -0.00871
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_boot_l.obj": {
+      "verts": 3773,
+      "tris": 1834,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05089,
+      "bbox_min": [
+        -0.07161,
+        -0.13626,
+        -0.15239
+      ],
+      "bbox_max": [
+        0.08191,
+        0.23208,
+        0.09934
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_boot_r.obj": {
+      "verts": 3765,
+      "tris": 1834,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05074,
+      "bbox_min": [
+        -0.08191,
+        -0.13626,
+        -0.15239
+      ],
+      "bbox_max": [
+        0.07161,
+        0.23208,
+        0.09934
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_cannon_l.obj": {
+      "verts": 5009,
+      "tris": 2526,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.24136,
+      "bbox_min": [
+        -0.06737,
+        -0.80043,
+        -0.68741
+      ],
+      "bbox_max": [
+        0.23518,
+        0.25008,
+        0.01553
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_cannon_r.obj": {
+      "verts": 5008,
+      "tris": 2526,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.24124,
+      "bbox_min": [
+        -0.23518,
+        -0.80043,
+        -0.68741
+      ],
+      "bbox_max": [
+        0.06738,
+        0.25008,
+        0.01553
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_chest_plate.obj": {
+      "verts": 2999,
+      "tris": 1264,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05138,
+      "bbox_min": [
+        -0.15271,
+        -0.20555,
+        -0.10846
+      ],
+      "bbox_max": [
+        0.15271,
+        0.03806,
+        0.12674
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_halo.obj": {
+      "verts": 72,
+      "tris": 140,
+      "materials": [
+        "aris_halo"
+      ],
+      "min_normal_dot": 0.3015,
+      "bbox_min": [
+        -0.24246,
+        -0.1914,
+        -0.19485
+      ],
+      "bbox_max": [
+        0.24246,
+        0.12089,
+        0.15206
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_headset_l.obj": {
+      "verts": 719,
+      "tris": 390,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.91316,
+      "bbox_min": [
+        -0.07267,
+        -0.24928,
+        -0.0983
+      ],
+      "bbox_max": [
+        0.05881,
+        0.32718,
+        0.13579
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_headset_r.obj": {
+      "verts": 715,
+      "tris": 390,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.91316,
+      "bbox_min": [
+        -0.05881,
+        -0.24928,
+        -0.0983
+      ],
+      "bbox_max": [
+        0.07267,
+        0.32718,
+        0.13579
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_knee_thruster_l.obj": {
+      "verts": 1950,
+      "tris": 1014,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.06399,
+      "bbox_min": [
+        -0.08989,
+        -0.1067,
+        -0.26164
+      ],
+      "bbox_max": [
+        0.11163,
+        0.08069,
+        0.06306
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_knee_thruster_r.obj": {
+      "verts": 1954,
+      "tris": 1014,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.06395,
+      "bbox_min": [
+        -0.11163,
+        -0.1067,
+        -0.26164
+      ],
+      "bbox_max": [
+        0.08989,
+        0.08069,
+        0.06306
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_missilepod_l.obj": {
+      "verts": 74,
+      "tris": 40,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 1.0,
+      "bbox_min": [
+        -0.0424,
+        -0.04344,
+        -0.01662
+      ],
+      "bbox_max": [
+        0.05777,
+        0.00816,
+        0.05461
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_missilepod_r.obj": {
+      "verts": 72,
+      "tris": 40,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 1.0,
+      "bbox_min": [
+        -0.05777,
+        -0.04344,
+        -0.01662
+      ],
+      "bbox_max": [
+        0.04241,
+        0.00816,
+        0.05461
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_thruster_pod_l.obj": {
+      "verts": 873,
+      "tris": 476,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.06399,
+      "bbox_min": [
+        -0.07009,
+        -0.16148,
+        -0.08415
+      ],
+      "bbox_max": [
+        0.08466,
+        0.02591,
+        0.04457
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_thruster_pod_r.obj": {
+      "verts": 877,
+      "tris": 476,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.06395,
+      "bbox_min": [
+        -0.08466,
+        -0.16148,
+        -0.08415
+      ],
+      "bbox_max": [
+        0.07009,
+        0.02591,
+        0.04457
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_waist_wings.obj": {
+      "verts": 2631,
+      "tris": 1396,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.05012,
+      "bbox_min": [
+        -0.36011,
+        -0.2397,
+        -0.37298
+      ],
+      "bbox_max": [
+        0.36011,
+        0.10027,
+        0.25339
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_wing_l.obj": {
+      "verts": 5044,
+      "tris": 2742,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.24477,
+      "bbox_min": [
+        -0.00959,
+        -0.45686,
+        -0.78482
+      ],
+      "bbox_max": [
+        0.84889,
+        0.15241,
+        0.02404
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/gear_parts/gear_wing_r.obj": {
+      "verts": 5045,
+      "tris": 2742,
+      "materials": [
+        "aris_armor",
+        "aris_body"
+      ],
+      "min_normal_dot": 0.24476,
+      "bbox_min": [
+        -0.8489,
+        -0.45686,
+        -0.78482
+      ],
+      "bbox_max": [
+        0.00959,
+        0.15242,
+        0.02404
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/weapon/weapon_railgun_body.obj": {
+      "verts": 1189,
+      "tris": 1720,
+      "materials": [
+        "aris_weapon"
+      ],
+      "min_normal_dot": 0.05539,
+      "bbox_min": [
+        -0.05489,
+        -0.04817,
+        -0.07016
+      ],
+      "bbox_max": [
+        0.05489,
+        0.34137,
+        0.79875
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/weapon/weapon_railgun_full.obj": {
+      "verts": 1531,
+      "tris": 2170,
+      "materials": [
+        "aris_weapon"
+      ],
+      "min_normal_dot": 0.05539,
+      "bbox_min": [
+        -0.05489,
+        -0.04817,
+        -0.27226
+      ],
+      "bbox_max": [
+        0.05489,
+        0.34137,
+        0.79875
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/weapon/weapon_railgun_pack_01.obj": {
+      "verts": 128,
+      "tris": 156,
+      "materials": [
+        "aris_weapon"
+      ],
+      "min_normal_dot": 0.66112,
+      "bbox_min": [
+        -0.03337,
+        -0.05235,
+        -0.05023
+      ],
+      "bbox_max": [
+        0.03337,
+        0.04886,
+        0.04873
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/weapon/weapon_railgun_pack_02.obj": {
+      "verts": 128,
+      "tris": 156,
+      "materials": [
+        "aris_weapon"
+      ],
+      "min_normal_dot": 0.66111,
+      "bbox_min": [
+        -0.03554,
+        -0.04433,
+        -0.05023
+      ],
+      "bbox_max": [
+        0.03121,
+        0.05688,
+        0.04873
+      ]
+    },
+    "assets/aris_gear/models/entity/aris_gear/weapon/weapon_railgun_stock.obj": {
+      "verts": 214,
+      "tris": 294,
+      "materials": [
+        "aris_weapon"
+      ],
+      "min_normal_dot": 0.13518,
+      "bbox_min": [
+        -0.0389,
+        -0.09457,
+        -0.11688
+      ],
+      "bbox_max": [
+        0.0389,
+        0.09754,
+        0.1106
+      ]
+    }
+  },
+  "neoforge_item_obj": {
+    "verts": 1531,
+    "tris": 2170,
+    "materials": [
+      "aris_weapon"
+    ],
+    "min_normal_dot": 0.05539,
+    "bbox_min": [
+      0.44511,
+      0.45183,
+      0.22774
+    ],
+    "bbox_max": [
+      0.55489,
+      0.84137,
+      1.29875
+    ]
+  },
+  "mounts_refs_verified": 54,
+  "bbmodel": {
+    "elements": 32,
+    "textures": 6,
+    "vertices": 19062,
+    "faces": 34818
+  },
+  "zip_files_verified": 55,
+  "sha256": {
+    "aris_gear_neoforge_1.21.1.zip": "6a9160676f8eb82b6cc1c8dac31e617fe74363fc8e5af8f2b5da3ca4f2acd027",
+    "aris_gear_overview.bbmodel": "7665e3b9735a2f838a5341cc0f154b3a27ddae0421ea8c45730ca8c922086df7",
+    "obj/aris_gear_mounts.json": "3c37e38ccc8fd29c7bf38227d1a3ad6f4d7ba94c293dee63970cb7f7bf877999"
+  }
+}

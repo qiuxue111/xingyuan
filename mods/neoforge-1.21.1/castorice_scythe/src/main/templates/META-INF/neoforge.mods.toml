@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Castorice's Scythe (遐蝶镰刀)"
+logoFile="assets/castorice_scythe/icon.png"
+authors="${mod_authors}"
+description='''Adds Castorice's three-tier curved amethyst crystal scythe (遐蝶镰刀: 哀悼之镰 / 死龙·玻吕刻斯 / 遗世冥域) for Minecraft 1.21.1 NeoForge with inverted back-drag grip, high-FPS 2-hit moon-vortex normal attacks, colossal black-violet iridescent void-cleft charged slash, cross-mod dynamic scaling (10/50/100 min floors), Newbud mild HP-drain loop, Mooncocoon death prevention, animated 3D homing butterflies, and procedural 3D Spectral Dragon Pollux.'''
+
+[[mixins]]
+config="castorice_scythe.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

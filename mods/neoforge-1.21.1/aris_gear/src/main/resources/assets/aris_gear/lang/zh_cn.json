@@ -1,0 +1,22 @@
+{
+  "itemGroup.aris_gear.main": "临战爱丽丝武装",
+  "item.aris_gear.aris_helmet": "临战爱丽丝 · 光环与机甲耳饰",
+  "item.aris_gear.aris_chestplate": "临战爱丽丝 · 浮游翼炮核心",
+  "item.aris_gear.aris_leggings": "临战爱丽丝 · 腰翼推进护腿",
+  "item.aris_gear.aris_boots": "临战爱丽丝 · 浮游推进靴",
+  "item.aris_gear.aris_railgun": "光之剑 · 高机动电磁炮",
+  "key.categories.aris_gear": "临战爱丽丝武装",
+  "key.aris_gear.toggle_avatar": "切换 史蒂夫浮游 / 爱丽丝OBJ模型",
+  "key.aris_gear.toggle_steve_boots": "开关 史蒂夫脚后浮游推进舱",
+  "tooltip.aris_gear.flight_none": "飞行时间加成：+0 秒（全套核心控制组件）",
+  "tooltip.aris_gear.flight_bonus": "飞行时间加成：+%s 秒",
+  "tooltip.aris_gear.full_set": "全套共鸣（4/4）：飞行时间提升至 60 秒 + 蓝白全推进尾炎",
+  "tooltip.aris_gear.mode_hint": "按 [%s] 切换 史蒂夫浮游 / 爱丽丝OBJ贴合模型",
+  "tooltip.aris_gear.railgun_hint": "右键发射青白色高速电磁光束炮（举枪握把姿态）",
+  "message.aris_gear.mode_aris": "§b[临战爱丽丝武装] §f已切换为：§bQ版爱丽丝贴合 OBJ 模型",
+  "message.aris_gear.mode_steve": "§b[临战爱丽丝武装] §f已切换为：§e原版/YSM 史蒂夫浮游装备模式",
+  "message.aris_gear.steve_boots_on": "§b[临战爱丽丝武装] §f史蒂夫脚后浮游推进舱：§a开启",
+  "message.aris_gear.steve_boots_off": "§b[临战爱丽丝武装] §f史蒂夫脚后浮游推进舱：§7关闭（不强挂腿/脚件）",
+  "hud.aris_gear.flight_title": "推进能源",
+  "hud.aris_gear.full_set_tag": "全套共鸣 60s"
+}

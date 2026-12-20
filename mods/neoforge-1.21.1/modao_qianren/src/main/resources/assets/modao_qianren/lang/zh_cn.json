@@ -1,0 +1,19 @@
+{
+  "itemGroup.modao_qianren.arsenal": "星穹 · 千刃武库",
+  "item.modao_qianren.modao_qianren_tier1": "魔刀千刃 · 一阶（裂刃初鸣）",
+  "item.modao_qianren.modao_qianren_tier2": "魔刀千刃 · 二阶（千刃索魂）",
+  "item.modao_qianren.modao_qianren_tier3": "魔刀千刃 · 三阶（恶灵终焉）",
+  "entity.modao_qianren.thousand_blades": "魔刀千刃 · 碎片风暴",
+  "modao_qianren.tooltip.tagline": "「只攻不防，天下无双」",
+  "modao_qianren.tooltip.controls": "左键三段唐刀连斩 · 技能结束后碎片逐颗飞回刀身重聚",
+  "modao_qianren.tooltip.tier1.skill": "右键：独立三段式全屏裂刃斩（单点出一段，可随时停顿；连点依次衔接二段反撩与三段重劈，快按提速、无冷却）",
+  "modao_qianren.tooltip.tier2.skill": "长按右键：环身双环碎刃 + 直线自动索敌（长按中按左键：直线碎片向四周炸开并磁吸复原；松开待碎片散尽后逐颗飞回刀身重聚）",
+  "modao_qianren.tooltip.tier3.skill": "左键一下紧接右键：释放三阶终焉——圆锥扩散喷出 → 环绕自身 → 60米全域自动索敌直线乱飞 → 散尽后于手中逐颗飞回重聚",
+  "modao_qianren.hud.combo_ready": "§d✦ 千刃已引 §f— §5立即右键释放三阶终焉！",
+  "modao_qianren.hud.ult_phase_cone": "§d✦ 千刃解放 · 圆锥碎裂喷射！",
+  "modao_qianren.hud.ult_phase_orbit": "§5✦ 千刃环身 · 60米全域索敌锁定（%s 目标）",
+  "modao_qianren.hud.ult_phase_storm": "§d✦ 万刃乱舞 · 60米直线穿刺绝杀！",
+  "modao_qianren.hud.ult_phase_reform": "§d✦ 万刃散尽 · 千刃重聚",
+  "modao_qianren.hud.stage1_cooldown": "§d✦ 裂刃挥砍冷却中：%s 秒",
+  "modao_qianren.hud.cooldown": "§c终焉冷却中：%s 秒"
+}

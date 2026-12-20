@@ -1,0 +1,63 @@
+{
+  "path": "castorice_scythe_gpt\\assets\\castorice_gpt\\models\\item\\castorice_gpt.json",
+  "profile": "java-1.21.6",
+  "kind": "java-model",
+  "structural_errors_absent": true,
+  "dependencies_complete": true,
+  "counts": {
+    "elements": 150,
+    "plane_elements": 0,
+    "inverted_elements": 0,
+    "rotated_elements": 143,
+    "declared_export_faces": 833
+  },
+  "textures": {
+    "castorice_gpt:item/castorice_gpt": {
+      "size": [
+        128,
+        128
+      ],
+      "pixels": 16384,
+      "rgba_base_bytes": 65536,
+      "transparent_pixels": 0,
+      "partial_alpha_pixels": 0,
+      "frame_size": [
+        128,
+        128
+      ],
+      "frame_count": 1,
+      "animation_metadata_checked": false
+    },
+    "castorice_gpt:item/castorice_gpt_blade": {
+      "size": [
+        128,
+        128
+      ],
+      "pixels": 16384,
+      "rgba_base_bytes": 65536,
+      "transparent_pixels": 0,
+      "partial_alpha_pixels": 16384,
+      "frame_size": [
+        128,
+        128
+      ],
+      "frame_count": 1,
+      "animation_metadata_checked": false
+    }
+  },
+  "texture_pixels": 32768,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "translucency_review",
+      "where": "castorice_gpt:item/castorice_gpt_blade",
+      "detail": "Partial alpha exists; inspect target render pass and sorting."
+    }
+  ],
+  "limitations": [
+    "No Minecraft client render or FPS measurement",
+    "No full schema validation or arbitrary overlap/hidden-face proof",
+    "No custom animation expansion, bone transform baking or outline pairing verification",
+    "Pack version, item definitions and display contexts require separate checks"
+  ]
+}

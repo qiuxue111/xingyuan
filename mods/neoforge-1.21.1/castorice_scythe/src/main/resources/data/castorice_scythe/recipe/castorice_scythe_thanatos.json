@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "NNN",
+    "APA",
+    "DED"
+  ],
+  "key": {
+    "N": { "item": "minecraft:nether_star" },
+    "A": { "item": "minecraft:amethyst_block" },
+    "P": { "item": "castorice_scythe:castorice_scythe_pollux" },
+    "D": { "item": "minecraft:dragon_breath" },
+    "E": { "item": "minecraft:end_crystal" }
+  },
+  "result": {
+    "id": "castorice_scythe:castorice_scythe_thanatos",
+    "count": 1
+  }
+}
