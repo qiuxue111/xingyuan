@@ -1,31 +1,26 @@
 {
   "key.categories.firefly_sword": "流萤光剑 (Firefly Sword)",
   "key.firefly_sword.dodge": "萨姆闪避冲刺 / 锁定瞬步",
-
   "entity.firefly_sword.firefly_drive": "流萤月牙剑气波",
   "entity.firefly_sword.firefly_phantom_sword": "萨姆青焰幻影光刃",
   "entity.firefly_sword.firefly_nova": "焦土星海次元裂隙",
   "entity.firefly_sword.firefly_cataclysm": "焦土灭星 · 天地倾覆领域",
-
   "item.firefly_sword.firefly_sword": "流萤·春日手信 光剑",
-  "item.firefly_sword.firefly_sword.tooltip": "萨姆装甲同源的青莹琉璃能量光剑",
-  "item.firefly_sword.firefly_sword.skill_tip": "连点快挥 · Shift远程锁定 · V键萨姆闪避冲刺 · 无CD右键萤火月牙剑气",
+  "item.firefly_sword.firefly_sword.tooltip": "萨姆装甲同源的青莹琉璃光剑",
+  "item.firefly_sword.firefly_sword.skill_tip": "右键：萤火月牙剑气 · V键：萨姆瞬步 · Shift：锁敌",
   "item.firefly_sword.firefly_sword_resonant": "流萤·春日手信「星火过载」",
-  "item.firefly_sword.firefly_sword_resonant.tooltip": "萨姆过载琉璃光剑 · 兼具月牙剑气波、青焰幻影光刃与远程焦土裂隙",
-  "item.firefly_sword.firefly_sword_resonant.skill_tip": "无CD右键短按交叉剑气 / 长按蓄力爆发（金闪强化）· Shift锁定 · V键闪避/Shift+W+V瞬步",
+  "item.firefly_sword.firefly_sword_resonant.tooltip": "进阶形态 · 星火过载",
+  "item.firefly_sword.firefly_sword_resonant.skill_tip": "右键：交叉剑气 / 蓄力【死星过载】· V键：萨姆瞬步 · Shift：锁敌",
   "item.firefly_sword.firefly_sword_ultimate": "流萤·终焉手信「焦土灭星」",
-  "item.firefly_sword.firefly_sword_ultimate.tooltip": "最终终焉形态 · 撕裂苍穹与天地变色，零地形破坏瞬杀一切怪物与首领",
-  "item.firefly_sword.firefly_sword_ultimate.skill_tip": "无CD右键三连灭星剑气 / 长按蓄力降临【焦土灭星 · 天地倾覆】· Shift锁定 · V键闪避/瞬步",
-
+  "item.firefly_sword.firefly_sword_ultimate.tooltip": "终焉形态 · 焦土灭星",
+  "item.firefly_sword.firefly_sword_ultimate.skill_tip": "右键：灭星剑气 / 蓄力【焦土灭星 · 天地倾覆】· V键：萨姆瞬步 · Shift：锁敌",
   "firefly_sword.tooltip.power_sync": "✦ 全模组数值同步：最高武器【%s】%s攻 → 本阶 %s攻（%s，最低%s）",
-  "firefly_sword.tooltip.ultimate_apocalypse_line": "✦ 终焉奥义：焦土灭星 · 天地倾覆（苍穹日蚀变色 · 90格通天光柱 · 48~64格瞬杀清场）",
-  "firefly_sword.tooltip.ultimate_annihilate_line": "✦ 终焉裁决：普攻 / 剑气 / 领域均无视护甲与无敌帧秒杀怪物与Boss（不破坏地形）",
-  "firefly_sword.tooltip.ultimate_passive_line": "✦ 终焉护佑：常驻抗火 · 迅捷II · 抗性提升II · 释放奥义瞬间回满生命",
-
-  "firefly_sword.tooltip.sa_line": "✦ 战技：%s（蓄力突进 · 远程焦土星海次元裂隙）",
-  "firefly_sword.tooltip.se_combustion_line": "✦ 天赋：%s [Lv.20]（抗火 · 迅捷/暴击增伤/燃烧续航）",
-  "firefly_sword.tooltip.se_scorched_line": "✦ 共鸣：%s [Lv.30]（青焰弱点植入 · 远程/燃烧触发范围超击破）",
-
+  "firefly_sword.tooltip.ultimate_apocalypse_line": "✦ 终焉奥义：焦土灭星 · 天地倾覆",
+  "firefly_sword.tooltip.ultimate_annihilate_line": "✦ 固有：终焉裁决",
+  "firefly_sword.tooltip.ultimate_passive_line": "✦ 固有：终焉护佑",
+  "firefly_sword.tooltip.sa_line": "✦ 战技：%s",
+  "firefly_sword.tooltip.se_combustion_line": "✦ 天赋：%s",
+  "firefly_sword.tooltip.se_scorched_line": "✦ 共鸣：%s",
   "firefly_sword.hud.sa_charged": "✦ 蓄力完成 · 松手释放【死星过载 · 焦土星海】",
   "firefly_sword.hud.sa_just_ready": "★ 精准过载 JUST! 立即松手释放完全形态 ★",
   "firefly_sword.hud.sa_cast": "✦ 死星过载 · 焦土星海",
@@ -36,11 +31,10 @@
   "firefly_sword.hud.ultimate_just_ready": "★ 完美终焉 JUST! 松手引爆64格天穹灭星领域 ★",
   "firefly_sword.hud.ultimate_cast": "★ 终焉降临 · 焦土灭星，天地倾覆！ ★",
   "firefly_sword.hud.ultimate_just_cast": "★ 终焉完全燃烧 · 我将，燃尽苍穹与星海！ ★",
-
   "slash_art.firefly_sword.dying_star_overload": "死星过载 · 焦土星海",
-  "slash_art.firefly_sword.dying_star_overload.desc": "萨姆喷射突进并斩出双道青莹交叉剑气，随后在远程目标处引发死星过载次元裂隙，点燃并标记范围内敌人。\n精准蓄力释放（Just）：额外恢复生命、升级为三连扇形剑气、召唤4道青焰幻影光刃并追加二段焦土余震。",
+  "slash_art.firefly_sword.dying_star_overload.desc": "死星过载 · 焦土星海",
   "se.firefly_sword.complete_combustion": "完全燃烧",
-  "se.firefly_sword.complete_combustion.desc": "经验等级≥20（或创造模式）生效：手持提供抗火与普攻增伤；战斗热度≥50%或生命≤65%时进入「完全燃烧」：获得迅捷、强化暴击伤害，命中燃烧目标时周期性回复生命。",
+  "se.firefly_sword.complete_combustion.desc": "完全燃烧",
   "se.firefly_sword.scorched_earth_resonance": "焦土共鸣",
-  "se.firefly_sword.scorched_earth_resonance.desc": "经验等级≥30（或创造模式）生效：命中为目标植入4秒青焰灼烧与发光弱点标记；远程强化斩击或再次斩击已燃烧的目标时触发「焦土超击破」（单目标1.5秒冷却），造成魔法破盾伤害并向周围3.2格溅射引燃。"
+  "se.firefly_sword.scorched_earth_resonance.desc": "焦土共鸣"
 }
