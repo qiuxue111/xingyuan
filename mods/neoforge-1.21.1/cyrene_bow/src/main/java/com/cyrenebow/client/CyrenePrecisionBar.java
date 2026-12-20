@@ -4,6 +4,7 @@ import com.cyrenebow.client.renderer.CyreneBowDrawRenderer;
 import com.cyrenebow.client.renderer.CyreneRenderTypes;
 import com.cyrenebow.item.CyreneBowOriginItem;
 import com.cyrenebow.network.TriggerStreamPayload;
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -15,18 +16,20 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Matrix4f;
+import org.lwjgl.glfw.GLFW;
 
 /**
- * Infinite Right-Click Charge -> Left-Click Stream Trigger Controller for Tier 2 & Tier 3 Cyrene's Bow!
- * Precision-bar minigame removed on BOTH Tier 2 and Tier 3 per user request:
- * Pressing Left-Click at any time while holding Right-Click (without interrupting charge!)
- * immediately unleashes a full-power detached Super Iridescent Stream (超级炫彩流光)!
+ * Infinite Right-Click Charge -> Left-Click Click OR Hold Continuous Stream Controller for Tier 2 & Tier 3 Cyrene's Bow!
+ * - Single Left-Click while holding Right-Click immediately unleashes a detached Super Iridescent Stream (never cancels charge!).
+ * - Holding Left-Click while holding Right-Click continuously fires Super Iridescent Streams every 0.5 seconds (10 ticks)!
  */
 public final class CyrenePrecisionBar {
-    private static final long LOCKOUT_MS = 360L; // crisp 0.36s rhythmic beat guard
+    private static final long CLICK_LOCKOUT_MS = 360L;   // crisp single-click anti-double-trigger guard
+    private static final int HOLD_INTERVAL_TICKS = 10;   // exact 0.50s (10 ticks @ 20 TPS) continuous hold-fire cadence
 
     private static long lockoutUntilMs = 0L;
     private static long feedbackUntilMs = 0L;
+    private static int holdCooldownTicks = 0;
 
     private CyrenePrecisionBar() {
     }
@@ -34,6 +37,35 @@ public final class CyrenePrecisionBar {
     public static void reset() {
         lockoutUntilMs = 0L;
         feedbackUntilMs = 0L;
+        holdCooldownTicks = 0;
+    }
+
+    public static void onAttackReleased() {
+        holdCooldownTicks = 0;
+    }
+
+    private static boolean isHoldingStreamBow(Minecraft mc) {
+        LocalPlayer player = mc.player;
+        return player != null
+                && mc.screen == null
+                && player.isUsingItem()
+                && player.getUseItem().getItem() instanceof CyreneBowOriginItem bow
+                && bow.getTier() >= 2;
+    }
+
+    private static boolean isHardwareAttackDown(Minecraft mc) {
+        if (!mc.isWindowActive() || mc.screen != null) {
+            return false;
+        }
+        long window = mc.getWindow().getWindow();
+        InputConstants.Key key = mc.options.keyAttack.getKey();
+        if (key.getType() == InputConstants.Type.MOUSE) {
+            return GLFW.glfwGetMouseButton(window, key.getValue()) == GLFW.GLFW_PRESS;
+        }
+        if (key.getType() == InputConstants.Type.KEYSYM) {
+            return GLFW.glfwGetKey(window, key.getValue()) == GLFW.GLFW_PRESS;
+        }
+        return mc.options.keyAttack.isDown();
     }
 
     public static void updateAndRender(GuiGraphics gui) {
@@ -63,13 +95,11 @@ public final class CyrenePrecisionBar {
     }
 
     /**
-     * Triggered by Left-Click while holding Right-Click (NEVER cancels Right-Click charging!).
-     * Always unleashes full-power Super Iridescent Stream on both Tier 2 & Tier 3!
+     * Triggered by Left-Click press while holding Right-Click (NEVER cancels Right-Click charging!).
+     * Fires immediately and primes 0.5s (10-tick) continuous hold-fire while LMB remains held.
      */
     public static boolean tryTriggerStreamOnLeftClick(Minecraft mc) {
-        LocalPlayer player = mc.player;
-        if (player == null || !player.isUsingItem()) return false;
-        if (!(player.getUseItem().getItem() instanceof CyreneBowOriginItem bow) || bow.getTier() < 2) {
+        if (!isHoldingStreamBow(mc)) {
             return false;
         }
 
@@ -77,9 +107,43 @@ public final class CyrenePrecisionBar {
         if (now < lockoutUntilMs) {
             return true;
         }
+        fireStreamNow(mc, now);
+        return true;
+    }
 
-        feedbackUntilMs = now + 620L;
-        lockoutUntilMs = now + LOCKOUT_MS;
+    /**
+     * Called every client tick (20 TPS): while holding RMB charge on Tier 2+ AND holding LMB,
+     * continuously unleashes Super Iridescent Stream every 0.5 seconds (exact 10 ticks)!
+     */
+    public static void tickHoldFire(Minecraft mc) {
+        if (!isHardwareAttackDown(mc)) {
+            holdCooldownTicks = 0;
+            return;
+        }
+        if (!isHoldingStreamBow(mc)) {
+            holdCooldownTicks = 0;
+            return;
+        }
+        if (holdCooldownTicks > 0) {
+            holdCooldownTicks--;
+            if (holdCooldownTicks > 0) {
+                return;
+            }
+        }
+        long now = Util.getMillis();
+        if (now < lockoutUntilMs) {
+            return;
+        }
+        fireStreamNow(mc, now);
+    }
+
+    private static void fireStreamNow(Minecraft mc, long now) {
+        LocalPlayer player = mc.player;
+        if (player == null) return;
+
+        feedbackUntilMs = now + 420L;
+        lockoutUntilMs = now + CLICK_LOCKOUT_MS;
+        holdCooldownTicks = HOLD_INTERVAL_TICKS;
 
         player.playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.85F, 1.75F);
         player.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.65F, 1.55F);
@@ -90,12 +154,11 @@ public final class CyrenePrecisionBar {
         } else {
             PacketDistributor.sendToServer(new TriggerStreamPayload(true, false, 0.0, 0.0, 0.0));
         }
-        return true;
     }
 
     private static void renderFlankFlash(GuiGraphics gui, long now) {
         if (now >= feedbackUntilMs) return;
-        float rem = Mth.clamp((feedbackUntilMs - now) / 620.0F, 0.0F, 1.0F);
+        float rem = Mth.clamp((feedbackUntilMs - now) / 420.0F, 0.0F, 1.0F);
         float env = rem * rem;
         if (env <= 0.02F) return;
 

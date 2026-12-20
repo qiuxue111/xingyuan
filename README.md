@@ -37,8 +37,8 @@
 | :--- | :--- | :--- | :--- | ---: | :--- | :--- |
 | [mods/neoforge-1.21.1/firefly_sword](mods/neoforge-1.21.1/firefly_sword) | `firefly_sword` | `3.1.4` | 1.21.1 NeoForge | 49 文件 / 10,182 行 | 三阶流萤光剑、连招动画、幻影剑/天穹灾变特效、Iris 双 Pass 泛光、拔刀剑/YSM 软联动 | 100% 程序化原创 |
 | [mods/neoforge-1.21.1/castorice_scythe](mods/neoforge-1.21.1/castorice_scythe) | `castorice_scythe` | `2.11.2` | 1.21.1 NeoForge | 42 文件 / 8,098 行 | 三阶遐蝶镰刀、冥蝶/裂隙/领域、165 骨 LBS 死龙实体渲染、Iris 泛光 | 镰刀原创 / 死龙三次创作（基于 Pandappuccino PMX） |
-| [mods/neoforge-1.21.1/cyrene_bow](mods/neoforge-1.21.1/cyrene_bow) | `cyrene_bow` | `1.4.7` | 1.21.1 NeoForge | 36 文件 / 6,012 行 | 三阶昔涟之弓、蓄力精准条 HUD、忆灵/星光箭/「∞」穹顶领域 | 100% 程序化原创 |
-| [mods/neoforge-1.21.1/modao_qianren](mods/neoforge-1.21.1/modao_qianren) | `modao_qianren` | `1.4.22` | 1.21.1 NeoForge | 28 文件 / 6,143 行 | 三阶魔刀千刃、碎刃重组动画、千刃爆裂实体、**兼四合一 Jar-in-Jar 总打包工程** | 100% 程序化原创 |
+| [mods/neoforge-1.21.1/cyrene_bow](mods/neoforge-1.21.1/cyrene_bow) | `cyrene_bow` | `1.4.8` | 1.21.1 NeoForge | 36 文件 / 6,012 行 | 三阶昔涟之弓、蓄力精准条 HUD、忆灵/星光箭/「∞」穹顶领域 | 100% 程序化原创 |
+| [mods/neoforge-1.21.1/modao_qianren](mods/neoforge-1.21.1/modao_qianren) | `modao_qianren` | `1.4.23` | 1.21.1 NeoForge | 29 文件 / 6,200+ 行 | 三阶魔刀千刃、碎刃重组动画、千刃爆裂实体、**兼四合一 Jar-in-Jar 总打包工程** | 100% 程序化原创 |
 | [mods/neoforge-1.21.1/aris_gear](mods/neoforge-1.21.1/aris_gear) | `aris_gear` | `1.0.0` | 1.21.1 NeoForge | 19 文件 / 2,414 行 | 四件套浮游机甲、电磁炮、推进器飞行控制与尾焰渲染、史蒂夫浮游/角色贴合双模式 | 三次创作（基于社区解包 `CH0334_Carrier`） |
 | [mods/fabric-26.4.1-reference/firefly_sword](mods/fabric-26.4.1-reference/firefly_sword) | `firefly_sword` | `1.6.0` | 26.4.1 Fabric | 12 文件 / 1,829 行 | 方块模型版流萤光剑（保留作为高版本 `HumanoidRenderState` / Fabric 移植对照组） | 100% 程序化原创 |
 
@@ -87,7 +87,7 @@
 脚本会自动：
 1. 依次编译 `firefly_sword`、`castorice_scythe`、`cyrene_bow`；
 2. 将它们的输出 `.jar` 复制到 `mods/neoforge-1.21.1/modao_qianren/bundled_mods/`；
-3. 编译 `modao_qianren` 生成四合一 Jar-in-Jar 合集包 `arsenal_firefly_castorice_modao-1.4.22-mc1.21.1-neoforge.jar`；
+3. 编译 `modao_qianren` 生成四合一 Jar-in-Jar 合集包 `arsenal_firefly_castorice_modao-1.4.23-mc1.21.1-neoforge.jar`；
 4. 编译独立模组 `aris_gear-1.0.0-mc1.21.1-neoforge.jar`。
 
 ### 单独编译任意一个模组

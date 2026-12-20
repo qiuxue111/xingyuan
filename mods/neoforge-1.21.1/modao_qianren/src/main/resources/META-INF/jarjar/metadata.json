@@ -30,10 +30,10 @@
         "artifact": "cyrene_bow"
       },
       "version": {
-        "range": "[1.4.7,)",
-        "artifactVersion": "1.4.7"
+        "range": "[1.4.8,)",
+        "artifactVersion": "1.4.8"
       },
-      "path": "META-INF/jarjar/cyrene_bow-1.4.7-mc1.21.1-neoforge.jar",
+      "path": "META-INF/jarjar/cyrene_bow-1.4.8-mc1.21.1-neoforge.jar",
       "isObfuscated": false
     }
   ]

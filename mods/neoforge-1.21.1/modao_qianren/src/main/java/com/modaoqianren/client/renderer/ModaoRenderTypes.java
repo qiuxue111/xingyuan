@@ -3,10 +3,13 @@ package com.modaoqianren.client.renderer;
 import com.modaoqianren.ModaoQianrenMod;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.Util;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
+
+import java.util.function.Function;
 
 /**
  * Iris-native & Vanilla-compatible RenderTypes for Thousand Demon Daggers (魔刀千刃):
@@ -111,4 +114,46 @@ public final class ModaoRenderTypes extends RenderType {
                     .setCullState(RenderStateShard.NO_CULL)
                     .createCompositeState(false)
     );
+
+    /** 2D GUI pure additive sheen & corner accent pass (matches Firefly/Castorice slot decorators). */
+    public static final RenderType GUI_ADDITIVE = RenderType.create(
+            "modao_qianren_gui_additive",
+            DefaultVertexFormat.POSITION_COLOR,
+            VertexFormat.Mode.QUADS,
+            1536,
+            false,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(RenderStateShard.RENDERTYPE_GUI_OVERLAY_SHADER)
+                    .setTransparencyState(RenderStateShard.LIGHTNING_TRANSPARENCY)
+                    .setDepthTestState(RenderStateShard.NO_DEPTH_TEST)
+                    .setWriteMaskState(RenderStateShard.COLOR_WRITE)
+                    .setCullState(RenderStateShard.NO_CULL)
+                    .createCompositeState(false)
+    );
+
+    /** 2D GUI bilinear-smoothed additive optical bloom orb & starlight flare for inventory/hotbar slots. */
+    private static final Function<ResourceLocation, RenderType> GUI_ADDITIVE_GLOW = Util.memoize(texture ->
+            RenderType.create(
+                    "modao_qianren_gui_additive_glow",
+                    DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP,
+                    VertexFormat.Mode.QUADS,
+                    1536,
+                    false,
+                    false,
+                    RenderType.CompositeState.builder()
+                            .setShaderState(RenderStateShard.POSITION_COLOR_TEX_LIGHTMAP_SHADER)
+                            .setTextureState(new RenderStateShard.TextureStateShard(texture, true, false))
+                            .setTransparencyState(RenderStateShard.LIGHTNING_TRANSPARENCY)
+                            .setDepthTestState(RenderStateShard.NO_DEPTH_TEST)
+                            .setWriteMaskState(RenderStateShard.COLOR_WRITE)
+                            .setCullState(RenderStateShard.NO_CULL)
+                            .setLightmapState(RenderStateShard.LIGHTMAP)
+                            .createCompositeState(false)
+            )
+    );
+
+    public static RenderType guiAdditiveGlow(ResourceLocation texture) {
+        return GUI_ADDITIVE_GLOW.apply(texture);
+    }
 }

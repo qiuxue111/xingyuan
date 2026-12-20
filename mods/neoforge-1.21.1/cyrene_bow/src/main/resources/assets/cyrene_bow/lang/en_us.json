@@ -31,7 +31,7 @@
   "cyrene_bow.hud.domain_cd": "✦ Elysium Domain Cooldown: %ss",
   "cyrene_bow.hud.ultimate_cast": "★ Verse of ◦, Oath of ∞ — 3D Iridescent ∞ Awakens in the Sky! ★",
   "cyrene_bow.hud.team_activate": "✦ Cyrene's Oath answers you: Full Heal, Cooldowns Reset & Positive Buffs!",
-  "cyrene_bow.hud.tier2_free_flow": "★ Full-Precision Ready · Press LMB Anytime for Super Stream ★",
+  "cyrene_bow.hud.tier2_free_flow": "★ Full-Precision Ready · Click or Hold LMB (0.5s) for Super Stream ★",
   "cyrene_bow.hud.precision_hint": "LMB: Pour Stream (keeps charging)",
   "cyrene_bow.hud.precision_now": "★ SWEET SPOT! LMB -> SUPER STREAM ★",
   "cyrene_bow.hud.stream_super": "★ PERFECT JUST · SUPER IRIDESCENT STREAM! ★",

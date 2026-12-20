@@ -5,6 +5,6 @@ Git 仓库不直接提交二进制 `.jar`。如需构建四合一合集包（魔
 
 - `firefly_sword-3.1.4-mc1.21.1-neoforge.jar`
 - `castorice_scythe-2.11.2-mc1.21.1-neoforge.jar`
-- `cyrene_bow-1.4.7-mc1.21.1-neoforge.jar`
+- `cyrene_bow-1.4.8-mc1.21.1-neoforge.jar`
 
 然后再在 `mods/neoforge-1.21.1/modao_qianren/` 执行 `./gradlew.bat build`。

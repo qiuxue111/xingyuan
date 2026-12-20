@@ -117,13 +117,17 @@ public final class CyreneBowClient {
     @SubscribeEvent
     public static void onClientTickPost(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.screen != null) return;
+        if (mc.player == null || mc.screen != null) {
+            CyrenePrecisionBar.onAttackReleased();
+            return;
+        }
         while (KEY_ELYSIUM_DOMAIN.consumeClick()) {
             if (mc.player.getMainHandItem().getItem() instanceof CyreneBowOriginItem
                     || mc.player.getOffhandItem().getItem() instanceof CyreneBowOriginItem) {
                 PacketDistributor.sendToServer(new CastDomainPayload(true));
             }
         }
+        CyrenePrecisionBar.tickHoldFire(mc);
     }
 
     @SubscribeEvent
@@ -141,14 +145,18 @@ public final class CyreneBowClient {
     }
 
     /**
-     * Captures Left-Click while holding Right-Click infinite charge on Tier 2 / Tier 3 Cyrene's Bow
-     * WITHOUT interrupting Right-Click charging! Triggers Normal or Perfect Precision Iridescent Stream!
+     * Captures Left-Click press & release while holding Right-Click infinite charge on Tier 2 / Tier 3 Cyrene's Bow
+     * WITHOUT interrupting Right-Click charging! Supports both single-click and continuous hold-fire (0.5s/shot).
      */
     @SubscribeEvent
     public static void onMouseButtonPre(InputEvent.MouseButton.Pre event) {
-        if (event.getAction() != GLFW.GLFW_PRESS) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.screen != null || !mc.options.keyAttack.matchesMouse(event.getButton())) return;
+        if (!mc.options.keyAttack.matchesMouse(event.getButton())) return;
+        if (event.getAction() == GLFW.GLFW_RELEASE) {
+            CyrenePrecisionBar.onAttackReleased();
+            return;
+        }
+        if (event.getAction() != GLFW.GLFW_PRESS || mc.screen != null) return;
         if (CyrenePrecisionBar.tryTriggerStreamOnLeftClick(mc)) {
             event.setCanceled(true);
         }
@@ -156,9 +164,13 @@ public final class CyreneBowClient {
 
     @SubscribeEvent
     public static void onKeyInput(InputEvent.Key event) {
-        if (event.getAction() != GLFW.GLFW_PRESS) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.screen != null || !mc.options.keyAttack.matches(event.getKey(), event.getScanCode())) return;
+        if (!mc.options.keyAttack.matches(event.getKey(), event.getScanCode())) return;
+        if (event.getAction() == GLFW.GLFW_RELEASE) {
+            CyrenePrecisionBar.onAttackReleased();
+            return;
+        }
+        if (event.getAction() != GLFW.GLFW_PRESS || mc.screen != null) return;
         CyrenePrecisionBar.tryTriggerStreamOnLeftClick(mc);
     }
 

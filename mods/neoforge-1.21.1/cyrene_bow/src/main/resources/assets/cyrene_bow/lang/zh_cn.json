@@ -31,7 +31,7 @@
   "cyrene_bow.hud.domain_cd": "✦ 来世的乐土冷却中：%s 秒",
   "cyrene_bow.hud.ultimate_cast": "★ 诗的「◦」誓约的「∞」· 高空流光「∞」降临，10秒后下坠炸裂！ ★",
   "cyrene_bow.hud.team_activate": "✦ 昔涟的誓约回应了你：生命回满、物品冷却已重置、获得星穹正面BUFF！",
-  "cyrene_bow.hud.tier2_free_flow": "✦ 无限蓄力中 · 左键脱手释放超级炫彩流光",
+  "cyrene_bow.hud.tier2_free_flow": "✦ 无限蓄力中 · 点按或长按左键持续释放炫彩流光（0.5秒/次）",
   "cyrene_bow.hud.precision_hint": "左键脱手释放超级炫彩流光",
   "cyrene_bow.hud.precision_now": "★ 左键脱手释放超级炫彩流光 ★",
   "cyrene_bow.hud.stream_super": "✦ 超级炫彩流光！",
