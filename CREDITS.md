@@ -28,8 +28,7 @@
   - 转换后适配资产：`mods/neoforge-1.21.1/aris_gear/src/main/resources/assets/aris_gear/{models,textures}/`
   - 拆件脚本、挂点配置与 Blockbench 总览工程：`assets-pipeline/aris_gear_mesh/`
 - **原作版权方**：NEXON Games / Yostar（《蔚蓝档案 / Blue Archive》角色「临战爱丽丝」，内部代号 `CH0334_Carrier`）
-- **二次创作（上游模型来源）**：社区解包并转制为 Blender 格式的 Q 版模型 `爱丽丝（战临）.blend`（**本仓库未包含原始 `.blend` 与原始 `CH0334_Carrier_*.png` 贴图**）
-  - ⚠️ **【请作者补全】**：原始 `.blend` 下载来源平台与搬运/转制作者名：`[待补充：例如 模之屋 / B站 / 某作者名 及原帖链接]`
+- **二次创作（上游模型来源）**：社区解包转制模型（源自《蔚蓝档案》`CH0334_Carrier` Q 版模型，**本仓库未包含原始 `.blend` 与原始 `CH0334_Carrier_*.png` 贴图**）
 - **本仓库三次创作内容**：
   1. 编写 Blender 无头自动化拆件脚本 `src/build_aris_mesh.py`，将原模型按人体关节、四件套护甲槽位及 18 个细粒度可动子件拆分为 42 个 Minecraft 坐标系 OBJ；
   2. 自动为所有护甲薄壳开放背面补齐 3.2mm 深色内衬与封边，剔除原网格中紧贴上臂的 54 面皮肤过渡面及嘴部白色遮片；
