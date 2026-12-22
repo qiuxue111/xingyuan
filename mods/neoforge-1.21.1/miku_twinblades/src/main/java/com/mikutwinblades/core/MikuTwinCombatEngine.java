@@ -1,7 +1,7 @@
 package com.mikutwinblades.core;
 
-import com.mikutwinblades.accessory.MikuAccessoryInventory;
 import com.mikutwinblades.accessory.MikuAccessorySyncHandler;
+import com.mikutwinblades.accessory.MikuEquippedSlotResolver;
 import com.mikutwinblades.entity.MikuBoomerangBladeEntity;
 import com.mikutwinblades.entity.MikuLyricMeteorEntity;
 import com.mikutwinblades.entity.MikuSonicRippleEntity;
@@ -10,7 +10,6 @@ import com.mikutwinblades.entity.MikuWaveBeamEntity;
 import com.mikutwinblades.item.MikuTwinBladesItem;
 import com.mikutwinblades.network.SoundDomainCuePayload;
 import com.mikutwinblades.network.TwinStateSyncPayload;
-import com.mikutwinblades.registry.ModAttachments;
 import com.mikutwinblades.registry.ModEntities;
 import com.mikutwinblades.registry.ModParticles;
 import net.minecraft.network.chat.Component;
@@ -136,19 +135,18 @@ public final class MikuTwinCombatEngine {
         return st != null && st.musicPlaying;
     }
 
-    /** Toggles weapon transmutation form (Short Tang-Dao <-> Twin Leeks) on held weapon or accessory-slot weapon! */
+    /** Toggles weapon transmutation form (Short Tang-Dao <-> Twin Leeks) on held weapon or Curios/Accessories/Helmet weapon! */
     public static void onToggleWeaponForm(ServerPlayer player, boolean preferAccessory) {
         if (player == null || !player.isAlive() || player.isSpectator()) {
             return;
         }
         ItemStack main = player.getMainHandItem();
         boolean holdingMiku = main.getItem() instanceof MikuTwinBladesItem;
-        MikuAccessoryInventory acc = player.getData(ModAttachments.ACCESSORY_INVENTORY);
-        boolean hasAccMiku = acc.hasMikuWeaponEquipped();
+        boolean hasEquippedMiku = MikuEquippedSlotResolver.hasMikuWeaponEquipped(player);
 
         int newForm = -1;
-        if (preferAccessory && hasAccMiku) {
-            newForm = acc.toggleEquippedMikuForm();
+        if (preferAccessory && hasEquippedMiku) {
+            newForm = MikuEquippedSlotResolver.toggleEquippedMikuForm(player);
             MikuAccessorySyncHandler.broadcastPlayerVisuals(player);
         } else if (holdingMiku) {
             int cur = MikuTwinBladesItem.getWeaponForm(main);
@@ -160,8 +158,8 @@ public final class MikuTwinCombatEngine {
             st.weaponForm = newForm;
             st.dirty = true;
             syncState(player, st);
-        } else if (hasAccMiku) {
-            newForm = acc.toggleEquippedMikuForm();
+        } else if (hasEquippedMiku) {
+            newForm = MikuEquippedSlotResolver.toggleEquippedMikuForm(player);
             MikuAccessorySyncHandler.broadcastPlayerVisuals(player);
         } else {
             return;
@@ -173,14 +171,14 @@ public final class MikuTwinCombatEngine {
         }
     }
 
-    /** Left-Click (All Stages): Crisp alternating dual-blade melee slash attack! */
+    /** Left-Click (Stage 1 ONLY): Crisp alternating dual-blade melee slash attack! Stage 2/3 use LMB for homing throw instead. */
     public static void onMeleeSlashInput(ServerPlayer player, boolean held) {
         if (player.isSpectator() || !player.isAlive()) {
             return;
         }
         ItemStack main = player.getMainHandItem();
         int tier = MikuTwinBladesItem.getTierOf(main);
-        if (tier <= 0) {
+        if (tier != 1) {
             return;
         }
         long now = player.level().getGameTime();
@@ -606,7 +604,9 @@ public final class MikuTwinCombatEngine {
         Vec3 handPos = computeHandWorldPos(player, isLeft);
         Vec3 notePos = computeNoteFlankPos(player, isLeft);
 
-        performArcCleave(player, sl, aim, isLeft, 3.35, THROW_CLEAVE_DAMAGE, 0.25);
+        if (!homing) {
+            performArcCleave(player, sl, aim, isLeft, 3.35, THROW_CLEAVE_DAMAGE, 0.25);
+        }
 
         MikuBoomerangBladeEntity blade = new MikuBoomerangBladeEntity(ModEntities.BOOMERANG_BLADE.get(), sl);
         blade.configureLaunch(player, handPos, aim, isLeft, st.weaponForm, flightTicks, homing);

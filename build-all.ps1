@@ -26,7 +26,7 @@ $SubMods = @(
     @{ Name = 'castorice_scythe'; BuiltJar = 'castorice_scythe-2.11.7-mc1.21.1-neoforge.jar';  StagedJar = 'castorice_scythe-2.11.7-mc1.21.1-neoforge.jar' },
     @{ Name = 'cyrene_bow';       BuiltJar = 'cyrene_bow-1.4.18-mc1.21.1-neoforge.jar';        StagedJar = 'cyrene_bow-1.4.18-mc1.21.1-neoforge.jar' },
     @{ Name = 'aris_gear';        BuiltJar = 'aris_gear-1.5.22-mc1.21.1-neoforge.jar';         StagedJar = 'aris_gear-1.5.22-mc1.21.1-neoforge.jar' },
-    @{ Name = 'miku_twinblades';  BuiltJar = 'miku_twinblades-1.0.2-mc1.21.1-neoforge.jar';    StagedJar = 'miku_twinblades-1.0.2-mc1.21.1-neoforge.jar' }
+    @{ Name = 'miku_twinblades';  BuiltJar = 'miku_twinblades-1.0.3-mc1.21.1-neoforge.jar';    StagedJar = 'miku_twinblades-1.0.3-mc1.21.1-neoforge.jar' }
 )
 
 New-Item -ItemType Directory -Path $BundledDir -Force | Out-Null
@@ -44,4 +44,4 @@ foreach ($m in $SubMods) {
 Invoke-ModBuild 'modao_qianren'
 
 Write-Host "`n=== All builds finished! Output: ===" -ForegroundColor Green
-Write-Host "  6-in-1 Xingyuan (星愿): mods\neoforge-1.21.1\modao_qianren\build\libs\[星愿]Neoforge1.21.1_1.4.66.jar"
+Write-Host "  6-in-1 Xingyuan (星愿): mods\neoforge-1.21.1\modao_qianren\build\libs\[星愿]Neoforge1.21.1_1.4.67.jar"

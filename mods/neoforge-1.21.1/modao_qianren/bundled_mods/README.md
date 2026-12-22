@@ -7,6 +7,6 @@ Git 仓库不直接提交二进制 `.jar`。如需构建 **星愿 (Xingyuan) 六
 - `castorice_scythe-2.11.7-mc1.21.1-neoforge.jar`
 - `cyrene_bow-1.4.18-mc1.21.1-neoforge.jar`
 - `aris_gear-1.5.22-mc1.21.1-neoforge.jar`
-- `miku_twinblades-1.0.2-mc1.21.1-neoforge.jar`
+- `miku_twinblades-1.0.3-mc1.21.1-neoforge.jar`
 
 然后再在 `mods/neoforge-1.21.1/modao_qianren/` 执行 `./gradlew.bat build`。

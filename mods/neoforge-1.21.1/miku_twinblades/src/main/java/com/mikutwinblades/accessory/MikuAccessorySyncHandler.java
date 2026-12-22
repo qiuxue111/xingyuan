@@ -1,22 +1,22 @@
 package com.mikutwinblades.accessory;
 
+import com.mikutwinblades.accessory.MikuEquippedSlotResolver.EquippedInfo;
 import com.mikutwinblades.core.MikuTwinCombatEngine;
 import com.mikutwinblades.entity.MikuBoomerangBladeEntity;
 import com.mikutwinblades.network.SyncAccessoryVisualPayload;
-import com.mikutwinblades.registry.ModAttachments;
 import com.mikutwinblades.registry.ModEntities;
 import com.mikutwinblades.registry.ModParticles;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -29,7 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Server-side sync, lifecycle, and autonomous dual floating-blade monster auto-lock controller
- * for the dynamic special accessory slots!
+ * driven by Curios / Accessories mod slots OR Vanilla Helmet slot (EquipmentSlot.HEAD)!
  */
 public final class MikuAccessorySyncHandler {
     private static final class FunnelState {
@@ -39,6 +39,9 @@ public final class MikuAccessorySyncHandler {
         long leftReadyTick = 0L;
         long lastLaunchTick = -40L;
         boolean nextLeft = false;
+        boolean syncedActive = false;
+        int syncedTier = 0;
+        int syncedForm = 0;
     }
 
     private static final Map<UUID, FunnelState> FUNNELS = new ConcurrentHashMap<>();
@@ -61,29 +64,20 @@ public final class MikuAccessorySyncHandler {
         return cand instanceof Mob mob && mob.getTarget() == owner;
     }
 
-    public static void openMenuFor(ServerPlayer player) {
-        if (player == null || !player.isAlive()) return;
-        MikuAccessoryInventory inv = player.getData(ModAttachments.ACCESSORY_INVENTORY);
-        inv.compactGaps();
-        player.openMenu(new SimpleMenuProvider(
-                (containerId, playerInv, p) -> new MikuAccessoryMenu(containerId, playerInv, inv),
-                Component.translatable("screen.miku_twinblades.accessory_title")
-        ));
-        broadcastPlayerVisuals(player);
-    }
-
     public static void broadcastPlayerVisuals(ServerPlayer player) {
         if (player == null) return;
-        MikuAccessoryInventory inv = player.getData(ModAttachments.ACCESSORY_INVENTORY);
-        boolean active = inv.hasMikuWeaponEquipped();
-        int tier = inv.getHighestMikuTier();
-        int form = inv.getEquippedMikuForm();
-        FunnelState fs = FUNNELS.get(player.getUUID());
-        boolean rightAir = active && fs != null && fs.rightBladeId >= 0;
-        boolean leftAir = active && fs != null && fs.leftBladeId >= 0;
+        EquippedInfo info = MikuEquippedSlotResolver.inspect(player);
+        FunnelState fs = funnelOf(player);
+        fs.syncedActive = info.active();
+        fs.syncedTier = info.highestTier();
+        fs.syncedForm = info.weaponForm();
+
+        boolean rightAir = info.active() && fs.rightBladeId >= 0;
+        boolean leftAir = info.active() && fs.leftBladeId >= 0;
 
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(
-                player, new SyncAccessoryVisualPayload(player.getId(), active, tier, form, rightAir, leftAir));
+                player, new SyncAccessoryVisualPayload(
+                        player.getId(), info.active(), info.highestTier(), info.weaponForm(), rightAir, leftAir));
     }
 
     public static void onFloatingBladeReturned(ServerPlayer player, boolean isLeft, int entityId) {
@@ -107,6 +101,13 @@ public final class MikuAccessorySyncHandler {
     }
 
     @SubscribeEvent
+    public static void onEquipmentChanged(LivingEquipmentChangeEvent event) {
+        if (event.getSlot() == EquipmentSlot.HEAD && event.getEntity() instanceof ServerPlayer sp) {
+            broadcastPlayerVisuals(sp);
+        }
+    }
+
+    @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.level().isClientSide()) {
             return;
@@ -114,21 +115,27 @@ public final class MikuAccessorySyncHandler {
         if (!(player.level() instanceof ServerLevel sl)) {
             return;
         }
-        MikuAccessoryInventory inv = player.getData(ModAttachments.ACCESSORY_INVENTORY);
-        int tier = inv.getHighestMikuTier();
+        EquippedInfo info = MikuEquippedSlotResolver.inspect(player);
+        FunnelState fs = funnelOf(player);
+        boolean stateChanged = (fs.syncedActive != info.active())
+                || (fs.syncedTier != info.highestTier())
+                || (fs.syncedForm != info.weaponForm());
+
+        int tier = info.highestTier();
         if (tier <= 0 || !player.isAlive() || player.isSpectator()) {
-            FunnelState fs = FUNNELS.get(player.getUUID());
-            if (fs != null && (fs.rightBladeId >= 0 || fs.leftBladeId >= 0)) {
+            boolean hadAirborne = (fs.rightBladeId >= 0 || fs.leftBladeId >= 0);
+            if (hadAirborne) {
                 fs.rightBladeId = -1;
                 fs.leftBladeId = -1;
+            }
+            if (stateChanged || hadAirborne) {
                 broadcastPlayerVisuals(player);
             }
             return;
         }
 
-        FunnelState fs = funnelOf(player);
         long now = sl.getGameTime();
-        boolean dirty = false;
+        boolean dirty = stateChanged;
 
         // Clean up any stale blade reference if entity discarded externally
         if (fs.rightBladeId >= 0 && !isBladeAlive(sl, fs.rightBladeId)) {
@@ -160,7 +167,7 @@ public final class MikuAccessorySyncHandler {
 
                     MikuBoomerangBladeEntity blade = new MikuBoomerangBladeEntity(ModEntities.BOOMERANG_BLADE.get(), sl);
                     blade.configureAccessoryFunnelLaunch(
-                            player, launchOrigin, target, useLeft, inv.getEquippedMikuForm(),
+                            player, launchOrigin, target, useLeft, info.weaponForm(),
                             flightTicks, Math.max(10.0F, dist + 2.0F));
                     sl.addFreshEntity(blade);
 
@@ -227,13 +234,12 @@ public final class MikuAccessorySyncHandler {
     @SubscribeEvent
     public static void onStartTracking(PlayerEvent.StartTracking event) {
         if (event.getTarget() instanceof ServerPlayer target && event.getEntity() instanceof ServerPlayer viewer) {
-            MikuAccessoryInventory inv = target.getData(ModAttachments.ACCESSORY_INVENTORY);
+            EquippedInfo info = MikuEquippedSlotResolver.inspect(target);
             FunnelState fs = FUNNELS.get(target.getUUID());
-            boolean active = inv.hasMikuWeaponEquipped();
             PacketDistributor.sendToPlayer(viewer, new SyncAccessoryVisualPayload(
-                    target.getId(), active, inv.getHighestMikuTier(), inv.getEquippedMikuForm(),
-                    active && fs != null && fs.rightBladeId >= 0,
-                    active && fs != null && fs.leftBladeId >= 0));
+                    target.getId(), info.active(), info.highestTier(), info.weaponForm(),
+                    info.active() && fs != null && fs.rightBladeId >= 0,
+                    info.active() && fs != null && fs.leftBladeId >= 0));
         }
     }
 }

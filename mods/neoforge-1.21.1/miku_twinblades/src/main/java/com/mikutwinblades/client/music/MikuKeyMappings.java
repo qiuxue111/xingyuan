@@ -1,18 +1,15 @@
 package com.mikutwinblades.client.music;
 
-import com.mikutwinblades.network.OpenAccessoryScreenPayload;
 import com.mikutwinblades.network.ToggleWeaponFormPayload;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.settings.KeyConflictContext;
-import net.neoforged.neoforge.client.settings.KeyModifier;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * Rebindable client keybindings for the local DSP custom music & rhythm tempo system.
+ * Rebindable client keybindings for the local DSP custom music, weapon form transmutation, and Stage 3 Ultimate.
  */
 public final class MikuKeyMappings {
     public static final String CATEGORY = "key.categories.miku_twinblades";
@@ -29,14 +26,6 @@ public final class MikuKeyMappings {
             "key.miku_twinblades.music_tap_tempo", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_APOSTROPHE, CATEGORY);
     public static final KeyMapping OPEN_FOLDER = new KeyMapping(
             "key.miku_twinblades.music_open_folder", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_O, CATEGORY);
-    // Uses Alt + K (new key ID so options.txt never keeps old K binding that conflicts with Iris toggle shaders!)
-    public static final KeyMapping OPEN_ACCESSORY = new KeyMapping(
-            "key.miku_twinblades.open_accessory_slots",
-            KeyConflictContext.IN_GAME,
-            KeyModifier.ALT,
-            InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_K,
-            CATEGORY);
     // [N] (Negi / 葱拟态): 100% conflict-free keybind to toggle Short Tang-Dao <-> Twin Leeks!
     public static final KeyMapping TOGGLE_FORM = new KeyMapping(
             "key.miku_twinblades.toggle_weapon_form",
@@ -60,7 +49,6 @@ public final class MikuKeyMappings {
         event.register(OCTAVE_FIX);
         event.register(TAP_TEMPO);
         event.register(OPEN_FOLDER);
-        event.register(OPEN_ACCESSORY);
         event.register(TOGGLE_FORM);
         event.register(ULTIMATE_DOMAIN);
     }
@@ -87,9 +75,6 @@ public final class MikuKeyMappings {
         }
         while (OPEN_FOLDER.consumeClick()) {
             MikuMusicEngine.openMusicFolderAndRescan();
-        }
-        while (OPEN_ACCESSORY.consumeClick()) {
-            PacketDistributor.sendToServer(new OpenAccessoryScreenPayload());
         }
         while (TOGGLE_FORM.consumeClick()) {
             PacketDistributor.sendToServer(new ToggleWeaponFormPayload(false));

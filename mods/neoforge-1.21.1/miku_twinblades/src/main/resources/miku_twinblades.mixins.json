@@ -10,7 +10,8 @@
     "MikuItemRendererMixin",
     "MikuItemEntityRendererMixin",
     "MikuLivingEntitySwingMixin",
-    "MikuEntityRenderDispatcherMixin"
+    "MikuEntityRenderDispatcherMixin",
+    "MikuCustomHeadLayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

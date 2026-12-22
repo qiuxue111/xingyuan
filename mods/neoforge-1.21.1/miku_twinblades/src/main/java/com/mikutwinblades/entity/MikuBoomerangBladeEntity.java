@@ -1,10 +1,10 @@
 package com.mikutwinblades.entity;
 
 import com.mikutwinblades.accessory.MikuAccessorySyncHandler;
+import com.mikutwinblades.accessory.MikuEquippedSlotResolver;
 import com.mikutwinblades.core.MikuTwinCombatEngine;
 import com.mikutwinblades.core.MikuTwinPhase;
 import com.mikutwinblades.item.MikuTwinBladesItem;
-import com.mikutwinblades.registry.ModAttachments;
 import com.mikutwinblades.registry.ModParticles;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -279,7 +279,7 @@ public class MikuBoomerangBladeEntity extends Entity {
             }
             boolean funnel = isAccessoryFunnel();
             if (funnel) {
-                if (!sp.getData(ModAttachments.ACCESSORY_INVENTORY).hasMikuWeaponEquipped()) {
+                if (!MikuEquippedSlotResolver.hasMikuWeaponEquipped(sp)) {
                     MikuAccessorySyncHandler.onFloatingBladeReturned(sp, isLeftHandBlade(), this.getId());
                     this.discard();
                     return;

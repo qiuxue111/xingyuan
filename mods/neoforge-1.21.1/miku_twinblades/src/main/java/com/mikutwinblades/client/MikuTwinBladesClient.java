@@ -2,7 +2,6 @@ package com.mikutwinblades.client;
 
 import com.mikutwinblades.MikuTwinBladesMod;
 import com.mikutwinblades.client.accessory.MikuAccessoryClientState;
-import com.mikutwinblades.client.accessory.MikuAccessoryScreen;
 import com.mikutwinblades.client.music.MikuKeyMappings;
 import com.mikutwinblades.client.music.MikuMusicEngine;
 import com.mikutwinblades.client.music.MikuMusicHudOverlay;
@@ -22,28 +21,22 @@ import com.mikutwinblades.core.MikuTwinPhase;
 import com.mikutwinblades.item.MikuTwinBladesItem;
 import com.mikutwinblades.network.CastSoundDomainPayload;
 import com.mikutwinblades.network.MeleeSlashPayload;
-import com.mikutwinblades.network.OpenAccessoryScreenPayload;
 import com.mikutwinblades.network.ReleaseWaveBeamPayload;
 import com.mikutwinblades.network.SyncSoundDomainPayload;
 import com.mikutwinblades.network.ThrowInputPayload;
 import com.mikutwinblades.registry.ModEntities;
 import com.mikutwinblades.registry.ModItems;
-import com.mikutwinblades.registry.ModMenus;
 import com.mikutwinblades.registry.ModParticles;
 import com.mikutwinblades.util.MikuTextGradient;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.HitResult;
@@ -59,21 +52,19 @@ import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
-import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.lwjgl.glfw.GLFW;
 
 /**
- * Client wiring for Miku Twin Tang-Dao · 01 (Stage 1 & Stage 2):
- * - Left-Click (All Stages): Alternating dual-blade melee slash combo
- * - Right-Click (Stage 1): Curved boomerang spinning-blade throws
- * - Right-Click (Stage 2): Homing boomerang throws -> Hold (>=0.45s) & Release to converge blades & fire Miku Wave Beam!
- * - Left + Right Click (Stage 2): Unfold Sound Domain -> jump custom music to singing start & rain 3D lyrics onto enemies!
+ * Client wiring for Miku Twin Tang-Dao · 01 (Stage 1 / Stage 2 / Stage 3):
+ * - Stage 1: Left-Click melee slash combo; Right-Click curved boomerang throw
+ * - Stage 2 / 3: Left-Click homing boomerang throw ONLY (no melee); Right-Click hold exclusively charges & releases Miku Wave Beam!
+ * - Stage 3: Mouse Side Button 5 hold -> release unfolds Sound Domain (音之领域)!
  */
 @EventBusSubscriber(modid = MikuTwinBladesMod.MOD_ID, value = Dist.CLIENT)
 public final class MikuTwinBladesClient {
@@ -87,14 +78,12 @@ public final class MikuTwinBladesClient {
             ModelResourceLocation.standalone(MikuTwinBladesMod.id("item/miku_twin_leek"));
 
     private static final int STAGE2_BEAM_HOLD_TICKS = 9; // 0.45s hold -> release triggers Miku Wave Beam!
-    private static final int DOMAIN_PRIME_WINDOW_TICKS = 24; // 1.2s LMB -> Hold RMB prime window!
-    private static final int DOMAIN_CHARGE_READY_TICKS = 10; // 0.5s RMB charge -> release unfolds Sound Domain!
+    private static final int DOMAIN_CHARGE_READY_TICKS = 10; // 0.5s Mouse5 charge -> release unfolds Sound Domain!
 
     private static int rightHoldSendCooldown = 0;
     private static int leftHoldSendCooldown = 0;
     private static boolean rightWasDown = false;
     private static int rightHoldTicks = 0;
-    private static int domainPrimeTicks = 0;
     private static boolean domainCharging = false;
     private static int domainChargeTicks = 0;
 
@@ -170,6 +159,18 @@ public final class MikuTwinBladesClient {
         return rightWasDown && !domainCharging && rightHoldTicks >= STAGE2_BEAM_HOLD_TICKS;
     }
 
+    /** Normalized [0..1] Stage 2/3 right-click Miku Wave Beam charge progress for 1st-person converge pose. */
+    public static float getStage2BeamChargeProgress() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || !rightWasDown || domainCharging) {
+            return 0.0F;
+        }
+        if (MikuTwinBladesItem.getTierOf(mc.player.getMainHandItem()) < 2) {
+            return 0.0F;
+        }
+        return Mth.clamp((rightHoldTicks + 1.0F) / (float) STAGE2_BEAM_HOLD_TICKS, 0.0F, 1.0F);
+    }
+
     public static float getActiveDomainRemainingSec() {
         return Math.max(0.0F, activeDomainTicksRemaining / 20.0F);
     }
@@ -190,11 +191,6 @@ public final class MikuTwinBladesClient {
                 playerRenderer.addLayer(new MikuTwinTailsLayer(playerRenderer));
             }
         }
-    }
-
-    @SubscribeEvent
-    public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
-        event.register(ModMenus.ACCESSORY_MENU.get(), MikuAccessoryScreen::new);
     }
 
     @SubscribeEvent
@@ -232,7 +228,6 @@ public final class MikuTwinBladesClient {
         if ((MikuMusicEngine.isActivelyPlaying() || MikuMusicEngine.isLoading())
                 && event.getSound() != null
                 && event.getSound().getSource() == SoundSource.MUSIC) {
-            // Mute vanilla & modded background music completely while custom Miku music is playing!
             event.setSound(null);
         }
     }
@@ -249,30 +244,10 @@ public final class MikuTwinBladesClient {
         }
     }
 
-    /** Adds a sleek Miku-teal '✦饰品' button beside Survival & Creative Inventory screens without overlapping tabs or recipe book! */
-    @SubscribeEvent
-    public static void onScreenInitPost(ScreenEvent.Init.Post event) {
-        if (event.getScreen() instanceof InventoryScreen invScr) {
-            int bx = invScr.getGuiLeft() + invScr.getXSize() - 38;
-            int by = Math.max(4, invScr.getGuiTop() - 20);
-            Button btn = Button.builder(Component.translatable("button.miku_twinblades.accessory"),
-                            b -> PacketDistributor.sendToServer(new OpenAccessoryScreenPayload()))
-                    .bounds(bx, by, 38, 18)
-                    .build();
-            event.addListener(btn);
-        } else if (event.getScreen() instanceof CreativeModeInventoryScreen creScr) {
-            int bx = creScr.getGuiLeft() + creScr.getXSize() + 4;
-            int by = creScr.getGuiTop() + 4;
-            Button btn = Button.builder(Component.translatable("button.miku_twinblades.accessory"),
-                            b -> PacketDistributor.sendToServer(new OpenAccessoryScreenPayload()))
-                    .bounds(bx, by, 38, 18)
-                    .build();
-            event.addListener(btn);
-        }
-    }
-
     /**
-     * Unified Left-Click (Melee), Right-Click (Throw / Stage 2 Homing), and Stage 2 L+R (Sound Domain) handler!
+     * Unified Left-Click & Right-Click input routing:
+     * - Stage 1: LMB = melee slash, RMB = curved boomerang throw
+     * - Stage 2 / 3: LMB = homing boomerang throw ONLY (no melee), RMB = dedicated Miku Wave Beam charge (no throw!)
      */
     @SubscribeEvent
     public static void onInteractionTriggered(InputEvent.InteractionKeyMappingTriggered event) {
@@ -293,8 +268,18 @@ public final class MikuTwinBladesClient {
             }
             event.setSwingHand(false);
             event.setCanceled(true);
-            leftHoldSendCooldown = 3;
-            PacketDistributor.sendToServer(new MeleeSlashPayload(false));
+            if (domainCharging) {
+                return;
+            }
+            if (tier >= 2) {
+                // Stage 2 / 3: Left-click launches homing boomerang blades (NO melee attack!)
+                leftHoldSendCooldown = 2;
+                PacketDistributor.sendToServer(new ThrowInputPayload(false));
+            } else {
+                // Stage 1: Left-click melee slash combo
+                leftHoldSendCooldown = 3;
+                PacketDistributor.sendToServer(new MeleeSlashPayload(false));
+            }
             return;
         }
 
@@ -304,8 +289,12 @@ public final class MikuTwinBladesClient {
             if (domainCharging) {
                 return;
             }
-            rightHoldSendCooldown = 2;
-            PacketDistributor.sendToServer(new ThrowInputPayload(false));
+            if (tier == 1) {
+                // Stage 1: Right-click throws curved boomerang blade
+                rightHoldSendCooldown = 2;
+                PacketDistributor.sendToServer(new ThrowInputPayload(false));
+            }
+            // Stage 2 / 3: Right-click is exclusively handled by the hold-to-charge Miku Wave Beam loop in onClientTickPost!
         }
     }
 
@@ -321,7 +310,7 @@ public final class MikuTwinBladesClient {
             return;
         }
 
-        // Track Sound Domain lifetime while active (lyrics paused; server emits beat-synced ground ripples automatically!)
+        // Track Sound Domain lifetime while active
         if (activeDomainTicksRemaining > 0) {
             if (!mc.isPaused()) {
                 activeDomainTicksRemaining--;
@@ -352,45 +341,56 @@ public final class MikuTwinBladesClient {
             if (!domainCharging) {
                 domainCharging = true;
                 domainChargeTicks = 0;
-                player.playSound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, 0.55F, 1.45F);
+                player.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.55F, 1.45F);
             } else {
                 domainChargeTicks++;
                 if (domainChargeTicks == DOMAIN_CHARGE_READY_TICKS) {
-                    player.playSound(net.minecraft.sounds.SoundEvents.BEACON_ACTIVATE, 0.70F, 1.55F);
+                    player.playSound(SoundEvents.BEACON_ACTIVATE, 0.70F, 1.55F);
                 }
             }
             return;
         } else if (domainCharging) {
             if (tier >= 3 && domainChargeTicks >= DOMAIN_CHARGE_READY_TICKS) {
-                PacketDistributor.sendToServer(new CastSoundDomainPayload(MikuMusicEngine.hasActiveLrc(), MikuMusicEngine.getEstimatedDomainDurationTicks()));
+                PacketDistributor.sendToServer(new CastSoundDomainPayload(
+                        MikuMusicEngine.hasActiveLrc(), MikuMusicEngine.getEstimatedDomainDurationTicks()));
             }
             domainCharging = false;
             domainChargeTicks = 0;
             return;
         }
 
-        // Right-Click Hold (continuous boomerang chain) & Release (Stage 2/3 Converge -> Miku Wave Beam!)
+        // Right-Click Handling:
+        // - Stage 1: continuous curved boomerang throw while held
+        // - Stage 2 / 3: dedicated Miku Wave Beam charge (NO throw!) -> release at >= 0.45s fires beam!
         if (rightDown) {
             if (!rightWasDown) {
                 rightWasDown = true;
                 rightHoldTicks = 0;
+                if (tier >= 2) {
+                    player.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.35F, 1.25F);
+                }
             } else {
                 rightHoldTicks++;
+                if (tier >= 2 && rightHoldTicks == STAGE2_BEAM_HOLD_TICKS) {
+                    player.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.55F, 1.75F);
+                }
             }
-            if (rightHoldSendCooldown > 0) {
-                rightHoldSendCooldown--;
-            } else {
-                PlayerVisualState st = MikuTwinClientState.getIfPresent(player.getId());
-                boolean canThrow = (st == null)
-                        || st.right.phase == MikuTwinPhase.IN_HAND
-                        || st.left.phase == MikuTwinPhase.IN_HAND;
-                if (canThrow) {
-                    rightHoldSendCooldown = 2;
-                    PacketDistributor.sendToServer(new ThrowInputPayload(true));
+
+            if (tier == 1) {
+                if (rightHoldSendCooldown > 0) {
+                    rightHoldSendCooldown--;
+                } else {
+                    PlayerVisualState st = MikuTwinClientState.getIfPresent(player.getId());
+                    boolean canThrow = (st == null)
+                            || st.right.phase == MikuTwinPhase.IN_HAND
+                            || st.left.phase == MikuTwinPhase.IN_HAND;
+                    if (canThrow) {
+                        rightHoldSendCooldown = 2;
+                        PacketDistributor.sendToServer(new ThrowInputPayload(true));
+                    }
                 }
             }
         } else if (rightWasDown) {
-            // Right-Click RELEASED!
             if (tier >= 2 && rightHoldTicks >= STAGE2_BEAM_HOLD_TICKS) {
                 PacketDistributor.sendToServer(new ReleaseWaveBeamPayload());
             }
@@ -399,18 +399,26 @@ public final class MikuTwinBladesClient {
             rightHoldSendCooldown = 0;
         }
 
-        // Left-Click Hold (continuous melee slash combo when not aiming at a survival block & not holding right)
+        // Left-Click Hold Handling:
+        // - Stage 1: continuous melee slash combo
+        // - Stage 2 / 3: continuous homing boomerang chain throw (NO melee!)
         if (leftDown && !rightDown) {
             boolean diggingBlock = mc.hitResult != null && mc.hitResult.getType() == HitResult.Type.BLOCK && !player.isCreative();
             if (!diggingBlock) {
                 if (leftHoldSendCooldown > 0) {
                     leftHoldSendCooldown--;
+                } else if (tier >= 2) {
+                    PlayerVisualState st = MikuTwinClientState.getIfPresent(player.getId());
+                    boolean canThrow = (st == null)
+                            || st.right.phase == MikuTwinPhase.IN_HAND
+                            || st.left.phase == MikuTwinPhase.IN_HAND;
+                    if (canThrow) {
+                        leftHoldSendCooldown = 2;
+                        PacketDistributor.sendToServer(new ThrowInputPayload(true));
+                    }
                 } else {
                     leftHoldSendCooldown = 4;
                     PacketDistributor.sendToServer(new MeleeSlashPayload(true));
-                    if (tier >= 3) {
-                        domainPrimeTicks = DOMAIN_PRIME_WINDOW_TICKS;
-                    }
                 }
             }
         } else {
@@ -423,7 +431,6 @@ public final class MikuTwinBladesClient {
         leftHoldSendCooldown = 0;
         rightWasDown = false;
         rightHoldTicks = 0;
-        domainPrimeTicks = 0;
         domainCharging = false;
         domainChargeTicks = 0;
     }

@@ -3,12 +3,10 @@ package com.mikutwinblades;
 import com.mikutwinblades.accessory.MikuAccessorySyncHandler;
 import com.mikutwinblades.core.MikuTwinCombatEngine;
 import com.mikutwinblades.network.ModNetworking;
-import com.mikutwinblades.registry.ModAttachments;
 import com.mikutwinblades.registry.ModCreativeTabs;
 import com.mikutwinblades.registry.ModDataComponents;
 import com.mikutwinblades.registry.ModEntities;
 import com.mikutwinblades.registry.ModItems;
-import com.mikutwinblades.registry.ModMenus;
 import com.mikutwinblades.registry.ModParticles;
 import com.mikutwinblades.registry.ModSounds;
 import net.minecraft.resources.ResourceLocation;
@@ -28,8 +26,6 @@ public class MikuTwinBladesMod {
 
     public MikuTwinBladesMod(IEventBus modEventBus) {
         ModDataComponents.DATA_COMPONENTS.register(modEventBus);
-        ModAttachments.ATTACHMENT_TYPES.register(modEventBus);
-        ModMenus.MENUS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModEntities.ENTITIES.register(modEventBus);
         ModParticles.PARTICLES.register(modEventBus);

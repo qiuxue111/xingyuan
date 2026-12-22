@@ -37,16 +37,16 @@
 
 ## 仓库包含的模组与规模
 
-**星愿 (`Xingyuan 1.4.66`)** 现已整合为 **6 合 1** NeoForge 1.21.1 模组套装（共计 **307 个 Java 文件 / ~62,000 行代码**）：
+**星愿 (`Xingyuan 1.4.67`)** 现已整合为 **6 合 1** NeoForge 1.21.1 模组套装（共计 **303 个 Java 文件 / ~61,500 行代码**）：
 
 | 模组目录 | Mod ID | 版本 | MC / 加载器 | Java 规模 | 核心特性 | 模型来源 |
 | :--- | :--- | :--- | :--- | ---: | :--- | :--- |
-| [mods/neoforge-1.21.1/modao_qianren](mods/neoforge-1.21.1/modao_qianren) | `modao_qianren` | `1.4.66` | 1.21.1 NeoForge | 38 文件 / 8,611 行 | 三阶魔刀千刃、碎刃重组、千刃爆裂、统一特效配置界面（`ArsenalVfxScreen`）、落地发光展示、**兼「星愿」六合一 Jar-in-Jar 总包** | 100% 程序化原创 |
+| [mods/neoforge-1.21.1/modao_qianren](mods/neoforge-1.21.1/modao_qianren) | `modao_qianren` | `1.4.67` | 1.21.1 NeoForge | 38 文件 / 8,611 行 | 三阶魔刀千刃、碎刃重组、千刃爆裂、统一特效配置界面（`ArsenalVfxScreen`）、落地发光展示、**兼「星愿」六合一 Jar-in-Jar 总包** | 100% 程序化原创 |
 | [mods/neoforge-1.21.1/firefly_sword](mods/neoforge-1.21.1/firefly_sword) | `firefly_sword` | `3.1.9` | 1.21.1 NeoForge | 52 文件 / 10,643 行 | 三阶流萤光剑、连招动画、幻影剑/天穹灾变特效、统一特效开关适配、Iris 双 Pass 泛光、拔刀剑/YSM 软联动 | 100% 程序化原创 |
 | [mods/neoforge-1.21.1/castorice_scythe](mods/neoforge-1.21.1/castorice_scythe) | `castorice_scythe` | `2.11.7` | 1.21.1 NeoForge | 45 文件 / 8,672 行 | 三阶遐蝶镰刀、冥蝶/裂隙/领域、165 骨 LBS 死龙实体渲染、统一特效配置适配、Iris 泛光 | 镰刀原创 / 死龙三次创作（基于 Pandappuccino PMX） |
 | [mods/neoforge-1.21.1/cyrene_bow](mods/neoforge-1.21.1/cyrene_bow) | `cyrene_bow` | `1.4.18` | 1.21.1 NeoForge | 44 文件 / 7,790 行 | 三阶昔涟之弓、蓄力精准条与落点引导渲染、忆灵/星光箭/「∞」穹顶领域 | 100% 程序化原创 |
 | [mods/neoforge-1.21.1/aris_gear](mods/neoforge-1.21.1/aris_gear) | `aris_gear` | `1.5.22` | 1.21.1 NeoForge | 55 文件 / 13,906 行 | 四件套浮游机甲、光之剑电磁炮与三阶超新星主炮、推进飞行与驾驶舱 HUD、自定义世界对比度 GLSL 着色器、内嵌程序化 `aris_chibi` YSM 素体联动 | 浮游机甲三次创作（社区解包 `CH0334_Carrier`） / 超新星主炮与 YSM 素体原创 |
-| [mods/neoforge-1.21.1/miku_twinblades](mods/neoforge-1.21.1/miku_twinblades) | `miku_twinblades` | `1.0.2` | 1.21.1 NeoForge | 73 文件 / 12,339 行 | 三阶初音苍律短唐刀双刃、双大葱一键拟态、自动追敌回旋飞刀、音之领域、自定义音乐节拍同步与自动扩展饰品栏 | 100% 程序化原创（含合成音效） |
+| [mods/neoforge-1.21.1/miku_twinblades](mods/neoforge-1.21.1/miku_twinblades) | `miku_twinblades` | `1.0.3` | 1.21.1 NeoForge | 69 文件 / 11,800+ 行 | 三阶初音苍律短唐刀双刃（二/三阶左键追敌飞刀、右键蓄力光波）、双大葱拟态、音之领域、音乐节拍同步、兼容 Curios/Accessories 饰品栏与原版头盔栏 | 100% 程序化原创（含合成音效） |
 | [mods/fabric-26.4.1-reference/firefly_sword](mods/fabric-26.4.1-reference/firefly_sword) | `firefly_sword` | `1.6.0` | 26.4.1 Fabric | 12 文件 / 1,829 行 | 方块模型版流萤光剑（保留作为高版本 `HumanoidRenderState` / Fabric 移植对照组） | 100% 程序化原创 |
 
 ---
@@ -93,9 +93,9 @@
 ```
 
 脚本会自动：
-1. 依次编译 `firefly_sword`（3.1.9）、`castorice_scythe`（2.11.7）、`cyrene_bow`（1.4.18）、`aris_gear`（1.5.22）、`miku_twinblades`（1.0.2）；
+1. 依次编译 `firefly_sword`（3.1.9）、`castorice_scythe`（2.11.7）、`cyrene_bow`（1.4.18）、`aris_gear`（1.5.22）、`miku_twinblades`（1.0.3）；
 2. 将这 5 个子模组 `.jar` 复制到 `mods/neoforge-1.21.1/modao_qianren/bundled_mods/`；
-3. 编译 `modao_qianren` 生成「星愿」六合一 Jar-in-Jar 合集包 `[星愿]Neoforge1.21.1_1.4.66.jar`。
+3. 编译 `modao_qianren` 生成「星愿」六合一 Jar-in-Jar 合集包 `[星愿]Neoforge1.21.1_1.4.67.jar`。
 
 ### 单独编译任意一个模组
 ```powershell

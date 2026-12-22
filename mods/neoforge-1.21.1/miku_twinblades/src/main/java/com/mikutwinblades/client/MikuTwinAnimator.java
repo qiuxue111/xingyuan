@@ -370,6 +370,21 @@ public final class MikuTwinAnimator {
             rx += 18.0F * env;
             ry += (isLeft ? 32.0F : -32.0F) * env;
             rz += (isLeft ? 24.0F : -24.0F) * env;
+        } else if (phase == MikuTwinPhase.IN_HAND) {
+            // Stage 2 / 3 dedicated RMB hold: smoothly gather & cross both blades into X-charge stance for Miku Wave Beam!
+            float beamCharge = MikuTwinBladesClient.getStage2BeamChargeProgress();
+            if (beamCharge > 0.001F) {
+                float env = easeOutCubic(beamCharge);
+                if (!isLeft) {
+                    rightHandBeamBlend = env;
+                }
+                float vibAmp = (beamCharge >= 1.0F) ? 0.009F : (0.004F * env);
+                float vib = Mth.sin(timeSec * 48.0F + (isLeft ? 1.5F : 0.0F)) * vibAmp;
+                tx = Mth.lerp(env, tx, isLeft ? -0.34F : 0.34F) + vib;
+                ty = Mth.lerp(env, ty, -0.27F) + vib * 0.5F;
+                tz = Mth.lerp(env, tz, -0.70F);
+                rx += -3.0F * env;
+            }
         }
 
         poseStack.translate(tx + swayX, ty, tz);

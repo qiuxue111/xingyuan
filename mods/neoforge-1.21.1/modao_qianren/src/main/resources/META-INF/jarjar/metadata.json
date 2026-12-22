@@ -54,10 +54,10 @@
         "artifact": "miku_twinblades"
       },
       "version": {
-        "range": "[1.0.2,)",
-        "artifactVersion": "1.0.2"
+        "range": "[1.0.3,)",
+        "artifactVersion": "1.0.3"
       },
-      "path": "META-INF/jarjar/miku_twinblades-1.0.2-mc1.21.1-neoforge.jar",
+      "path": "META-INF/jarjar/miku_twinblades-1.0.3-mc1.21.1-neoforge.jar",
       "isObfuscated": false
     }
   ]

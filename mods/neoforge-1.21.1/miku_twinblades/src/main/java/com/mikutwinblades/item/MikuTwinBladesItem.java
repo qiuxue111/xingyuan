@@ -5,10 +5,16 @@ import com.mikutwinblades.util.MikuTextGradient;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -19,13 +25,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 
 /**
- * Stage 1: Hatsune Miku Future Sci-Fi Short Tang-Dao Twin Blades (一阶段 · 苍律双刃 · 01 短唐刀).
- * - Left-Click: Agile alternating dual-blade melee slash combo (scaled by live music tempo!)
- * - Right-Click: Curved boomerang spinning-blade throw-and-catch (tap or hold to chain left blade!)
+ * Hatsune Miku Future Sci-Fi Short Tang-Dao Twin Blades (初音未来·苍律短唐刀双刃):
+ * - Stage 1: LMB melee slash combo, RMB curved boomerang throw.
+ * - Stage 2 / 3: LMB homing boomerang throw ONLY (no melee), RMB hold exclusively charges Miku Wave Beam!
+ * - Equippable in Curios / Accessories mod slots OR vanilla Helmet slot (EquipmentSlot.HEAD)
+ *   to activate glowing sonic twin-tails and autonomous auto-locking floating twin blades/leeks!
  */
-public class MikuTwinBladesItem extends Item {
+public class MikuTwinBladesItem extends Item implements Equipable {
     public static final int FORM_TANGDAO = 0;
-    public static final int FORM_TWIN_LEEKS = 1; // Reserved for upcoming Twin Leeks model
+    public static final int FORM_TWIN_LEEKS = 1;
 
     public MikuTwinBladesItem(Properties properties) {
         super(properties);
@@ -77,6 +85,28 @@ public class MikuTwinBladesItem extends Item {
     }
 
     @Override
+    public EquipmentSlot getEquipmentSlot() {
+        return EquipmentSlot.HEAD;
+    }
+
+    @Override
+    public boolean canEquip(ItemStack stack, EquipmentSlot armorType, LivingEntity entity) {
+        return armorType == EquipmentSlot.HEAD || super.canEquip(stack, armorType, entity);
+    }
+
+    /** Prevent right-clicking in-hand from accidentally swapping the weapon onto the helmet slot. */
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        return InteractionResultHolder.pass(player.getItemInHand(hand));
+    }
+
+    /** Stage 2 / 3 have NO melee attack — left-click exclusively launches homing boomerang blades. */
+    @Override
+    public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity) {
+        return getTier() >= 2;
+    }
+
+    @Override
     public Component getName(ItemStack stack) {
         return MikuTextGradient.mikuTranslated(this.getDescriptionId(stack), true, 0.0F);
     }
@@ -92,16 +122,15 @@ public class MikuTwinBladesItem extends Item {
         boolean isLeek = getWeaponForm(stack) == FORM_TWIN_LEEKS;
         if (tier >= 3) {
             tooltipComponents.add(Component.translatable("tooltip.miku_twinblades.stage3_subtitle").withStyle(ChatFormatting.AQUA));
-            tooltipComponents.add(Component.translatable("tooltip.miku_twinblades.melee").withStyle(ChatFormatting.WHITE));
+            tooltipComponents.add(Component.translatable("tooltip.miku_twinblades.stage2_left").withStyle(ChatFormatting.WHITE));
             tooltipComponents.add(Component.translatable("tooltip.miku_twinblades.stage2_right").withStyle(ChatFormatting.AQUA));
             tooltipComponents.add(Component.translatable("tooltip.miku_twinblades.stage3_domain").withStyle(ChatFormatting.LIGHT_PURPLE));
         } else if (tier == 2) {
             tooltipComponents.add(Component.translatable("tooltip.miku_twinblades.stage2_subtitle").withStyle(ChatFormatting.AQUA));
-            tooltipComponents.add(Component.translatable("tooltip.miku_twinblades.melee").withStyle(ChatFormatting.WHITE));
+            tooltipComponents.add(Component.translatable("tooltip.miku_twinblades.stage2_left").withStyle(ChatFormatting.WHITE));
             tooltipComponents.add(Component.translatable("tooltip.miku_twinblades.stage2_right").withStyle(ChatFormatting.AQUA));
         } else {
             tooltipComponents.add(Component.translatable("tooltip.miku_twinblades.subtitle").withStyle(ChatFormatting.AQUA));
-            tooltipComponents.add(Component.translatable("tooltip.miku_twinblades.stance").withStyle(ChatFormatting.GRAY));
             tooltipComponents.add(Component.translatable("tooltip.miku_twinblades.melee").withStyle(ChatFormatting.WHITE));
             tooltipComponents.add(Component.translatable("tooltip.miku_twinblades.attack_primary").withStyle(ChatFormatting.AQUA));
         }

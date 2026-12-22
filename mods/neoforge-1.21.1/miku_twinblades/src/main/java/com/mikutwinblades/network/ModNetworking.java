@@ -1,6 +1,5 @@
 package com.mikutwinblades.network;
 
-import com.mikutwinblades.accessory.MikuAccessorySyncHandler;
 import com.mikutwinblades.client.MikuTwinBladesClient;
 import com.mikutwinblades.client.accessory.MikuAccessoryClientState;
 import com.mikutwinblades.client.renderer.MikuDomainNoteSwarm;
@@ -88,16 +87,6 @@ public final class ModNetworking {
                                 payload.liveEnergy(),
                                 payload.playing()
                         );
-                    }
-                })
-        );
-
-        registrar.playToServer(
-                OpenAccessoryScreenPayload.TYPE,
-                OpenAccessoryScreenPayload.STREAM_CODEC,
-                (payload, ctx) -> ctx.enqueueWork(() -> {
-                    if (ctx.player() instanceof ServerPlayer serverPlayer) {
-                        MikuAccessorySyncHandler.openMenuFor(serverPlayer);
                     }
                 })
         );
