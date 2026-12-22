@@ -44,4 +44,4 @@ foreach ($m in $SubMods) {
 Invoke-ModBuild 'modao_qianren'
 
 Write-Host "`n=== All builds finished! Output: ===" -ForegroundColor Green
-Write-Host "  6-in-1 Xingyuan (星愿): mods\neoforge-1.21.1\modao_qianren\build\libs\arsenal_firefly_castorice_modao-1.4.66-mc1.21.1-neoforge.jar"
+Write-Host "  6-in-1 Xingyuan (星愿): mods\neoforge-1.21.1\modao_qianren\build\libs\[星愿]Neoforge1.21.1_1.4.66.jar"

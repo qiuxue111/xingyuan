@@ -54,6 +54,7 @@ sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
 tasks.named('jar', Jar).configure {
+    archiveFileName = "[\u661F\u613F]Neoforge${minecraft_version}_${mod_version}.jar"
     from('bundled_mods') {
         include '*.jar'
         into 'META-INF/jarjar'

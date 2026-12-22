@@ -95,7 +95,7 @@
 脚本会自动：
 1. 依次编译 `firefly_sword`（3.1.9）、`castorice_scythe`（2.11.7）、`cyrene_bow`（1.4.18）、`aris_gear`（1.5.22）、`miku_twinblades`（1.0.2）；
 2. 将这 5 个子模组 `.jar` 复制到 `mods/neoforge-1.21.1/modao_qianren/bundled_mods/`；
-3. 编译 `modao_qianren` 生成「星愿」六合一 Jar-in-Jar 合集包 `arsenal_firefly_castorice_modao-1.4.66-mc1.21.1-neoforge.jar`。
+3. 编译 `modao_qianren` 生成「星愿」六合一 Jar-in-Jar 合集包 `[星愿]Neoforge1.21.1_1.4.66.jar`。
 
 ### 单独编译任意一个模组
 ```powershell
