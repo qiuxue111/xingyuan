@@ -41,26 +41,38 @@ public abstract class CyreneItemInHandRendererMixin {
         }
 
         int armSign = (arm == HumanoidArm.RIGHT) ? 1 : -1;
-        boolean pulling = player.isUsingItem() && player.getUsedItemHand() == hand;
+        boolean ultPull = (hand == InteractionHand.MAIN_HAND)
+                && bow.getTier() >= 3
+                && com.cyrenebow.client.CyreneClientUltState.isUltCharging();
+        boolean pulling = ultPull || (player.isUsingItem() && player.getUsedItemHand() == hand);
         float partial = this.minecraft.getTimer().getGameTimeDeltaPartialTick(true);
+        float drawTicks = ultPull
+                ? com.cyrenebow.client.CyreneClientUltState.getUltChargeTicks(partial)
+                : (pulling ? (player.getTicksUsingItem() + partial) : 0.0F);
         float pull = pulling
-                ? Mth.clamp((player.getTicksUsingItem() + partial) / (float) bow.getFullDrawTicks(), 0.0F, 1.0F)
+                ? Mth.clamp(drawTicks / (float) bow.getFullDrawTicks(), 0.0F, 1.0F)
                 : 0.0F;
         float smooth = pull * pull * (3.0F - 2.0F * pull);
 
         float effectiveEquip = pulling ? 0.0F : equipProgress;
-        float tx = armSign * Mth.lerp(smooth, 0.56F, 0.34F);
-        float ty = Mth.lerp(smooth, -0.44F, -0.22F) + effectiveEquip * -0.58F;
-        float tz = Mth.lerp(smooth, -0.78F, -0.68F);
+        // Smooth archer sight alignment:
+        // - Idle: relaxed carry on active hand side
+        // - Full draw: extends bow arm cleanly forward (tz=-0.96 keeps pulled bowstring well clear of camera!)
+        //   and aligns riser/arrow-rest directly beside eye-level center crosshair `+` with straight aim axis!
+        float tx = armSign * Mth.lerp(smooth, 0.48F, 0.145F);
+        float ty = Mth.lerp(smooth, -0.34F, -0.055F) + effectiveEquip * -0.56F;
+        float tz = Mth.lerp(smooth, -0.84F, -0.96F);
 
         poseStack.translate(tx, ty, tz);
         if (pulling) {
-            // Subtle high-energy crystalline resonance micro-tremor at full draw
-            float jitter = pull >= 0.95F ? Mth.sin((player.tickCount + partial) * 1.9F) * 0.004F : 0.0F;
+            float jitter = pull >= 0.95F ? Mth.sin((player.tickCount + partial) * 1.9F) * 0.0025F : 0.0F;
             poseStack.translate(jitter, -jitter * 0.6F, 0.0F);
-            // Graceful archer cant (tilts upper cyan wing slightly inward toward aim line)
-            poseStack.mulPose(Axis.ZP.rotationDegrees(armSign * Mth.lerp(smooth, 0.0F, 14.0F)));
-            poseStack.mulPose(Axis.YP.rotationDegrees(armSign * Mth.lerp(smooth, 0.0F, 10.0F)));
+            // Smooth convergence from relaxed carry cant -> crisp sight-aligned aim directly along crosshair `+`!
+            poseStack.mulPose(Axis.ZP.rotationDegrees(armSign * Mth.lerp(smooth, -10.0F, 4.5F)));
+            poseStack.mulPose(Axis.YP.rotationDegrees(armSign * Mth.lerp(smooth, 6.0F, 2.2F)));
+        } else {
+            poseStack.mulPose(Axis.ZP.rotationDegrees(armSign * -10.0F));
+            poseStack.mulPose(Axis.YP.rotationDegrees(armSign * 6.0F));
         }
         ci.cancel();
     }

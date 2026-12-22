@@ -1,6 +1,6 @@
 package com.arisgear.item;
 
-import net.minecraft.ChatFormatting;
+import com.arisgear.util.ArisTextGradient;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -16,6 +16,7 @@ import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -39,6 +40,16 @@ public class ArisRailgunItem extends Item {
 
     public ArisRailgunItem(Properties properties) {
         super(properties);
+    }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.CROSSBOW;
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return ArisTextGradient.cyberTranslated(this.getDescriptionId(stack), true, 0.0F, true);
     }
 
     @Override
@@ -116,7 +127,6 @@ public class ArisRailgunItem extends Item {
                 level.sendParticles(ParticleTypes.END_ROD, x, y, z, 1, 0.02, 0.02, 0.02, 0.01);
             }
         }
-        // Impact cyan-white burst
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, end.x, end.y, end.z, 18, 0.25, 0.25, 0.25, 0.12);
         level.sendParticles(CYAN_DUST, end.x, end.y, end.z, 14, 0.30, 0.30, 0.30, 0.02);
         level.sendParticles(WHITE_DUST, end.x, end.y, end.z, 10, 0.18, 0.18, 0.18, 0.02);
@@ -124,6 +134,9 @@ public class ArisRailgunItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.aris_gear.railgun_hint").withStyle(ChatFormatting.AQUA));
+        tooltip.add(ArisTextGradient.cyberTranslated("tooltip.aris_gear.railgun.tagline", false, 1.0F, true));
+        tooltip.add(ArisTextGradient.cyberTranslated("tooltip.aris_gear.railgun.skill", false, 2.0F, true));
+        tooltip.add(ArisTextGradient.cyberTranslated("tooltip.aris_gear.railgun.stats", false, 3.0F, true));
+        tooltip.add(ArisTextGradient.cyberTranslated("tooltip.aris_gear.railgun.pose", false, 4.0F, true));
     }
 }

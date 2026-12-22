@@ -49,6 +49,8 @@ public class StarlightArrowEntity extends Entity {
     private int maxLife = 60;
     private final Set<Integer> hitIds = new HashSet<>();
     private boolean triggeredNova = false;
+    private Vec3 plannedNovaGroundPos = null;
+    private int plannedDetonateTick = 4;
 
     public StarlightArrowEntity(EntityType<?> type, Level level) {
         super(type, level);
@@ -95,6 +97,11 @@ public class StarlightArrowEntity extends Entity {
 
     public void setTier(int tier) {
         this.entityData.set(DATA_TIER, tier);
+    }
+
+    public void setPlannedNovaTarget(Vec3 groundPos, int detonateTick) {
+        this.plannedNovaGroundPos = groundPos;
+        this.plannedDetonateTick = Mth.clamp(detonateTick, 1, 18);
     }
 
     private void updateHeadingFromVelocity(Vec3 vel) {
@@ -209,9 +216,9 @@ public class StarlightArrowEntity extends Entity {
             return;
         }
 
-        // Ultimate arrow spawns the colossal sky 3D ∞ cleanly ~16 blocks ahead (or on first block hit) so it hovers right over the battlefield!
-        if (mode == MODE_ULTIMATE && !triggeredNova && this.tickCount == 4) {
-            detonateUltimate(findGroundBelow(sl, next));
+        // Ultimate arrow spawns the colossal sky 3D ∞ right at the aimed landing coordinate (matched 1:1 to client landing indicator!)
+        if (mode == MODE_ULTIMATE && !triggeredNova && this.tickCount >= this.plannedDetonateTick) {
+            detonateUltimate(this.plannedNovaGroundPos != null ? this.plannedNovaGroundPos : findGroundBelow(sl, next));
         }
 
         // Terrain clip check (zero terrain destruction!)
@@ -219,7 +226,7 @@ public class StarlightArrowEntity extends Entity {
         if (blockHit.getType() == HitResult.Type.BLOCK) {
             Vec3 hitPos = blockHit.getLocation();
             if (mode == MODE_ULTIMATE) {
-                detonateUltimate(hitPos);
+                detonateUltimate(findGroundBelow(sl, hitPos.add(0.0, 0.35, 0.0)));
             } else if (mode == MODE_ENHANCED && owner != null) {
                 triggerEnhancedBloomAoe(sl, owner, hitPos);
             } else {

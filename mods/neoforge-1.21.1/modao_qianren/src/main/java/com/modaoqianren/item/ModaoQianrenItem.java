@@ -1,12 +1,17 @@
 package com.modaoqianren.item;
 
 import com.modaoqianren.core.ModaoCombatEngine;
-import net.minecraft.ChatFormatting;
+import com.modaoqianren.util.ModaoTextGradient;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -27,6 +32,7 @@ import java.util.List;
  */
 public class ModaoQianrenItem extends SwordItem {
     private static final int HOLD_THRESHOLD_TICKS = 3;
+    private static final int ULT_CHARGE_TICKS = 10; // 0.5s RMB charge after LMB prime -> Stage 3 Ultimate!
     private final int weaponTier;
 
     public ModaoQianrenItem(int weaponTier, Tier tier, Properties properties) {
@@ -55,21 +61,6 @@ public class ModaoQianrenItem extends SwordItem {
             return InteractionResultHolder.pass(stack);
         }
 
-        // Tier 3: check LMB -> RMB combo trigger first on BOTH client and server!
-        if (this.weaponTier >= 3) {
-            if (level.isClientSide()) {
-                if (com.modaoqianren.core.ModaoClientState.consumeClientComboPrime()) {
-                    return InteractionResultHolder.consume(stack);
-                }
-            } else if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer sp) {
-                if (ModaoCombatEngine.consumeComboPrime(sp)) {
-                    // Match the client even when the ultimate is still cooling down.
-                    ModaoCombatEngine.triggerStage3Ultimate(serverLevel, sp);
-                    return InteractionResultHolder.consume(stack);
-                }
-            }
-        }
-
         if (this.weaponTier == 1) {
             // Do NOT call player.swing() here — Stage 1 drives its own entity-locked thrust & slash choreography!
             if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer sp) {
@@ -79,7 +70,11 @@ public class ModaoQianrenItem extends SwordItem {
         }
 
         // Tier 2 & Tier 3 normal RMB: start holdable channel (short tap -> Stage 1 slash, hold -> Stage 2 homing!)
+        // (Tier 3 Ultimate is triggered exclusively via Mouse Side Button 5!)
         player.startUsingItem(hand);
+        if (!level.isClientSide()) {
+            applyChargeSpeedBuff(player);
+        }
         return InteractionResultHolder.consume(stack);
     }
 
@@ -88,10 +83,21 @@ public class ModaoQianrenItem extends SwordItem {
         if (this.weaponTier < 2 || level.isClientSide()) {
             return;
         }
+        // Grant Speed II continuously while charging/channeling so Modao feels weightless and hyper-mobile!
+        applyChargeSpeedBuff(livingEntity);
         // onUseTick runs *before* vanilla decrements the remaining duration.
         int heldTicks = getUseDuration(stack, livingEntity) - remainingUseDuration + 1;
-        if (heldTicks >= HOLD_THRESHOLD_TICKS && level instanceof ServerLevel serverLevel && livingEntity instanceof ServerPlayer sp) {
-            ModaoCombatEngine.maintainStage2Homing(serverLevel, sp, this.weaponTier);
+        if (level instanceof ServerLevel serverLevel && livingEntity instanceof ServerPlayer sp) {
+            if (heldTicks >= HOLD_THRESHOLD_TICKS) {
+                ModaoCombatEngine.maintainStage2Homing(serverLevel, sp, this.weaponTier);
+            }
+        }
+    }
+
+    private static void applyChargeSpeedBuff(LivingEntity entity) {
+        MobEffectInstance existing = entity.getEffect(MobEffects.MOVEMENT_SPEED);
+        if (existing == null || existing.getAmplifier() < 1 || (existing.getAmplifier() == 1 && existing.getDuration() < 10)) {
+            entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 12, 1, true, false, true));
         }
     }
 
@@ -115,15 +121,20 @@ public class ModaoQianrenItem extends SwordItem {
     // Only an explicit attack input primes the ultimate. A scripted swing for YSM
     // also invokes Item#onEntitySwing and must never count as a left click.
     @Override
+    public Component getName(ItemStack stack) {
+        return ModaoTextGradient.amethystTranslated(this.getDescriptionId(stack), true, 0.0F, this.weaponTier);
+    }
+
+    @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("modao_qianren.tooltip.tagline").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
-        tooltip.add(Component.translatable("modao_qianren.tooltip.controls").withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("modao_qianren.tooltip.tier1.skill").withStyle(ChatFormatting.LIGHT_PURPLE));
+        tooltip.add(ModaoTextGradient.amethystTranslated("modao_qianren.tooltip.tagline", false, 1.0F, this.weaponTier));
+        tooltip.add(ModaoTextGradient.amethystTranslated("modao_qianren.tooltip.controls", false, 2.0F, this.weaponTier));
+        tooltip.add(ModaoTextGradient.amethystTranslated("modao_qianren.tooltip.tier1.skill", false, 3.0F, this.weaponTier));
         if (this.weaponTier >= 2) {
-            tooltip.add(Component.translatable("modao_qianren.tooltip.tier2.skill").withStyle(ChatFormatting.AQUA));
+            tooltip.add(ModaoTextGradient.amethystTranslated("modao_qianren.tooltip.tier2.skill", false, 4.0F, this.weaponTier));
         }
         if (this.weaponTier >= 3) {
-            tooltip.add(Component.translatable("modao_qianren.tooltip.tier3.skill").withStyle(ChatFormatting.GOLD));
+            tooltip.add(ModaoTextGradient.amethystTranslated("modao_qianren.tooltip.tier3.skill", false, 5.0F, this.weaponTier));
         }
     }
 }

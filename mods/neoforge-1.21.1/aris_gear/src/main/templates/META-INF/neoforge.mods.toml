@@ -7,7 +7,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="Aris Armed Gear (临战爱丽丝高机动武装)"
 authors="${mod_authors}"
-description='''临战爱丽丝 (CH0334) 四件套浮游机甲装备、电磁炮光之剑、可切换Q版爱丽丝贴合OBJ人物模型，以及分部位叠加飞行系统（脚+5s / 腿+10s / 身+30s / 全套60s）与蓝白推进尾炎特效。'''
+description='''临战爱丽丝 (CH0334) 浮游四件套机甲装备与光之剑电磁炮：支持原版史蒂夫与可选 YSM (Yes Steve Model) 联动幻化（内置 Q 版临战爱丽丝 YSM 模型包，穿齐四件套自动幻化或按 [H] 随时切换），提供分部位叠加飞行系统（脚+5s / 腿+10s / 身+30s / 头+0s / 全套共鸣60s，四阶200m/s极速）与蓝白推进尾炎特效。'''
 
 [[mixins]]
 config="aris_gear.mixins.json"
@@ -24,4 +24,11 @@ config="aris_gear.mixins.json"
     type="required"
     versionRange="${minecraft_version_range}"
     ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="yes_steve_model"
+    type="optional"
+    versionRange="[2.0.0,)"
+    ordering="AFTER"
     side="BOTH"

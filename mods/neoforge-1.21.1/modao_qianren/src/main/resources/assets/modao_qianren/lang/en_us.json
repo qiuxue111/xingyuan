@@ -1,5 +1,8 @@
 {
-  "itemGroup.modao_qianren.arsenal": "Star Rail & Thousand Blades Arsenal",
+  "key.categories.modao_qianren": "Starlight Arsenal / Thousand Demon Daggers",
+  "key.modao_qianren.ultimate": "Tier III Ultimate (Hold to Charge)",
+  "key.modao_qianren.vfx_settings": "Open Arsenal VFX Settings UI (or /vfx)",
+  "itemGroup.modao_qianren.arsenal": "星愿",
   "item.modao_qianren.modao_qianren_tier1": "Thousand Demon Daggers · Tier I",
   "item.modao_qianren.modao_qianren_tier2": "Thousand Demon Daggers · Tier II",
   "item.modao_qianren.modao_qianren_tier3": "Thousand Demon Daggers · Tier III",

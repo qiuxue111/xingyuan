@@ -4,15 +4,20 @@ import com.fireflysword.compat.CompatManager;
 
 /**
  * Soft-dependency integration for Yes Steve Model (YSM).
- * When YSM is loaded, YSM owns 3rd-person anime player bone rendering; we automatically yield our
- * vanilla HumanoidModel 3rd-person bone overrides to prevent skeleton fighting/clipping while
- * keeping our 1st-person hand-grip animations and 3D glowing crescent slash VFX 100% active!
+ * True per-player runtime switching: when YSM renders a player, YSM cancels RenderPlayerEvent.Pre so
+ * Vanilla HumanoidModelMixin and ItemInHandLayerMixin naturally never run (YSM plays its own sword animations,
+ * while FireflySwordClient still triggers 1P grips and 3D crescent slash VFX). Whenever Vanilla PlayerRenderer
+ * renders a player (YSM not installed, or player using Vanilla Steve/Alex), our full 6-bone Vanilla animations run!
  */
 public final class YsmCompat {
 	private YsmCompat() {
 	}
 
-	public static boolean shouldYieldThirdPersonPlayerModel() {
+	public static boolean isYsmInstalled() {
 		return CompatManager.isYsmLoaded();
+	}
+
+	public static boolean shouldYieldThirdPersonPlayerModel() {
+		return false;
 	}
 }

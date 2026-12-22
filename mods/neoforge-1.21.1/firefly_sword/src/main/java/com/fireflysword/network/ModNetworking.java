@@ -14,5 +14,6 @@ public final class ModNetworking {
 		PayloadRegistrar registrar = event.registrar("1");
 		registrar.playToServer(LockOnSyncPayload.TYPE, LockOnSyncPayload.STREAM_CODEC, LockOnSyncPayload::handleServer);
 		registrar.playToServer(DodgeDashPayload.TYPE, DodgeDashPayload.STREAM_CODEC, DodgeDashPayload::handleServer);
+		registrar.playToServer(FireflyUltPrimePayload.TYPE, FireflyUltPrimePayload.STREAM_CODEC, FireflyUltPrimePayload::handleServer);
 	}
 }

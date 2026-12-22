@@ -1,6 +1,5 @@
 package com.arisgear.client.renderer;
 
-import com.arisgear.flight.ArisClientState;
 import com.arisgear.flight.ArisFlightController;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -35,17 +34,11 @@ public final class ArisFloatingGearLayer extends RenderLayer<AbstractClientPlaye
     ) {
         if (player.isInvisible()) return;
         if (!ArisFlightController.hasAnyArmor(player)) return;
-        // Aris Avatar Mode renders full character + fitted gear in RenderPlayerEvent.Pre instead
-        if (ArisClientState.get(player.getId()).arisAvatarMode()) return;
 
         poseStack.pushPose();
-        // Exact inverse of LivingEntityRenderer's PlayerModel transform:
-        // 1. Shift from head-24px origin down to player feet
         poseStack.translate(0.0F, 1.501F, 0.0F);
-        // 2. Undo vanilla 0.9375 (15/16) PlayerRenderer scale back to true 1.0 block units
         float invScale = 1.0F / 0.9375F;
         poseStack.scale(invScale, invScale, invScale);
-        // 3. Rotate +180 deg around X -> restores +Y up, +Z forward, +X left with determinant +1!
         poseStack.mulPose(Axis.XP.rotationDegrees(180.0F));
 
         ArisGearRenderers.renderSteveFloatingGear(

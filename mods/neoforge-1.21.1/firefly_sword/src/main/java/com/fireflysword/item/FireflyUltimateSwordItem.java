@@ -36,55 +36,13 @@ public class FireflyUltimateSwordItem extends FireflyResonantSwordItem {
 	}
 
 	@Override
+	public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+		return super.use(level, player, hand);
+	}
+
+	@Override
 	public void onUseTick(Level level, LivingEntity living, ItemStack stack, int remainingUseDuration) {
-		if (!(level instanceof ServerLevel serverLevel) || !(living instanceof Player player)) {
-			return;
-		}
-		int elapsed = getUseDuration(stack, living) - remainingUseDuration;
-
-		if (elapsed >= 2 && elapsed % 3 == 0) {
-			boolean inJust = elapsed >= JUST_START_TICKS && elapsed <= JUST_END_TICKS;
-			double px = player.getX();
-			double py = player.getY() + 1.05;
-			double pz = player.getZ();
-			serverLevel.sendParticles(
-					inJust ? ParticleTypes.END_ROD : ParticleTypes.GLOW,
-					px, py, pz,
-					inJust ? 8 : 4,
-					0.55, 0.55, 0.55,
-					inJust ? 0.06 : 0.025
-			);
-			if (elapsed >= CHARGE_READY_TICKS) {
-				serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, px, py, pz, 3, 0.45, 0.45, 0.45, 0.03);
-			}
-		}
-
-		if (elapsed == CHARGE_READY_TICKS) {
-			player.displayClientMessage(
-					Component.translatable("firefly_sword.hud.ultimate_charged").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD),
-					true
-			);
-			serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
-					SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.70F, 1.45F);
-		}
-
-		if (elapsed == JUST_START_TICKS) {
-			player.displayClientMessage(
-					Component.translatable("firefly_sword.hud.ultimate_just_ready").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-					true
-			);
-			serverLevel.sendParticles(ParticleTypes.FLASH, player.getX(), player.getY() + 1.25, player.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
-			serverLevel.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.15, player.getZ(), 14, 0.65, 0.55, 0.65, 0.08);
-			serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
-					SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.05F, 1.85F);
-		}
-
-		if (elapsed == JUST_END_TICKS + 1) {
-			player.displayClientMessage(
-					Component.translatable("firefly_sword.hud.ultimate_charged").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD),
-					true
-			);
-		}
+		super.onUseTick(level, living, stack, remainingUseDuration);
 	}
 
 	@Override
@@ -95,19 +53,17 @@ public class FireflyUltimateSwordItem extends FireflyResonantSwordItem {
 		int elapsed = getUseDuration(stack, living) - timeLeft;
 		InteractionHand hand = player.getUsedItemHand();
 		triggerSkillSwing(level, player, hand);
-
 		if (elapsed < CHARGE_READY_TICKS) {
-			// Short tap: Zero-CD 3-way 10-second Ultimate Annihilation Waves!
+			// Direct RMB short tap: Zero-CD 3-way quick waves!
 			if (level instanceof ServerLevel serverLevel) {
 				FireflyResonantCombat.castUltimateQuickWaves(serverLevel, player);
 			}
 			return;
 		}
-
-		// Charged release: 【焦土灭星 · 天地倾覆】 Sky-Eclipse Cataclysm!
+		// Direct RMB hold -> Tier 2 SA 【死星过载 · 焦土星海】! (Tier 3 Ultimate is triggered via Mouse Side Button 5!)
 		boolean isJust = elapsed >= JUST_START_TICKS && elapsed <= JUST_END_TICKS;
 		if (level instanceof ServerLevel serverLevel) {
-			FireflyResonantCombat.castScorchedStarApocalypse(serverLevel, player, isJust);
+			FireflyResonantCombat.castDyingStarOverload(serverLevel, player, isJust);
 		}
 	}
 

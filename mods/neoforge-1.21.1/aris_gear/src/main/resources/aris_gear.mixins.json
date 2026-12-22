@@ -3,8 +3,17 @@
   "minVersion": "0.8",
   "package": "com.arisgear.client.mixin",
   "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ArisPlayerFlightMixin"
+  ],
   "client": [
-    "ArisHumanoidModelMixin"
+    "ArisAbstractClientPlayerMixin",
+    "ArisCameraMixin",
+    "ArisGameRendererAccessor",
+    "ArisHumanoidModelMixin",
+    "ArisItemInHandRendererMixin",
+    "ArisItemRendererMixin",
+    "ArisPlayerRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

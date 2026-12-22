@@ -802,9 +802,6 @@ public class ThousandBladesEntity extends Entity {
             if (age % 4 == 0) {
                 List<LivingEntity> targets60 = ModaoCombatEngine.findTargets(sl, owner, 60.0, 28);
                 syncTargetList(targets60);
-                if (owner instanceof ServerPlayer sp && (age == S3_CONE_END + 2 || age == S3_ORBIT_END - 4)) {
-                    sp.displayClientMessage(Component.translatable("modao_qianren.hud.ult_phase_orbit", targets60.size()), true);
-                }
                 // Protective orbit ring damages any mob within 5.5m of player
                 for (LivingEntity mob : targets60) {
                     if (mob.distanceToSqr(owner) <= 5.5 * 5.5) {
@@ -820,9 +817,6 @@ public class ThousandBladesEntity extends Entity {
                         SoundEvents.WITHER_SHOOT, SoundSource.PLAYERS, 1.25F, 1.65F);
                 sl.playSound(null, owner.getX(), owner.getY(), owner.getZ(),
                         SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 1.4F, 1.1F);
-                if (owner instanceof ServerPlayer sp) {
-                    sp.displayClientMessage(Component.translatable("modao_qianren.hud.ult_phase_storm"), true);
-                }
             }
             // Refresh 60m target list every 4 ticks & deal rapid multi-target straight-line piercing strikes!
             if (age % 4 == 0) {
@@ -846,9 +840,6 @@ public class ThousandBladesEntity extends Entity {
                 this.entityData.set(DATA_RECALLING, true);
                 sl.playSound(null, owner.getX(), owner.getY(), owner.getZ(),
                         SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.35F, 1.25F);
-                if (owner instanceof ServerPlayer sp) {
-                    sp.displayClientMessage(Component.translatable("modao_qianren.hud.ult_phase_reform"), true);
-                }
                 // Crisp finale judgment strike on remaining targets within 60m as the storm breaks!
                 List<LivingEntity> remaining = ModaoCombatEngine.findTargets(sl, owner, 60.0, 20);
                 for (LivingEntity mob : remaining) {

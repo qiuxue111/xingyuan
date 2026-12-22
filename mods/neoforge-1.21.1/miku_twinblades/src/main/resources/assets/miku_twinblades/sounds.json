@@ -1,0 +1,26 @@
+{
+  "throw_right": {
+    "subtitle": "subtitles.miku_twinblades.throw",
+    "sounds": [
+      "miku_twinblades:miku_throw_right"
+    ]
+  },
+  "throw_left": {
+    "subtitle": "subtitles.miku_twinblades.throw",
+    "sounds": [
+      "miku_twinblades:miku_throw_left"
+    ]
+  },
+  "blade_hit": {
+    "subtitle": "subtitles.miku_twinblades.hit",
+    "sounds": [
+      "miku_twinblades:miku_blade_hit"
+    ]
+  },
+  "blade_catch": {
+    "subtitle": "subtitles.miku_twinblades.catch",
+    "sounds": [
+      "miku_twinblades:miku_blade_catch"
+    ]
+  }
+}

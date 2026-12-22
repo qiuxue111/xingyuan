@@ -43,6 +43,9 @@ public final class ArisThrusterPlumeRenderer {
             float phase,
             float boost
     ) {
+        if (!com.arisgear.client.ArisVfxSettings.flightHudPlumes()) {
+            return;
+        }
         Vector3f dir = new Vector3f(dirX, dirY, dirZ);
         if (dir.lengthSquared() < 1e-8F) {
             dir.set(0.0F, -1.0F, 0.0F);

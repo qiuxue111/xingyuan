@@ -1,7 +1,6 @@
 package com.fireflysword.client.mixin;
 
 import com.fireflysword.client.FireflySlashAnimator;
-import com.fireflysword.compat.ysm.YsmCompat;
 import com.fireflysword.core.FireflySwingState;
 import com.fireflysword.core.FireflySwingState.SwingSnapshot;
 import com.fireflysword.item.FireflySwordItem;
@@ -10,7 +9,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -42,9 +40,8 @@ public abstract class ItemInHandLayerMixin {
 		if (stack == null || !(stack.getItem() instanceof FireflySwordItem)) {
 			return;
 		}
-		if (entity instanceof Player && YsmCompat.shouldYieldThirdPersonPlayerModel()) {
-			return;
-		}
+		// ItemInHandLayer executes ONLY when Vanilla HumanoidModel / PlayerRenderer renders the entity
+		// (when YSM renders a player, YSM cancels RenderPlayerEvent.Pre so ItemInHandLayer is naturally skipped).
 		SwingSnapshot snap = FireflySwingState.sampleActive(entity.getId());
 		SwingSnapshot activeForThisArm = null;
 		if (snap != null) {

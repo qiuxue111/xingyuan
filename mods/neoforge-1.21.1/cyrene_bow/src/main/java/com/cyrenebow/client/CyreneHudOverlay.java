@@ -36,30 +36,17 @@ public final class CyreneHudOverlay {
         if (bow == null) return;
 
         int tier = bow.getTier();
-        int sw = gui.guiWidth();
-        int sh = gui.guiHeight();
-        Font font = mc.font;
-
-        // Tier 2: only show compact Domain timer if active (NO Recollection / NO Ultimate!)
-        if (tier == 2) {
-            int domTicks = ClientRecollectionState.getDomainTicksLeft();
-            if (domTicks > 0) {
-                int sec = Math.max(1, (domTicks + 19) / 20);
-                String domLabel = Component.translatable("cyrene_bow.hud.domain", sec).getString();
-                gui.drawCenteredString(font, domLabel, sw / 2, sh - 54, 0xE2C4FF);
-            }
-            return;
-        }
-
-        // Strictly Tier 3 ONLY has the 【追忆】 Ultimate Recollection bar!
+        // Strictly Tier 3 ONLY shows the pure graphical Recollection bar (zero text subtitles!)
         if (tier < 3) {
             return;
         }
 
-        int barW = 120;
-        int barH = 5;
+        int sw = gui.guiWidth();
+        int sh = gui.guiHeight();
+        int barW = 112;
+        int barH = 4;
         int x0 = (sw - barW) / 2;
-        int y0 = sh - 54;
+        int y0 = (player.isCreative() || player.isSpectator()) ? (sh - 38) : (sh - 54);
 
         int rec = ClientRecollectionState.getRecollection();
         int thresh = ClientRecollectionState.getThreshold();
@@ -78,23 +65,5 @@ public final class CyreneHudOverlay {
             int colEnd = ultActive ? 0xFFE8A8FF : (ready ? 0xFFFFB8F2 : 0xFFD89EFF);
             gui.fillGradient(x0, y0, x0 + fillW, y0 + barH, colStart, colEnd);
         }
-
-        StringBuilder sb = new StringBuilder();
-        sb.append(Component.translatable("cyrene_bow.hud.recollection", rec, thresh).getString());
-        if (ultActive) {
-            int sec = Math.max(1, (ClientRecollectionState.getUltTicksLeft() + 19) / 20);
-            sb.append("  |  ").append(Component.translatable("cyrene_bow.hud.ult_active", sec).getString());
-        } else if (ClientRecollectionState.isInRippleState()) {
-            int sec = Math.max(1, (ClientRecollectionState.getRippleTicksLeft() + 19) / 20);
-            sb.append("  |  ").append(Component.translatable("cyrene_bow.hud.ripple", sec).getString());
-        }
-        if (ClientRecollectionState.isDomainEternal()) {
-            sb.append("  |  ").append(Component.translatable("cyrene_bow.hud.domain_eternal").getString());
-        } else if (ClientRecollectionState.getDomainTicksLeft() > 0 && !ultActive) {
-            int sec = Math.max(1, (ClientRecollectionState.getDomainTicksLeft() + 19) / 20);
-            sb.append("  |  ").append(Component.translatable("cyrene_bow.hud.domain", sec).getString());
-        }
-
-        gui.drawCenteredString(font, sb.toString(), sw / 2, y0 - 12, ultActive ? 0x9EEFFF : (ready ? 0xFFE690 : 0xE6D8FF));
     }
 }

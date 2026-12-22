@@ -1,7 +1,6 @@
 package com.fireflysword.client.mixin;
 
 import com.fireflysword.client.FireflySlashAnimator;
-import com.fireflysword.compat.ysm.YsmCompat;
 import com.fireflysword.core.FireflySwingState;
 import com.fireflysword.core.FireflySwingState.SwingSnapshot;
 import com.fireflysword.item.FireflySwordItem;
@@ -10,7 +9,6 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -36,6 +34,9 @@ public abstract class HumanoidModelMixin<T extends LivingEntity> {
 	@Shadow
 	@Final
 	public ModelPart head;
+	@Shadow
+	@Final
+	public ModelPart hat;
 	@Shadow
 	@Final
 	public ModelPart body;
@@ -66,6 +67,7 @@ public abstract class HumanoidModelMixin<T extends LivingEntity> {
 		}
 		if (FIREFLY_DIRTY_ENTITIES.remove(entity.getId())) {
 			this.head.resetPose();
+			this.hat.resetPose();
 			this.body.resetPose();
 			this.rightArm.resetPose();
 			this.leftArm.resetPose();
@@ -76,9 +78,6 @@ public abstract class HumanoidModelMixin<T extends LivingEntity> {
 
 	@Inject(method = "setupAttackAnimation", at = @At("HEAD"), cancellable = true)
 	private void fireflySword$cancelVanillaThirdPersonBob(T entity, float ageInTicks, CallbackInfo ci) {
-		if (entity instanceof Player && YsmCompat.shouldYieldThirdPersonPlayerModel()) {
-			return;
-		}
 		if (entity.swingingArm == null) {
 			return;
 		}
@@ -101,16 +100,14 @@ public abstract class HumanoidModelMixin<T extends LivingEntity> {
 			return;
 		}
 
-		boolean yieldToYsm = (entity instanceof Player) && YsmCompat.shouldYieldThirdPersonPlayerModel();
+		// Runs ONLY when Vanilla HumanoidModel / PlayerModel renders (YSM cancels RenderPlayerEvent.Pre so YSM players
+		// automatically use YSM's own sword animations, while Vanilla Steve/Alex always get our full 6-bone rig!).
 		SwingSnapshot snap = FireflySwingState.sampleActive(entity.getId());
 		if (snap != null) {
 			InteractionHand hand = snap.offHand ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
 			ItemStack held = entity.getItemInHand(hand);
 			if (held.getItem() instanceof FireflySwordItem) {
 				FireflySlashAnimator.checkAndSpawnDelayedVfx(entity, snap);
-				if (yieldToYsm) {
-					return;
-				}
 				FIREFLY_DIRTY_ENTITIES.add(entity.getId());
 				HumanoidArm mainArm = entity.getMainArm();
 				HumanoidArm swingArm = snap.offHand ? mainArm.getOpposite() : mainArm;
@@ -121,11 +118,12 @@ public abstract class HumanoidModelMixin<T extends LivingEntity> {
 						this.head, this.body, this.rightArm, this.leftArm, this.rightLeg, this.leftLeg,
 						swingArm, offHandEmpty, limbSwingAmount, entity.isCrouching(), snap
 				);
+				this.hat.copyFrom(this.head);
 				return;
 			}
 		}
 
-		if (yieldToYsm || entity.isUsingItem()) {
+		if (entity.isUsingItem()) {
 			return;
 		}
 		ItemStack mainStack = entity.getMainHandItem();
@@ -138,5 +136,6 @@ public abstract class HumanoidModelMixin<T extends LivingEntity> {
 				this.head, this.body, this.rightArm, this.leftArm, this.rightLeg, this.leftLeg,
 				entity.getMainArm(), offHandEmpty, limbSwingAmount, entity.isCrouching()
 		);
+		this.hat.copyFrom(this.head);
 	}
 }

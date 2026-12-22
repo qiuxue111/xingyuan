@@ -6,10 +6,10 @@
         "artifact": "firefly_sword"
       },
       "version": {
-        "range": "[3.1.4,)",
-        "artifactVersion": "3.1.4"
+        "range": "[3.1.9,)",
+        "artifactVersion": "3.1.9"
       },
-      "path": "META-INF/jarjar/firefly_sword-3.1.4-mc1.21.1-neoforge.jar",
+      "path": "META-INF/jarjar/firefly_sword-3.1.9-mc1.21.1-neoforge.jar",
       "isObfuscated": false
     },
     {
@@ -18,10 +18,10 @@
         "artifact": "castorice_scythe"
       },
       "version": {
-        "range": "[2.11.2,)",
-        "artifactVersion": "2.11.2"
+        "range": "[2.11.7,)",
+        "artifactVersion": "2.11.7"
       },
-      "path": "META-INF/jarjar/castorice_scythe-2.11.2-mc1.21.1-neoforge.jar",
+      "path": "META-INF/jarjar/castorice_scythe-2.11.7-mc1.21.1-neoforge.jar",
       "isObfuscated": false
     },
     {
@@ -30,10 +30,34 @@
         "artifact": "cyrene_bow"
       },
       "version": {
-        "range": "[1.4.8,)",
-        "artifactVersion": "1.4.8"
+        "range": "[1.4.18,)",
+        "artifactVersion": "1.4.18"
       },
-      "path": "META-INF/jarjar/cyrene_bow-1.4.8-mc1.21.1-neoforge.jar",
+      "path": "META-INF/jarjar/cyrene_bow-1.4.18-mc1.21.1-neoforge.jar",
+      "isObfuscated": false
+    },
+    {
+      "identifier": {
+        "group": "com.arisgear",
+        "artifact": "aris_gear"
+      },
+      "version": {
+        "range": "[1.5.22,)",
+        "artifactVersion": "1.5.22"
+      },
+      "path": "META-INF/jarjar/aris_gear-1.5.22-mc1.21.1-neoforge.jar",
+      "isObfuscated": false
+    },
+    {
+      "identifier": {
+        "group": "com.mikutwinblades",
+        "artifact": "miku_twinblades"
+      },
+      "version": {
+        "range": "[1.0.2,)",
+        "artifactVersion": "1.0.2"
+      },
+      "path": "META-INF/jarjar/miku_twinblades-1.0.2-mc1.21.1-neoforge.jar",
       "isObfuscated": false
     }
   ]

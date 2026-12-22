@@ -78,6 +78,9 @@ public final class CastoriceDomainSkyEffect {
     }
 
     public static void onComputeCameraAngles(ViewportEvent.ComputeCameraAngles event) {
+        if (!com.castoricescythe.client.CastoriceVfxSettings.cameraShake()) {
+            return;
+        }
         ImpactPulse pulse = sampleImpactPulse((float) event.getPartialTick());
         if (pulse == null || pulse.shake <= 0.01F) {
             return;
@@ -100,32 +103,33 @@ public final class CastoriceDomainSkyEffect {
         int sh = mc.getWindow().getGuiScaledHeight();
 
         // 1. Brief impact flash on Void Cleft / Dragon Dive detonation (NO persistent sky/vignette darkening!)
-        ImpactPulse pulse = sampleImpactPulse(event.getPartialTick().getGameTimeDeltaPartialTick(true));
-        if (pulse != null && pulse.flash > 0.02F) {
-            int flashA = Mth.clamp(Math.round(pulse.flash * 110.0F), 0, 145);
-            if (flashA > 3) {
-                g.fill(0, 0, sw, sh, (flashA << 24) | 0xF3D4FF);
+        if (com.castoricescythe.client.CastoriceVfxSettings.screenFlash()) {
+            ImpactPulse pulse = sampleImpactPulse(event.getPartialTick().getGameTimeDeltaPartialTick(true));
+            if (pulse != null && pulse.flash > 0.02F) {
+                int flashA = Mth.clamp(Math.round(pulse.flash * 110.0F), 0, 145);
+                if (flashA > 3) {
+                    g.fill(0, 0, sw, sh, (flashA << 24) | 0xF3D4FF);
+                }
             }
         }
 
-        // 2. Compact sleek 「新蕊」 (Newbud) + 「遗世冥域」 + 「月茧」 HUD bar above hotbar when holding Castorice Scythe
+        // 2. Pure minimal graphical 「新蕊」 (Newbud) / 「遗世冥域」 bar above XP strip (zero text clutter!)
         if (!(player.getMainHandItem().getItem() instanceof CastoriceScytheItem)) {
             return;
         }
         int newbud = ClientNewbudHudState.getNewbud();
         int domRem = ClientNewbudHudState.getDomainRemaining();
         int domMax = ClientNewbudHudState.getDomainMax();
-        int cocoonCd = ClientNewbudHudState.getCocoonCooldownTicks();
         boolean activeDom = domRem > 0 && domMax > 0;
 
-        int barW = 128;
-        int barH = 6;
+        int barW = 112;
+        int barH = 4;
         int x = (sw - barW) / 2;
-        int y = sh - 54;
+        int y = (player.isCreative() || player.isSpectator()) ? (sh - 38) : (sh - 54);
 
-        g.fill(x - 2, y - 12, x + barW + 2, y + barH + 2, 0xA8120822);
+        g.fill(x - 2, y - 2, x + barW + 2, y + barH + 2, 0xA8120822);
         int borderColor = activeDom ? 0xFFF2C6FF : (newbud >= 100 ? 0xFFE5A4FF : 0xCC8A4FCF);
-        g.fill(x - 2, y - 12, x + barW + 2, y - 11, borderColor);
+        g.fill(x - 2, y - 2, x + barW + 2, y - 1, borderColor);
         g.fill(x - 2, y + barH + 1, x + barW + 2, y + barH + 2, borderColor);
 
         g.fill(x, y, x + barW, y + barH, 0xCC24123A);
@@ -136,17 +140,5 @@ public final class CastoriceDomainSkyEffect {
             int cRight = activeDom ? 0xFFFFE6FF : (newbud >= 100 ? 0xFFFFF0FF : 0xFFE2A8FF);
             g.fillGradient(x, y, x + fillW, y + barH, cLeft, cRight);
         }
-
-        Font font = mc.font;
-        String leftLabel = activeDom
-                ? Component.translatable("castorice_scythe.hud.bar_domain", String.format("%.1fs", domRem / 20.0F)).getString()
-                : Component.translatable("castorice_scythe.hud.bar_newbud", newbud).getString();
-        String rightLabel = cocoonCd > 0
-                ? Component.translatable("castorice_scythe.hud.bar_cocoon_cd", (cocoonCd + 19) / 20).getString()
-                : Component.translatable("castorice_scythe.hud.bar_cocoon_ready").getString();
-
-        g.drawString(font, leftLabel, x + 1, y - 10, activeDom || newbud >= 100 ? 0xFFF8E1FF : 0xFFE2C4FF, true);
-        int rw = font.width(rightLabel);
-        g.drawString(font, rightLabel, x + barW - rw - 1, y - 10, cocoonCd > 0 ? 0xFF9F8BB5 : 0xFFC8F7FF, true);
     }
 }

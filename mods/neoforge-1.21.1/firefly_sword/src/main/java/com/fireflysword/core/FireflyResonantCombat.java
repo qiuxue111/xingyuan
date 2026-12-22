@@ -23,12 +23,15 @@ import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.entity.PartEntity;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import java.util.Iterator;
@@ -67,6 +70,9 @@ public final class FireflyResonantCombat {
 	private static final Map<UUID, Long> LAST_DODGE_TICK = new ConcurrentHashMap<>();
 	private static final Map<UUID, Long> DODGE_IFRAME_UNTIL = new ConcurrentHashMap<>();
 	private static final Map<UUID, Long> LAST_PERFECT_DODGE_TICK = new ConcurrentHashMap<>();
+	private static final Map<UUID, Long> ULT_PRIME_UNTIL = new ConcurrentHashMap<>();
+	private static final Map<UUID, Boolean> ULT_CHARGING = new ConcurrentHashMap<>();
+	private static final long ULT_PRIME_WINDOW_TICKS = 24L;
 	private static final Queue<ScheduledAction> SCHEDULED_ACTIONS = new ConcurrentLinkedQueue<>();
 
 	private FireflyResonantCombat() {
@@ -83,6 +89,47 @@ public final class FireflyResonantCombat {
 	// =========================================================================
 	// Sneak Lock-On Target Tracking
 	// =========================================================================
+
+	public static void startUltimateKeyCharge(ServerPlayer player) {
+		if (player == null || !(player.getMainHandItem().getItem() instanceof com.fireflysword.item.FireflyUltimateSwordItem)) {
+			return;
+		}
+		long now = player.level().getGameTime();
+		ULT_PRIME_UNTIL.put(player.getUUID(), now);
+		ULT_CHARGING.put(player.getUUID(), Boolean.TRUE);
+	}
+
+	public static void cancelUltimateKeyCharge(ServerPlayer player) {
+		if (player == null) return;
+		ULT_PRIME_UNTIL.remove(player.getUUID());
+		ULT_CHARGING.remove(player.getUUID());
+	}
+
+	public static void releaseUltimateKeyCharge(ServerPlayer player) {
+		if (player == null) return;
+		UUID id = player.getUUID();
+		Long startTick = ULT_PRIME_UNTIL.remove(id);
+		boolean wasCharging = Boolean.TRUE.equals(ULT_CHARGING.remove(id));
+		if (!wasCharging || startTick == null) return;
+		if (!(player.getMainHandItem().getItem() instanceof com.fireflysword.item.FireflyUltimateSwordItem)) {
+			return;
+		}
+		long elapsed = player.level().getGameTime() - startTick;
+		if (elapsed < 9L) {
+			return;
+		}
+		boolean isJust = elapsed >= 14L && elapsed <= 24L;
+		player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
+		castScorchedStarApocalypse(player.serverLevel(), player, isJust);
+	}
+
+	public static boolean isUltimateCharging(Player player) {
+		return player != null && Boolean.TRUE.equals(ULT_CHARGING.get(player.getUUID()));
+	}
+
+	public static boolean consumeUltimateCharge(Player player) {
+		return player != null && Boolean.TRUE.equals(ULT_CHARGING.remove(player.getUUID()));
+	}
 
 	public static void setLockedTargetId(UUID playerId, int entityId) {
 		if (entityId < 0) {
@@ -211,10 +258,6 @@ public final class FireflyResonantCombat {
 		// Trigger Perfect Dodge celebration & instant +30 Combustion Heat (once per dodge window)
 		if (tryConsumeCooldown(LAST_PERFECT_DODGE_TICK, player.getUUID(), now, DODGE_IFRAME_TICKS)) {
 			addCombatHeat(player, now, 30);
-			player.displayClientMessage(
-					Component.translatable("firefly_sword.hud.perfect_dodge").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-					true
-			);
 			level.sendParticles(ParticleTypes.FLASH, player.getX(), player.getY() + 1.0, player.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
 			level.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.0, player.getZ(), 14, 0.65, 0.55, 0.65, 0.08);
 			level.playSound(null, player.getX(), player.getY(), player.getZ(),
@@ -262,10 +305,6 @@ public final class FireflyResonantCombat {
 		hs.lastCombatTick = gameTime;
 
 		if (!wasCombusting && hs.heat >= 50 && isSeEffective(player, SE_COMBUSTION_REQ_LEVEL)) {
-			player.displayClientMessage(
-					Component.translatable("firefly_sword.hud.combustion_active").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD),
-					true
-			);
 			if (player.level() instanceof ServerLevel level) {
 				level.playSound(null, player.getX(), player.getY(), player.getZ(),
 						SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.45F, 1.55F);
@@ -492,30 +531,13 @@ public final class FireflyResonantCombat {
 		addCombatHeat(player, gameTime, 100);
 		LivingEntity locked = getLockedTarget(level, player);
 
-		player.displayClientMessage(
-				Component.translatable(isJust ? "firefly_sword.hud.ultimate_just_cast" : "firefly_sword.hud.ultimate_cast")
-						.withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-				true
-		);
-
-		// Resolve remote cataclysm epicenter up to 120 blocks along crosshair/lock-on (open-sky fallback: 36 blocks!)
-		Vec3 targetPos = resolveTargetPos(level, player, locked, 120.0);
+		// Resolve remote cataclysm epicenter up to 120 blocks along crosshair/lock-on & ALWAYS snap strictly onto ground (never floating in mid-air!)
+		Vec3 rawTarget = resolveTargetPos(level, player, locked, 120.0);
+		Vec3 targetPos = findGroundBelow(level, rawTarget, player, 256.0);
 		float domainRadius = isJust ? 64.0F : 48.0F;
 
-		// Spawn the synced Apocalyptic Sky-Eclipse Cataclysm Entity!
+		// Spawn the synced Apocalyptic Sky-Eclipse Cataclysm Entity ONLY (never fires normal RMB quick waves!)
 		FireflyCataclysmEntity.spawn(level, player, targetPos, domainRadius, isJust);
-
-		// Also unleash a blazing 3-way fan of annihilation crescent waves + 4 SAM Phantom Swords!
-		Vec3 aimDir = resolveAimDir(player, locked);
-		Vec3 origin = player.getEyePosition().add(0.0, -0.18, 0.0).add(aimDir.scale(0.95));
-		float fanRad = (float) Math.toRadians(16.0);
-		level.addFreshEntity(FireflyDriveEntity.create(level, player, origin, aimDir.yRot(-fanRad), 1.55F, -38.0F, 1.95F, 99999.0F, 200, true, true).withUltimateAnnihilation());
-		level.addFreshEntity(FireflyDriveEntity.create(level, player, origin, aimDir,               1.62F,   0.0F, 2.15F, 99999.0F, 200, true, true).withUltimateAnnihilation());
-		level.addFreshEntity(FireflyDriveEntity.create(level, player, origin, aimDir.yRot(+fanRad), 1.55F, +38.0F, 1.95F, 99999.0F, 200, true, true).withUltimateAnnihilation());
-
-		for (int slot = 0; slot < 4; slot++) {
-			level.addFreshEntity(FireflyPhantomSwordEntity.create(level, player, locked, slot, 3 + slot * 2, 99999.0F));
-		}
 
 		player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 80, 4, false, false, false));
 		if (player.getHealth() < player.getMaxHealth()) {
@@ -646,18 +668,6 @@ public final class FireflyResonantCombat {
 		boolean combusting = isInCompleteCombustion(player, gameTime);
 		boolean scorchedReady = isSeEffective(player, SE_SCORCHED_REQ_LEVEL);
 		LivingEntity locked = getLockedTarget(level, player);
-
-		if (isJust) {
-			player.displayClientMessage(
-					Component.translatable("firefly_sword.hud.sa_just_cast").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-					true
-			);
-		} else {
-			player.displayClientMessage(
-					Component.translatable("firefly_sword.hud.sa_cast").withStyle(ChatFormatting.AQUA),
-					true
-			);
-		}
 
 		// Phase 1 (immediate): SAM Thruster Surge + Native 3D Crossed/3-Way Drives (+4 SAM Phantom Swords on Just!)
 		castNativeDyingStarPhase1(level, player, locked, isJust, combusting);
@@ -892,7 +902,7 @@ public final class FireflyResonantCombat {
 		return player.getLookAngle().normalize();
 	}
 
-	private static Vec3 resolveTargetPos(ServerLevel level, Player player, LivingEntity lockedTarget, double range) {
+	public static Vec3 resolveTargetPos(Level level, Player player, LivingEntity lockedTarget, double range) {
 		if (lockedTarget != null && lockedTarget.isAlive() && lockedTarget.distanceToSqr(player) <= 72.0 * 72.0) {
 			return lockedTarget.position();
 		}
@@ -919,7 +929,7 @@ public final class FireflyResonantCombat {
 			return best.position();
 		}
 
-		// Raycast distant terrain/buildings up to full range (80~105 blocks!)
+		// Raycast distant terrain/buildings up to full range (80~120 blocks!)
 		HitResult blockHit = level.clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
 		if (blockHit.getType() == HitResult.Type.BLOCK) {
 			return blockHit.getLocation();
@@ -928,6 +938,43 @@ public final class FireflyResonantCombat {
 		// Open-sky fallback: detonate far along player's aim vector (32~42 blocks ahead instead of 7 blocks!)
 		double openDist = Math.min(range * 0.40, 42.0);
 		return eye.add(look.scale(openDist)).add(0.0, -0.8, 0.0);
+	}
+
+	public static Vec3 findGroundBelow(Level level, Vec3 pos, Player context, double maxDrop) {
+		int bx = Mth.floor(pos.x);
+		int bz = Mth.floor(pos.z);
+		int minY = level.getMinBuildHeight();
+		int maxY = level.getMaxBuildHeight() - 1;
+		int startY = Mth.clamp(Mth.floor(pos.y + 0.5), minY, maxY);
+		int botY = Math.max(minY, startY - Math.max(32, (int) Math.ceil(maxDrop)));
+
+		net.minecraft.core.BlockPos.MutableBlockPos cursor = new net.minecraft.core.BlockPos.MutableBlockPos(bx, startY, bz);
+		if (!level.isLoaded(cursor)) {
+			return pos;
+		}
+		for (int y = startY; y >= botY; y--) {
+			cursor.set(bx, y, bz);
+			var st = level.getBlockState(cursor);
+			if (st.isAir()) continue;
+			if (!st.getFluidState().isEmpty()) {
+				return new Vec3(pos.x, y + Mth.clamp(st.getFluidState().getHeight(level, cursor), 0.125F, 1.0F), pos.z);
+			}
+			if (st.is(net.minecraft.tags.BlockTags.LEAVES)) continue;
+			var shape = st.getCollisionShape(level, cursor);
+			if (!shape.isEmpty()) {
+				return new Vec3(pos.x, y + Math.min(1.0, shape.max(net.minecraft.core.Direction.Axis.Y)), pos.z);
+			}
+		}
+		// Fallback: scan up slightly if aimed inside solid ground
+		int topY = Math.min(maxY, startY + 24);
+		for (int y = startY + 1; y <= topY; y++) {
+			cursor.set(bx, y, bz);
+			var st = level.getBlockState(cursor);
+			if (st.isAir() || st.getCollisionShape(level, cursor).isEmpty()) {
+				return new Vec3(pos.x, y, pos.z);
+			}
+		}
+		return pos;
 	}
 
 	private static void schedule(ServerLevel level, long runAtTick, Runnable action) {
@@ -951,6 +998,36 @@ public final class FireflyResonantCombat {
 				task.action().run();
 			}
 		}
+	}
+
+	@SubscribeEvent
+	public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+		UUID id = event.getEntity().getUUID();
+		PLAYER_HEAT.remove(id);
+		LOCKED_TARGET_IDS.remove(id);
+		LAST_SIPHON_TICK.remove(id);
+		LAST_SUPER_BREAK_TICK.remove(id);
+		LAST_QUICK_DRIVE_TICK.remove(id);
+		LAST_DODGE_TICK.remove(id);
+		DODGE_IFRAME_UNTIL.remove(id);
+		LAST_PERFECT_DODGE_TICK.remove(id);
+		ULT_PRIME_UNTIL.remove(id);
+		ULT_CHARGING.remove(id);
+	}
+
+	@SubscribeEvent
+	public static void onServerStopping(ServerStoppingEvent event) {
+		PLAYER_HEAT.clear();
+		LOCKED_TARGET_IDS.clear();
+		LAST_SIPHON_TICK.clear();
+		LAST_SUPER_BREAK_TICK.clear();
+		LAST_QUICK_DRIVE_TICK.clear();
+		LAST_DODGE_TICK.clear();
+		DODGE_IFRAME_UNTIL.clear();
+		LAST_PERFECT_DODGE_TICK.clear();
+		ULT_PRIME_UNTIL.clear();
+		ULT_CHARGING.clear();
+		SCHEDULED_ACTIONS.clear();
 	}
 
 	private static boolean tryConsumeCooldown(Map<UUID, Long> map, UUID id, long now, long cooldownTicks) {

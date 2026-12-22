@@ -402,11 +402,11 @@ public final class ModaoSlashAnimator {
         leftLeg.z = hipZ - sinH * legHalf;
     }
 
-    /** Analytical two-handed IK gripping the lower section of Modao Qianren's parallel-band black handle. */
+    /** Analytical two-handed IK gripping the lower section of Modao Qianren's elongated parallel-band black handle. */
     private static void solveOffHandGripIK(
             ModelPart mainPart, ModelPart offPart,
             float s, float itemPitchXDeg, float itemRollYDeg) {
-        Vector3f p = new Vector3f(0.0F, (-11.2F - 8.0F) * 0.58F + 8.8F, 1.4F);
+        Vector3f p = new Vector3f(0.0F, (-13.44F - 8.0F) * 0.58F + 8.8F, 1.4F);
         Quaternionf itemExtra = new Quaternionf()
                 .rotateX((float) Math.toRadians(itemPitchXDeg))
                 .rotateY((float) Math.toRadians(itemRollYDeg * s));

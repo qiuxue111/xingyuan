@@ -1,6 +1,9 @@
 package com.fireflysword.client.renderer;
 
+import com.fireflysword.client.FireflyClientControls;
+import com.fireflysword.core.FireflyResonantCombat;
 import com.fireflysword.item.FireflyResonantSwordItem;
+import com.fireflysword.item.FireflyUltimateSwordItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -12,6 +15,7 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
@@ -49,6 +53,9 @@ public final class FireflyChargeVfxRenderer {
 		if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
 			return;
 		}
+		if (!com.fireflysword.client.FireflyVfxSettings.chargeAura()) {
+			return;
+		}
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level == null) {
 			return;
@@ -62,18 +69,163 @@ public final class FireflyChargeVfxRenderer {
 		boolean firstPerson = mc.options.getCameraType().isFirstPerson();
 
 		for (Player player : mc.level.players()) {
-			if (!player.isAlive() || !player.isUsingItem()) {
+			if (!player.isAlive()) {
 				continue;
 			}
-			if (!(player.getUseItem().getItem() instanceof FireflyResonantSwordItem)) {
+			boolean localUltCharge = (player == mc.player)
+					&& player.getMainHandItem().getItem() instanceof FireflyUltimateSwordItem
+					&& com.fireflysword.client.FireflyClientUltState.isUltCharging();
+			boolean rmbCharge = player.isUsingItem()
+					&& player.getUseItem().getItem() instanceof FireflyResonantSwordItem;
+			if (!localUltCharge && !rmbCharge) {
 				continue;
 			}
-			float chargeTicks = player.getTicksUsingItem() + partialTicks;
+			float chargeTicks = localUltCharge
+					? com.fireflysword.client.FireflyClientUltState.getChargeTicks(partialTicks)
+					: (player.getTicksUsingItem() + partialTicks);
 			if (chargeTicks < 0.8F) {
 				continue;
 			}
 			boolean isLocalFirstPerson = firstPerson && player == mc.player;
 			renderPlayerBodyAura(poseStack, buffer, camPos, camRot, player, chargeTicks, partialTicks, isLocalFirstPerson);
+			if (localUltCharge) {
+				renderLocalLandingBeacon(poseStack, buffer, camPos, mc, mc.player, chargeTicks, partialTicks);
+			}
+		}
+	}
+
+	/**
+	 * Renders a SAM Orbital Bombardment / Scorched Starlight Rift 3D landing indicator for the local player
+	 * at the exact `FireflyResonantCombat.resolveTargetPos(...)` detonation point (up to 120m on Tier 3 Ultimate,
+	 * 80~105m on Tier 2 Charged SA), shifting from icy cyan -> vivid SAM emerald -> radiant champagne gold on Just!
+	 */
+	private static void renderLocalLandingBeacon(
+			PoseStack poseStack,
+			MultiBufferSource.BufferSource buffer,
+			Vec3 camPos,
+			Minecraft mc,
+			LocalPlayer player,
+			float chargeTicks,
+			float partialTicks
+	) {
+		boolean isUltimate = com.fireflysword.client.FireflyClientUltState.isUltCharging()
+				|| player.getUseItem().getItem() instanceof FireflyUltimateSwordItem;
+		float ramp = Mth.clamp(chargeTicks / SA_CHARGE_TICKS, 0.0F, 1.0F);
+		float smooth = ramp * ramp * (3.0F - 2.0F * ramp);
+		boolean charged = chargeTicks >= SA_CHARGE_TICKS;
+		boolean inJust = chargeTicks >= JUST_START_TICKS && chargeTicks <= JUST_END_TICKS;
+		float justPulse = inJust ? (0.86F + 0.14F * Mth.sin((chargeTicks - JUST_START_TICKS) * 1.25F)) : 1.0F;
+
+		double range = isUltimate ? 120.0 : (inJust ? 105.0 : 80.0);
+		LivingEntity locked = FireflyClientControls.getLockedEntity(mc, player);
+		Vec3 epicenter = FireflyResonantCombat.resolveTargetPos(mc.level, player, locked, range);
+		Vec3 groundPos = FireflyResonantCombat.findGroundBelow(mc.level, epicenter, player, 256.0);
+
+		double dist = player.getEyePosition(partialTicks).distanceTo(groundPos);
+		float distScale = 1.0F + Mth.clamp(((float) dist - 18.0F) / 55.0F, 0.0F, 1.45F);
+		float alpha = Mth.clamp(chargeTicks / 2.8F, 0.0F, 1.0F) * (inJust ? 0.98F : (charged ? 0.88F : 0.68F));
+
+		int cR = inJust ? 255 : (charged ? 106 : 68);
+		int cG = inJust ? 232 : 252;
+		int cB = inJust ? 136 : (charged ? 208 : 236);
+
+		double gx = groundPos.x - camPos.x;
+		double gy = groundPos.y + 0.08 - camPos.y;
+		double gz = groundPos.z - camPos.z;
+
+		float innerR = (isUltimate ? Mth.lerp(smooth, 3.6F, 2.35F) : Mth.lerp(smooth, 2.6F, 1.75F)) * justPulse * distScale;
+		float outerR = (isUltimate ? Mth.lerp(smooth, 6.8F, 5.8F) : (inJust ? 5.1F : 4.5F)) * (isUltimate ? distScale : Math.min(1.35F, distScale));
+
+		// Pass 1: Frosted SAM crystal-glass ground target disc
+		VertexConsumer glassVc = buffer.getBuffer(FireflyRenderTypes.GLASS_CRYSTAL);
+		poseStack.pushPose();
+		poseStack.translate(gx, gy, gz);
+		poseStack.mulPose(Axis.YP.rotationDegrees(chargeTicks * (inJust ? 6.5F : 3.8F)));
+		renderChargeGlassRing(poseStack.last(), glassVc, innerR, 0.16F * distScale, 0.05F * distScale, cR, cG, cB, alpha * 0.85F);
+		poseStack.popPose();
+		buffer.endLastBatch();
+
+		// Pass 2: Volumetric additive SAM orbital reticle, inward chevrons & sky-splitting guide pillar!
+		VertexConsumer addVc = buffer.getBuffer(FireflyRenderTypes.ADDITIVE_LIGHT);
+		poseStack.pushPose();
+		poseStack.translate(gx, gy, gz);
+
+		// Inner contracting lock ring + 4 SAM tactical corner chevrons
+		poseStack.pushPose();
+		poseStack.mulPose(Axis.YP.rotationDegrees(chargeTicks * (inJust ? 6.5F : 3.8F)));
+		renderChargeRingAdditive(poseStack.last().pose(), addVc, innerR, 0.18F * distScale, cR, cG, cB, alpha);
+		renderLandingChevrons(poseStack.last().pose(), addVc, innerR * 1.06F, innerR * 1.52F, 0.16F * distScale, 4, cR, cG, cB, alpha);
+		poseStack.popPose();
+
+		// Outer domain / AOE calibration ring (+ 8 radial cataclysm markers on Tier 3 Ultimate!)
+		poseStack.pushPose();
+		poseStack.mulPose(Axis.YP.rotationDegrees(-chargeTicks * 2.4F));
+		renderChargeRingAdditive(poseStack.last().pose(), addVc, outerR, 0.15F * distScale, cR, cG, cB, alpha * 0.82F);
+		if (isUltimate) {
+			renderLandingChevrons(poseStack.last().pose(), addVc, outerR * 1.04F, outerR * 1.32F, 0.13F * distScale, 8, cR, cG, cB, alpha * 0.85F);
+		}
+		poseStack.popPose();
+
+		// Tall orbital laser guide pillar (+36m on Tier 3 Ultimate, +18m on Tier 2 SA) so 80~120m shots read effortlessly!
+		float pillarH = (isUltimate ? (28.0F + 10.0F * smooth) : (14.0F + 5.0F * smooth)) * Math.min(1.55F, distScale);
+		float pillarR = (isUltimate ? 0.34F : 0.22F) * (inJust ? 1.25F : 1.0F) * distScale;
+		renderLandingPillar(poseStack.last().pose(), addVc, pillarR, pillarH, cR, cG, cB, Math.round(alpha * (isUltimate ? 185.0F : 145.0F)));
+		renderLandingPillar(poseStack.last().pose(), addVc, pillarR * 0.40F, pillarH * 0.85F, 248, 255, 250, Math.round(alpha * 220.0F));
+
+		// Descending orbital calibration rings sliding down the sky pillar toward ground impact
+		int pulses = isUltimate ? 2 : 1;
+		for (int k = 0; k < pulses; k++) {
+			float drop = ((chargeTicks * 0.052F) + k * 0.5F) % 1.0F;
+			float ry = (1.0F - drop) * (pillarH * 0.52F) + 0.20F;
+			float rr = Mth.lerp(drop, innerR * 0.48F, innerR * 1.02F);
+			float rAlpha = alpha * Mth.sin(drop * (float) Math.PI) * 0.85F;
+			if (rAlpha > 0.04F) {
+				poseStack.pushPose();
+				poseStack.translate(0.0F, ry, 0.0F);
+				renderChargeRingAdditive(poseStack.last().pose(), addVc, rr, 0.12F * distScale, cR, cG, cB, rAlpha);
+				poseStack.popPose();
+			}
+		}
+
+		poseStack.popPose();
+		buffer.endLastBatch();
+	}
+
+	private static void renderLandingChevrons(
+			Matrix4f mat, VertexConsumer addVc,
+			float r0, float r1, float halfW, int count,
+			int r, int g, int b, float alpha
+	) {
+		int a = Math.round(alpha * 215.0F);
+		float rMid = Mth.lerp(0.36F, r0, r1);
+		for (int i = 0; i < count; i++) {
+			float ang = (float) (Math.PI * 2.0 * i / count);
+			float dx = Mth.cos(ang), dz = Mth.sin(ang);
+			float px = -dz * halfW, pz = dx * halfW;
+			GlassVfxHelper.emitAdditiveQuad(mat, addVc,
+					dx * r0, 0.015F, dz * r0, 248, 255, 250, a,
+					dx * rMid + px, 0.015F, dz * rMid + pz, r, g, b, a,
+					dx * r1, 0.015F, dz * r1, r, g, b, 0,
+					dx * rMid - px, 0.015F, dz * rMid - pz, r, g, b, a);
+		}
+	}
+
+	private static void renderLandingPillar(
+			Matrix4f mat, VertexConsumer addVc,
+			float radius, float height,
+			int r, int g, int b, int a
+	) {
+		int sides = 10;
+		for (int i = 0; i < sides; i++) {
+			float a0 = (float) (Math.PI * 2.0 * i / sides);
+			float a1 = (float) (Math.PI * 2.0 * (i + 1) / sides);
+			float x0 = Mth.cos(a0) * radius, z0 = Mth.sin(a0) * radius;
+			float x1 = Mth.cos(a1) * radius, z1 = Mth.sin(a1) * radius;
+			GlassVfxHelper.emitAdditiveQuad(mat, addVc,
+					x0, 0.0F, z0, r, g, b, a,
+					x0 * 0.45F, height, z0 * 0.45F, r, g, b, 0,
+					x1 * 0.45F, height, z1 * 0.45F, r, g, b, 0,
+					x1, 0.0F, z1, r, g, b, a);
 		}
 	}
 
@@ -370,6 +522,10 @@ public final class FireflyChargeVfxRenderer {
 	// =========================================================================
 
 	public static void renderFirstPersonScreenFlanks(RenderGuiEvent.Post event) {
+		if (!com.fireflysword.client.FireflyVfxSettings.chargeAura()) {
+			hudEnvelope = 0.0F;
+			return;
+		}
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
 		if (player == null || mc.options.hideGui || !mc.options.getCameraType().isFirstPerson()) {
@@ -381,13 +537,19 @@ public final class FireflyChargeVfxRenderer {
 		float dt = lastFrameMillis == 0L ? 0.016F : Mth.clamp((nowMs - lastFrameMillis) / 1000.0F, 0.001F, 0.08F);
 		lastFrameMillis = nowMs;
 
-		boolean charging = player.isAlive()
+		boolean ultCharge = player.isAlive()
+				&& player.getMainHandItem().getItem() instanceof FireflyUltimateSwordItem
+				&& com.fireflysword.client.FireflyClientUltState.isUltCharging();
+		boolean charging = ultCharge
+				|| (player.isAlive()
 				&& player.isUsingItem()
-				&& player.getUseItem().getItem() instanceof FireflyResonantSwordItem;
+				&& player.getUseItem().getItem() instanceof FireflyResonantSwordItem);
 
 		if (charging) {
 			float partialTicks = event.getPartialTick().getGameTimeDeltaPartialTick(true);
-			lastChargeTicks = player.getTicksUsingItem() + partialTicks;
+			lastChargeTicks = ultCharge
+					? com.fireflysword.client.FireflyClientUltState.getChargeTicks(partialTicks)
+					: (player.getTicksUsingItem() + partialTicks);
 			lastWasJust = lastChargeTicks >= JUST_START_TICKS && lastChargeTicks <= JUST_END_TICKS;
 			hudEnvelope = Math.min(1.0F, hudEnvelope + dt * 7.5F);
 		} else {

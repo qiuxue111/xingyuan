@@ -14,6 +14,7 @@ import com.fireflysword.core.FireflySwingState.SwingSnapshot;
 import com.fireflysword.core.FireflyWeaponPowerScanner;
 import com.fireflysword.item.FireflySwordItem;
 import com.fireflysword.item.FireflyUltimateSwordItem;
+import com.fireflysword.network.FireflyUltPrimePayload;
 import com.fireflysword.registry.ModEntities;
 import com.fireflysword.registry.ModItems;
 import com.fireflysword.registry.ModParticles;
@@ -31,6 +32,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterNamedRenderTypesEvent;
@@ -139,6 +141,7 @@ public final class FireflySwordClient {
 	@SubscribeEvent
 	public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
 		event.register(FireflyClientControls.KEY_SAM_DODGE);
+		event.register(FireflyClientControls.KEY_ULTIMATE);
 	}
 
 	@SubscribeEvent
@@ -148,6 +151,7 @@ public final class FireflySwordClient {
 
 	@SubscribeEvent
 	public static void onClientLogin(ClientPlayerNetworkEvent.LoggingIn event) {
+		FireflyClientUltState.reset();
 		FireflyWeaponPowerScanner.rescan();
 	}
 

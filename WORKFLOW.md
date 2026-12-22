@@ -11,7 +11,7 @@
 
 ## 管线 A：纯程序化武器建模与贴图管线
 
-适用项目：`firefly_sword`、`castorice_scythe_mesh`、`castorice_scythe_voxel`、`cyrene_bow`、`modao_qianren`
+适用项目：`firefly_sword`、`castorice_scythe_mesh`、`castorice_scythe_voxel`、`cyrene_bow`、`modao_qianren`、`miku_twinblades`
 
 ### 设计思路
 传统手工在 Blockbench 里拉高精曲面或数百个斜角零件非常耗时，且迭代修改困难。本仓库采用 **“代码定义几何 + 程序化绘制贴图 + 自动化回读审计”** 的工作流：
@@ -23,6 +23,7 @@
      - 遐蝶镰刀方块版：`assets-pipeline/castorice_scythe_voxel/scripts/sculpt.py` + `export.py`
      - 昔涟之弓与天空雕塑：`assets-pipeline/cyrene_bow/scripts/sculpt_bow.py` + `sculpt_infinity_sky.py`
      - 魔刀千刃（含 8 种独立紫晶碎片）：`assets-pipeline/modao_qianren/scripts/build_obj.py` + `build_lowpoly.py`
+     - 初音未来苍律短唐刀 & 双大葱拟态：`assets-pipeline/miku_twinblades/scripts/build_obj.py` + `build_leek_blockbench.py` + `make_mod_assets.py`（同步程序化合成 `.ogg` 挥砍/接刃音效）
    - **双通道分离导出**：将不透明主体（如刀柄、花托、弓脊）与半透明/自发光部分（如光剑刃、晶刃、晶翼、紫晶碎刃）拆成独立的 `.obj` / `.mtl`，便于游戏内分别设置材质通道和 Iris 光影双 Pass 泛光。
 2. **程序化图集与特效纹理（Python Pillow / Node `@napi-rs/canvas`）**：
    - 直接按 UV 坐标绘制渐变、晶体折面（如魔刀千刃的 Voronoi 碎裂晶面 `crystal_material.py`）、金属高光、GUI 图标、斩击帧动画与粒子贴图：
@@ -70,7 +71,7 @@ npm install
 ## 管线 C：NeoForge 1.21.1 模组工程与合集打包
 
 ### 架构共性
-5 个 NeoForge 1.21.1 模组采用统一的现代化 NeoForge (`net.neoforged.moddev 2.0.88`, JDK 21) 分层结构：
+6 个 NeoForge 1.21.1 模组采用统一的现代化 NeoForge (`net.neoforged.moddev 2.0.88`, JDK 21) 分层结构：
 - `registry/`：物品、实体、粒子、创造模式物品栏、盔甲材质注册
 - `item/`：武器/装备物品定义（多阶切换、右键技能、按键蓄力）
 - `core/`：战斗状态机、连招关键帧插值轨道（`KeyframeTrack`）、伤害与扫描逻辑（**基本无版本依赖**）
@@ -79,8 +80,8 @@ npm install
 - `client/mixin/`：第一/第三人称手持姿态、攻击挥动动画与 `ItemRenderer` 双 Pass Iris HDR 泛光注入
 - `client/renderer/`：自定义实体渲染器、`RenderType` 封装、OBJ 加载器与零硬依赖反射式 `IrisCompat`
 
-### 四合一 Jar-in-Jar 打包
-`mods/neoforge-1.21.1/modao_qianren` 同时承担合集总包角色：
-- `src/main/resources/META-INF/jarjar/metadata.json` 声明内嵌的三个子模组版本；
+### 「星愿」六合一 Jar-in-Jar 打包
+`mods/neoforge-1.21.1/modao_qianren` 同时承担合集总包（`mod_name=星愿`）与统一特效配置中心（`ArsenalVfxConfig` / `ArsenalVfxScreen`）角色：
+- `src/main/resources/META-INF/jarjar/metadata.json` 声明内嵌的 5 个子模组版本（流萤光剑、遐蝶镰刀、昔涟之弓、临战爱丽丝武装、初音未来苍律双刃）；
 - `build.gradle` 在打包 `jar` 时自动将 `bundled_mods/*.jar` 打入 `META-INF/jarjar/`；
-- 运行根目录的 `.\build-all.ps1` 即可从纯源码一键完成全套编译与合集封装。
+- 运行根目录的 `.\build-all.ps1` 即可从纯源码一键完成全套编译与六合一封装。

@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Cached library of all modular Aris character and gear OBJ meshes, reloaded cleanly on F3+T.
+ * Cached library of the 13 lightweight floating Aris Gear OBJ meshes (Steve/YSM floating mode only).
  */
 public final class ArisMeshLibrary implements ResourceManagerReloadListener {
     public static final ArisMeshLibrary INSTANCE = new ArisMeshLibrary();
@@ -36,20 +36,11 @@ public final class ArisMeshLibrary implements ResourceManagerReloadListener {
     private synchronized void ensureLoaded(ResourceManager rm) {
         if (loaded) return;
         String[] keys = {
-                // Articulated Aris character
-                "character/aris_torso",
-                "character/aris_head",
-                "character/aris_hair_tail_l",
-                "character/aris_hair_tail_r",
-                "character/aris_arm_l",
-                "character/aris_arm_r",
-                "character/aris_leg_l",
-                "character/aris_leg_r",
-                // Helmet slot
+                // Helmet slot (floating halo + twin cyber ears)
                 "gear_parts/gear_halo",
                 "gear_parts/gear_headset_l",
                 "gear_parts/gear_headset_r",
-                // Chestplate slot
+                // Chestplate slot (floating backpack + twin wings + twin rail-cannons + missile pods)
                 "gear_parts/gear_backpack_core",
                 "gear_parts/gear_wing_l",
                 "gear_parts/gear_wing_r",
@@ -57,16 +48,9 @@ public final class ArisMeshLibrary implements ResourceManagerReloadListener {
                 "gear_parts/gear_cannon_r",
                 "gear_parts/gear_missilepod_l",
                 "gear_parts/gear_missilepod_r",
-                "gear_parts/gear_chest_plate",
-                "gear_parts/gear_arm_bracer_l",
-                "gear_parts/gear_arm_bracer_r",
-                // Leggings slot
+                // Leggings slot (floating waist wings)
                 "gear_parts/gear_waist_wings",
-                "gear_parts/gear_knee_thruster_l",
-                "gear_parts/gear_knee_thruster_r",
-                // Boots slot (Aris fitted boots + Steve pure vernier jet pods)
-                "gear_parts/gear_boot_l",
-                "gear_parts/gear_boot_r",
+                // Boots slot (floating heel vernier jet thruster pods)
                 "gear_parts/gear_thruster_pod_l",
                 "gear_parts/gear_thruster_pod_r",
         };
@@ -74,7 +58,7 @@ public final class ArisMeshLibrary implements ResourceManagerReloadListener {
             meshes.put(key, ArisObjMesh.load(rm, key + ".obj"));
         }
         loaded = true;
-        ArisGearMod.LOGGER.info("Loaded {} modular Aris Gear OBJ meshes.", meshes.size());
+        ArisGearMod.LOGGER.info("Loaded {} floating Aris Gear OBJ meshes.", meshes.size());
     }
 
     public ArisObjMesh get(String key) {

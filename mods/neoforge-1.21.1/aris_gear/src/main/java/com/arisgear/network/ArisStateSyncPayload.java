@@ -14,8 +14,12 @@ public record ArisStateSyncPayload(
         int maxTicks,
         boolean flying,
         boolean fullSet,
-        boolean arisAvatarMode,
-        boolean steveBootsVisible
+        boolean steveBootsVisible,
+        boolean ysmMorphed,
+        int speedStage,
+        int boostPct,
+        int targetSpeedDeci,
+        int accelTicks
 ) implements CustomPacketPayload {
 
     public static final Type<ArisStateSyncPayload> TYPE =
@@ -28,6 +32,10 @@ public record ArisStateSyncPayload(
             int energyTicks = ByteBufCodecs.VAR_INT.decode(buf);
             int maxTicks = ByteBufCodecs.VAR_INT.decode(buf);
             byte flags = buf.readByte();
+            int speedStage = buf.readByte() & 0xFF;
+            int boostPct = buf.readByte() & 0xFF;
+            int targetSpeedDeci = ByteBufCodecs.VAR_INT.decode(buf);
+            int accelTicks = ByteBufCodecs.VAR_INT.decode(buf);
             return new ArisStateSyncPayload(
                     entityId,
                     energyTicks,
@@ -35,7 +43,11 @@ public record ArisStateSyncPayload(
                     (flags & 1) != 0,
                     (flags & 2) != 0,
                     (flags & 4) != 0,
-                    (flags & 8) != 0
+                    (flags & 8) != 0,
+                    speedStage,
+                    boostPct,
+                    targetSpeedDeci,
+                    accelTicks
             );
         }
 
@@ -47,9 +59,13 @@ public record ArisStateSyncPayload(
             byte flags = 0;
             if (val.flying) flags |= 1;
             if (val.fullSet) flags |= 2;
-            if (val.arisAvatarMode) flags |= 4;
-            if (val.steveBootsVisible) flags |= 8;
+            if (val.steveBootsVisible) flags |= 4;
+            if (val.ysmMorphed) flags |= 8;
             buf.writeByte(flags);
+            buf.writeByte(val.speedStage & 0xFF);
+            buf.writeByte(val.boostPct & 0xFF);
+            ByteBufCodecs.VAR_INT.encode(buf, val.targetSpeedDeci);
+            ByteBufCodecs.VAR_INT.encode(buf, val.accelTicks);
         }
     };
 
@@ -66,8 +82,12 @@ public record ArisStateSyncPayload(
                         payload.maxTicks(),
                         payload.flying(),
                         payload.fullSet(),
-                        payload.arisAvatarMode(),
-                        payload.steveBootsVisible()
+                        payload.steveBootsVisible(),
+                        payload.ysmMorphed(),
+                        payload.speedStage(),
+                        payload.boostPct(),
+                        payload.targetSpeedDeci(),
+                        payload.accelTicks()
                 )
         ));
     }

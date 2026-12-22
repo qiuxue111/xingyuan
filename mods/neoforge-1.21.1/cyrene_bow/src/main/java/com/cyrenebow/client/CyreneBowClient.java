@@ -1,6 +1,8 @@
 package com.cyrenebow.client;
 
 import com.cyrenebow.CyreneBowMod;
+import com.cyrenebow.client.renderer.CyreneBowDrawRenderer;
+import com.cyrenebow.client.renderer.CyreneChargeLandingRenderer;
 import com.cyrenebow.client.renderer.CyreneInfinitySkyMesh;
 import com.cyrenebow.client.renderer.CyreneItemDecorator;
 import com.cyrenebow.client.renderer.CyreneRenderTypes;
@@ -13,6 +15,8 @@ import com.cyrenebow.core.ClientRecollectionState;
 import com.cyrenebow.core.CyrenePowerScanner;
 import com.cyrenebow.item.CyreneBowOriginItem;
 import com.cyrenebow.network.CastDomainPayload;
+import com.cyrenebow.network.CyreneAimSyncPayload;
+import com.cyrenebow.network.CyreneUltPrimePayload;
 import com.cyrenebow.registry.ModEntities;
 import com.cyrenebow.registry.ModItems;
 import com.cyrenebow.util.CyreneTextGradient;
@@ -38,6 +42,7 @@ import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterNamedRenderTypesEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
@@ -48,6 +53,13 @@ public final class CyreneBowClient {
             "key.cyrene_bow.elysium_domain",
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_X,
+            "key.categories.cyrene_bow"
+    );
+
+    public static final KeyMapping KEY_ULTIMATE = new KeyMapping(
+            "key.cyrene_bow.ultimate",
+            InputConstants.Type.MOUSE,
+            GLFW.GLFW_MOUSE_BUTTON_5,
             "key.categories.cyrene_bow"
     );
 
@@ -65,8 +77,16 @@ public final class CyreneBowClient {
 
     private static void registerPullingPredicate(Item bowItem) {
         ItemProperties.register(bowItem, CyreneBowMod.id("pulling"),
-                (stack, level, entity, seed) ->
-                        (entity != null && entity.isUsingItem() && entity.getUseItem() == stack) ? 1.0F : 0.0F);
+                (stack, level, entity, seed) -> {
+                    if (entity == null) return 0.0F;
+                    if (entity.isUsingItem() && entity.getUseItem() == stack) return 1.0F;
+                    if (entity == Minecraft.getInstance().player
+                            && CyreneClientUltState.isUltCharging()
+                            && entity.getMainHandItem() == stack) {
+                        return 1.0F;
+                    }
+                    return 0.0F;
+                });
     }
 
     @SubscribeEvent
@@ -112,6 +132,7 @@ public final class CyreneBowClient {
     @SubscribeEvent
     public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(KEY_ELYSIUM_DOMAIN);
+        event.register(KEY_ULTIMATE);
     }
 
     @SubscribeEvent
@@ -119,7 +140,19 @@ public final class CyreneBowClient {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null) {
             CyrenePrecisionBar.onAttackReleased();
+            if (CyreneClientUltState.isUltCharging()) {
+                CyreneClientUltState.clearCharging();
+                if (mc.player != null) {
+                    PacketDistributor.sendToServer(new CyreneUltPrimePayload(CyreneUltPrimePayload.ACTION_CANCEL));
+                }
+            }
+            if (mc.player == null || !mc.player.isUsingItem()) {
+                CyrenePrecisionBar.onUseEnded();
+            }
             return;
+        }
+        if (!mc.player.isUsingItem()) {
+            CyrenePrecisionBar.onUseEnded();
         }
         while (KEY_ELYSIUM_DOMAIN.consumeClick()) {
             if (mc.player.getMainHandItem().getItem() instanceof CyreneBowOriginItem
@@ -127,7 +160,64 @@ public final class CyreneBowClient {
                 PacketDistributor.sendToServer(new CastDomainPayload(true));
             }
         }
+        // Mouse Side Button 5 Ultimate Charge (Hold -> Release to cast 《诗的「◦」誓约的「∞」》!)
+        boolean holdingTier3Ult = mc.player.getMainHandItem().getItem() instanceof CyreneBowOriginItem heldBow
+                && heldBow.getTier() >= 3
+                && ClientRecollectionState.isUltimateReady();
+        CyreneBowOriginItem tier3Bow = holdingTier3Ult ? (CyreneBowOriginItem) mc.player.getMainHandItem().getItem() : null;
+        boolean ultDown = holdingTier3Ult && isKeyHeld(mc, KEY_ULTIMATE);
+        if (ultDown) {
+            if (!CyreneClientUltState.isUltCharging()) {
+                CyreneClientUltState.startUltCharging();
+                PacketDistributor.sendToServer(new CyreneUltPrimePayload(CyreneUltPrimePayload.ACTION_START));
+                mc.player.playSound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, 0.55F, 1.80F);
+            } else {
+                int ticks = CyreneClientUltState.tickUltCharging();
+                if (tier3Bow != null && ticks == tier3Bow.getUltimateDrawTicks()) {
+                    mc.player.playSound(net.minecraft.sounds.SoundEvents.BEACON_ACTIVATE, 0.72F, 1.55F);
+                }
+            }
+        } else if (CyreneClientUltState.isUltCharging()) {
+            int held = CyreneClientUltState.finishUltCharging();
+            if (tier3Bow != null && held >= tier3Bow.getUltimateDrawTicks()) {
+                var landing = CyreneClientAimHelper.resolveScreenCenterUltimateLanding(mc);
+                if (landing != null) {
+                    var g = landing.groundPos();
+                    PacketDistributor.sendToServer(new CyreneUltPrimePayload(
+                            CyreneUltPrimePayload.ACTION_RELEASE, true, g.x, g.y, g.z
+                    ));
+                } else {
+                    PacketDistributor.sendToServer(new CyreneUltPrimePayload(CyreneUltPrimePayload.ACTION_RELEASE));
+                }
+            } else {
+                PacketDistributor.sendToServer(new CyreneUltPrimePayload(CyreneUltPrimePayload.ACTION_CANCEL));
+            }
+        }
+        // Keep exact screen-center crosshair point synced to server while holding/drawing Cyrene's Bow!
+        boolean holdingAnyBow = mc.player.getMainHandItem().getItem() instanceof CyreneBowOriginItem
+                || mc.player.getOffhandItem().getItem() instanceof CyreneBowOriginItem;
+        if (holdingAnyBow && (mc.player.isUsingItem() || CyreneClientUltState.isUltCharging() || (mc.player.tickCount & 1) == 0)) {
+            var aimPt = CyreneClientAimHelper.resolveScreenCenterAimPoint(mc, 72.0);
+            if (aimPt != null) {
+                PacketDistributor.sendToServer(new CyreneAimSyncPayload(aimPt.x, aimPt.y, aimPt.z));
+            }
+        }
         CyrenePrecisionBar.tickHoldFire(mc);
+    }
+
+    private static boolean isKeyHeld(Minecraft mc, KeyMapping key) {
+        if (mc.screen != null) {
+            return false;
+        }
+        InputConstants.Key bound = key.getKey();
+        if (bound.getValue() == InputConstants.UNKNOWN.getValue()) {
+            return false;
+        }
+        long win = mc.getWindow().getWindow();
+        if (bound.getType() == InputConstants.Type.MOUSE) {
+            return GLFW.glfwGetMouseButton(win, bound.getValue()) == GLFW.GLFW_PRESS;
+        }
+        return GLFW.glfwGetKey(win, bound.getValue()) == GLFW.GLFW_PRESS;
     }
 
     @SubscribeEvent
@@ -144,6 +234,11 @@ public final class CyreneBowClient {
         CyreneHudOverlay.render(event.getGuiGraphics());
     }
 
+    @SubscribeEvent
+    public static void onRenderLevelStage(RenderLevelStageEvent event) {
+        CyreneChargeLandingRenderer.renderWorldLandingPreview(event);
+    }
+
     /**
      * Captures Left-Click press & release while holding Right-Click infinite charge on Tier 2 / Tier 3 Cyrene's Bow
      * WITHOUT interrupting Right-Click charging! Supports both single-click and continuous hold-fire (0.5s/shot).
@@ -157,6 +252,10 @@ public final class CyreneBowClient {
             return;
         }
         if (event.getAction() != GLFW.GLFW_PRESS || mc.screen != null) return;
+        if (mc.player != null && mc.player.isUsingItem() && CyreneClientUltState.isUltCharging()) {
+            event.setCanceled(true);
+            return;
+        }
         if (CyrenePrecisionBar.tryTriggerStreamOnLeftClick(mc)) {
             event.setCanceled(true);
         }
@@ -177,6 +276,7 @@ public final class CyreneBowClient {
     @SubscribeEvent
     public static void onClientLogin(ClientPlayerNetworkEvent.LoggingIn event) {
         ClientRecollectionState.reset();
+        CyreneClientUltState.reset();
         CyrenePrecisionBar.reset();
         CyreneInfinitySkyMesh.invalidate();
         CyrenePowerScanner.rescan();
@@ -185,7 +285,9 @@ public final class CyreneBowClient {
     @SubscribeEvent
     public static void onClientLogout(ClientPlayerNetworkEvent.LoggingOut event) {
         ClientRecollectionState.reset();
+        CyreneClientUltState.reset();
         CyrenePrecisionBar.reset();
+        CyreneBowDrawRenderer.clearChargeScaleCache();
         InfinityNovaRenderer.clearCache();
     }
 

@@ -59,6 +59,9 @@ public class CyreneBowOriginItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (level.isClientSide) {
+            com.cyrenebow.client.CyreneClientUltState.onUseStart(false);
+        }
         player.startUsingItem(hand);
         if (!level.isClientSide && player instanceof ServerPlayer sp) {
             CyreneCombatEngine.onChargeStarted(sp);
@@ -79,7 +82,8 @@ public class CyreneBowOriginItem extends Item {
                 sl.playSound(null, sp.getX(), sp.getY(), sp.getZ(),
                         SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 0.45F, 1.75F);
             }
-            if (getTier() >= 3 && usedTicks == getUltimateDrawTicks() && CyreneCombatEngine.canCastUltimate(sp)) {
+            if (getTier() >= 3 && usedTicks == getUltimateDrawTicks()
+                    && CyreneCombatEngine.isUltimateCharging(sp) && CyreneCombatEngine.canCastUltimate(sp)) {
                 sl.playSound(null, sp.getX(), sp.getY(), sp.getZ(),
                         SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.70F, 1.55F);
             }
@@ -92,11 +96,11 @@ public class CyreneBowOriginItem extends Item {
             return;
         }
         int usedTicks = getUseDuration(stack, entity) - timeCharged;
-        if (usedTicks < 3) {
+        if (level.isClientSide) {
             return;
         }
         float power = Mth.clamp(usedTicks / (float) getFullDrawTicks(), 0.25F, 1.0F);
-        if (!level.isClientSide && level instanceof ServerLevel sl && player instanceof ServerPlayer sp) {
+        if (level instanceof ServerLevel sl && player instanceof ServerPlayer sp) {
             CyreneCombatEngine.onBowRelease(sl, sp, this, usedTicks, power);
         }
     }

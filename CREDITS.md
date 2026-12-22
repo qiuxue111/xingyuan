@@ -33,7 +33,7 @@
   1. 编写 Blender 无头自动化拆件脚本 `src/build_aris_mesh.py`，将原模型按人体关节、四件套护甲槽位及 18 个细粒度可动子件拆分为 42 个 Minecraft 坐标系 OBJ；
   2. 自动为所有护甲薄壳开放背面补齐 3.2mm 深色内衬与封边，剔除原网格中紧贴上臂的 54 面皮肤过渡面及嘴部白色遮片；
   3. 重修面部贴图与双模式挂点配置 `aris_gear_mounts.json`（同时支持原版史蒂夫浮游装甲与爱丽丝贴合模式）；
-  4. 原创编写 NeoForge 1.21.1 飞行控制、客户端状态同步、OBJ 加载器、浮游装备层与尾焰渲染器（19 个 Java 类，2,414 行代码）。
+  4. 原创编写 NeoForge 1.21.1 飞行控制、客户端状态同步、OBJ 加载器、浮游装备层、超新星主炮模型（`aris_supernova_railgun.obj`）、世界对比度 GLSL 着色器与尾焰渲染器（55 个 Java 类，13,906 行代码），并内嵌通过 `ysm-ai-engine` 程序化生成的 Q 版素体包 `aris_chibi.zip`（CC-BY-NC-SA 4.0，不含原 `.blend` 资产）。
 
 ---
 
@@ -47,6 +47,7 @@
 | **遐蝶镰刀主体** (`castorice_scythe`) | Python 截面放样曲面建模 + Node Canvas 程序化图集绘制（另含纯方块版） | 米哈游 / HoYoverse（《崩坏：星穹铁道》遐蝶） |
 | **昔涟之弓 & 「∞」天空雕塑** (`cyrene_bow`) | Python 纯程序化曲面建模与虹彩晶翼贴图生成 | 米哈游 / HoYoverse（《崩坏：星穹铁道》昔涟） |
 | **魔刀千刃** (`modao_qianren`) | Python 纯程序化唐刀+8 种独立碎刃建模与 Voronoi 紫晶材质生成 | 啊哈娱乐 / 小疯映画（《刺客伍六七》） |
+| **初音未来·苍律短唐刀双刃 & 双大葱** (`miku_twinblades`) | Python 纯程序化三通道短唐刀 OBJ + 16 帧动态流光贴图 + Blockbench 原版方块大葱 + 程序合成 `.ogg` 音效 | Crypton Future Media, Inc.（初音未来 / Hatsune Miku） |
 
 ---
 

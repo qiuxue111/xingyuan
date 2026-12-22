@@ -1,7 +1,9 @@
 package com.fireflysword.client;
 
 import com.fireflysword.item.FireflySwordItem;
+import com.fireflysword.item.FireflyUltimateSwordItem;
 import com.fireflysword.network.DodgeDashPayload;
+import com.fireflysword.network.FireflyUltPrimePayload;
 import com.fireflysword.network.LockOnSyncPayload;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -12,7 +14,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
@@ -35,6 +39,13 @@ public final class FireflyClientControls {
 			"key.categories.firefly_sword"
 	);
 
+	public static final KeyMapping KEY_ULTIMATE = new KeyMapping(
+			"key.firefly_sword.ultimate",
+			InputConstants.Type.MOUSE,
+			GLFW.GLFW_MOUSE_BUTTON_5,
+			"key.categories.firefly_sword"
+	);
+
 	private static final double LOCK_ACQUIRE_RANGE = 64.0;
 	private static final double LOCK_KEEP_RANGE = 72.0;
 
@@ -49,6 +60,10 @@ public final class FireflyClientControls {
 		return lockedEntityId;
 	}
 
+	public static LivingEntity getLockedEntity(Minecraft mc, LocalPlayer player) {
+		return resolveValidTarget(mc, player, lockedEntityId, LOCK_KEEP_RANGE);
+	}
+
 	public static void onClientTick() {
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
@@ -58,6 +73,32 @@ public final class FireflyClientControls {
 		}
 
 		boolean holdingSword = player.getMainHandItem().getItem() instanceof FireflySwordItem;
+		boolean holdingTier3 = player.getMainHandItem().getItem() instanceof FireflyUltimateSwordItem;
+
+		// 0. Mouse Side Button 5 Ultimate Charge (Hold -> Release to cast Tier 3 Scorched Star Apocalypse!)
+		boolean ultDown = holdingTier3 && isKeyHeld(mc, KEY_ULTIMATE);
+		if (ultDown) {
+			if (!FireflyClientUltState.isUltCharging()) {
+				FireflyClientUltState.startCharging();
+				PacketDistributor.sendToServer(new FireflyUltPrimePayload(FireflyUltPrimePayload.ACTION_START));
+			} else {
+				int ticks = FireflyClientUltState.tickCharging();
+				if (ticks == 10) {
+					player.playSound(SoundEvents.BEACON_ACTIVATE, 0.70F, 1.45F);
+				} else if (ticks == 14) {
+					player.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1.05F, 1.85F);
+				}
+			}
+		} else if (FireflyClientUltState.isUltCharging()) {
+			int held = FireflyClientUltState.finishCharging();
+			if (holdingTier3 && held >= 10) {
+				player.swing(InteractionHand.MAIN_HAND, true);
+				PacketDistributor.sendToServer(new FireflyUltPrimePayload(FireflyUltPrimePayload.ACTION_RELEASE));
+			} else {
+				PacketDistributor.sendToServer(new FireflyUltPrimePayload(FireflyUltPrimePayload.ACTION_CANCEL));
+			}
+		}
+
 		if (!holdingSword) {
 			clearLock(true);
 			while (KEY_SAM_DODGE.consumeClick()) {
@@ -85,6 +126,21 @@ public final class FireflyClientControls {
 			float strafe = player.input != null ? player.input.leftImpulse : 0.0F;
 			PacketDistributor.sendToServer(new DodgeDashPayload(forward, strafe, sneaking));
 		}
+	}
+
+	private static boolean isKeyHeld(Minecraft mc, KeyMapping key) {
+		if (mc.screen != null) {
+			return false;
+		}
+		InputConstants.Key bound = key.getKey();
+		if (bound.getValue() == InputConstants.UNKNOWN.getValue()) {
+			return false;
+		}
+		long win = mc.getWindow().getWindow();
+		if (bound.getType() == InputConstants.Type.MOUSE) {
+			return GLFW.glfwGetMouseButton(win, bound.getValue()) == GLFW.GLFW_PRESS;
+		}
+		return GLFW.glfwGetKey(win, bound.getValue()) == GLFW.GLFW_PRESS;
 	}
 
 	/**

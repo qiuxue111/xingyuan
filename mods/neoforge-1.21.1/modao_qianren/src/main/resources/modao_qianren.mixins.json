@@ -4,10 +4,13 @@
   "package": "com.modaoqianren.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "ArsenalItemEntityRendererMixin",
+    "ArsenalOutlineItemRendererMixin",
     "ModaoItemInHandRendererMixin",
     "ModaoHumanoidModelMixin",
     "ModaoItemRendererMixin",
-    "ModaoLivingEntitySwingMixin"
+    "ModaoLivingEntitySwingMixin",
+    "ModaoLocalPlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

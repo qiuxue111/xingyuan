@@ -1,9 +1,12 @@
 package com.castoricescythe.client;
 
 import com.castoricescythe.client.renderer.CastoriceRenderTypes;
+import com.castoricescythe.core.CastoriceSwingState;
 import com.castoricescythe.item.CastoriceScytheItem;
+import com.castoricescythe.item.CastoriceThanatosScytheItem;
 import com.castoricescythe.network.ButterflyStepPayload;
 import com.castoricescythe.network.CastoriceLockOnPayload;
+import com.castoricescythe.network.CastoriceUltPrimePayload;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -12,7 +15,9 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
@@ -36,6 +41,13 @@ public final class CastoriceClientControls {
             "key.categories.castorice_scythe"
     );
 
+    public static final KeyMapping KEY_ULTIMATE = new KeyMapping(
+            "key.castorice_scythe.ultimate",
+            InputConstants.Type.MOUSE,
+            GLFW.GLFW_MOUSE_BUTTON_5,
+            "key.categories.castorice_scythe"
+    );
+
     private static final double LOCK_ACQUIRE_RANGE = 64.0;
     private static final double LOCK_KEEP_RANGE = 72.0;
 
@@ -46,6 +58,10 @@ public final class CastoriceClientControls {
     private CastoriceClientControls() {
     }
 
+    public static LivingEntity getLockedEntity(Minecraft mc, LocalPlayer player) {
+        return resolveValidTarget(mc, player, lockedEntityId, LOCK_KEEP_RANGE);
+    }
+
     public static void onClientTick() {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
@@ -54,6 +70,33 @@ public final class CastoriceClientControls {
             return;
         }
         boolean holdingScythe = player.getMainHandItem().getItem() instanceof CastoriceScytheItem;
+        boolean holdingTier3 = player.getMainHandItem().getItem() instanceof CastoriceThanatosScytheItem;
+
+        // 0. Mouse Side Button 5 Ultimate Charge (Hold -> Release to unleash Tier 3 Lost Netherland!)
+        boolean ultDown = holdingTier3 && isKeyHeld(mc, KEY_ULTIMATE);
+        if (ultDown) {
+            if (!CastoriceClientUltState.isUltCharging()) {
+                CastoriceClientUltState.startCharging();
+                PacketDistributor.sendToServer(new CastoriceUltPrimePayload(CastoriceUltPrimePayload.ACTION_START));
+            } else {
+                int ticks = CastoriceClientUltState.tickCharging();
+                if (ticks == 10) {
+                    player.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.75F, 1.30F);
+                } else if (ticks == 14) {
+                    player.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.95F, 1.85F);
+                }
+            }
+        } else if (CastoriceClientUltState.isUltCharging()) {
+            int held = CastoriceClientUltState.finishCharging();
+            if (holdingTier3 && held >= 10) {
+                CastoriceSwingState.triggerChargedCleave(player.getId(), false);
+                player.swing(InteractionHand.MAIN_HAND, true);
+                PacketDistributor.sendToServer(new CastoriceUltPrimePayload(CastoriceUltPrimePayload.ACTION_RELEASE));
+            } else {
+                PacketDistributor.sendToServer(new CastoriceUltPrimePayload(CastoriceUltPrimePayload.ACTION_CANCEL));
+            }
+        }
+
         if (!holdingScythe) {
             clearLock(true);
             while (KEY_BUTTERFLY_STEP.consumeClick()) {
@@ -79,6 +122,21 @@ public final class CastoriceClientControls {
             float strafe = player.input != null ? player.input.leftImpulse : 0.0F;
             PacketDistributor.sendToServer(new ButterflyStepPayload(forward, strafe, sneaking));
         }
+    }
+
+    private static boolean isKeyHeld(Minecraft mc, KeyMapping key) {
+        if (mc.screen != null) {
+            return false;
+        }
+        InputConstants.Key bound = key.getKey();
+        if (bound.getValue() == InputConstants.UNKNOWN.getValue()) {
+            return false;
+        }
+        long win = mc.getWindow().getWindow();
+        if (bound.getType() == InputConstants.Type.MOUSE) {
+            return GLFW.glfwGetMouseButton(win, bound.getValue()) == GLFW.GLFW_PRESS;
+        }
+        return GLFW.glfwGetKey(win, bound.getValue()) == GLFW.GLFW_PRESS;
     }
 
     public static void onRenderFramePre() {

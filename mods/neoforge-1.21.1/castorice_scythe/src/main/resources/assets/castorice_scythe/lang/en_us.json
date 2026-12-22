@@ -1,6 +1,7 @@
 {
   "key.categories.castorice_scythe": "Castorice's Scythe",
   "key.castorice_scythe.butterfly_step": "Butterfly Step (Blink Dodge)",
+  "key.castorice_scythe.ultimate": "Cast Ultimate [Lost Netherland] (Hold)",
   "entity.castorice_scythe.scythe_crescent": "Amethyst Crescent Wave",
   "entity.castorice_scythe.nether_butterfly": "Homing Nether Butterfly",
   "entity.castorice_scythe.nether_rift": "Spider-Lily Nether Sigil",
@@ -15,7 +16,7 @@
   "item.castorice_scythe.castorice_scythe_pollux.skill_tip": "RMB: Twin Crescents / Hold [Void-Cleft Dragon Eye] · C: Butterfly Step · Shift: Lock-On",
   "item.castorice_scythe.castorice_scythe_thanatos": "Castorice's Final Scythe \"Lost Netherland\"",
   "item.castorice_scythe.castorice_scythe_thanatos.tooltip": "Final Form · Lost Netherland",
-  "item.castorice_scythe.castorice_scythe_thanatos.skill_tip": "RMB: Final Crescents / Hold [Lost Netherland] · C: Butterfly Step · Shift: Lock-On",
+  "item.castorice_scythe.castorice_scythe_thanatos.skill_tip": "RMB: Final Crescents / Hold [Void-Cleft] · Hold Mouse5: [Lost Netherland] · C: Step · Shift: Lock",
   "castorice_scythe.tooltip.power_sync": "✦ Modpack Power Sync: Top [%s] %s ATK -> This Tier %s ATK (%s, min %s)",
   "castorice_scythe.tooltip.mooncocoon_line": "✦ Passive: Mooncocoon",
   "castorice_scythe.tooltip.pollux_domain_line": "✦ Charged Skill: Void-Cleft Dragon Eye",

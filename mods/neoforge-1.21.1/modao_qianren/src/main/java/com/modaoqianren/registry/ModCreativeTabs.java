@@ -15,7 +15,8 @@ import java.util.List;
 
 /**
  * Dedicated unified Creative Mode Tab ("星穹 · 千刃武库") bringing together all 12 tiered weapons
- * from Firefly Sword, Castorice's Scythe, Thousand Demon Daggers, and Cyrene's Bow in one convenient tab!
+ * (Firefly Sword, Castorice's Scythe, Thousand Demon Daggers, Cyrene's Bow) and the 5 Aris Armed Gear
+ * floating armor + Sword of Light Railgun items in one convenient tab!
  */
 public final class ModCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
@@ -37,7 +38,20 @@ public final class ModCreativeTabs {
             // Cyrene's Bow (昔涟之弓 · 一/二/三阶)
             "cyrene_bow:cyrene_bow_origin",
             "cyrene_bow:cyrene_bow_elysium",
-            "cyrene_bow:cyrene_bow_infinity"
+            "cyrene_bow:cyrene_bow_infinity",
+            // Miku Twin Blades (葱音未来 · 一/二/三阶)
+            "miku_twinblades:miku_twin_tangdao",
+            "miku_twinblades:miku_twin_tangdao_stage2",
+            "miku_twinblades:miku_twin_tangdao_stage3",
+            // Aris Armed Gear (临战爱丽丝 · 史蒂夫浮游四件套 + 光之剑电磁炮 + 三阶超大扛肩光之剑：超新星)
+            "aris_gear:aris_helmet",
+            "aris_gear:aris_chestplate",
+            "aris_gear:aris_leggings",
+            "aris_gear:aris_boots",
+            "aris_gear:aris_railgun",
+            "aris_gear:aris_supernova_railgun",
+            "aris_gear:aris_supernova_railgun_t2",
+            "aris_gear:aris_supernova_railgun_t3"
     );
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ARSENAL_TAB = CREATIVE_TABS.register(

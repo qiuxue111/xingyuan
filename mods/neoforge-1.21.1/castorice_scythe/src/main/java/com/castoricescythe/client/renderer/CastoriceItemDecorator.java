@@ -43,6 +43,9 @@ public final class CastoriceItemDecorator implements IItemDecorator {
 
     @Override
     public boolean render(GuiGraphics gui, Font font, ItemStack stack, int xOffset, int yOffset) {
+        if (!com.castoricescythe.client.CastoriceVfxSettings.itemGlow()) {
+            return false;
+        }
         boolean ultimate = stack.getItem() instanceof CastoriceThanatosScytheItem;
         boolean upgraded = stack.getItem() instanceof CastoricePolluxScytheItem;
 

@@ -1,6 +1,7 @@
 package com.modaoqianren.client.mixin;
 
 import com.modaoqianren.client.ModaoSlashAnimator;
+import com.modaoqianren.client.renderer.ModaoBladeFlowRenderer;
 import com.modaoqianren.client.renderer.ModaoBladeReconstructor;
 import com.modaoqianren.core.ModaoClientState;
 import com.modaoqianren.core.ModaoSwingState;
@@ -133,13 +134,10 @@ public abstract class ModaoItemRendererMixin {
             return;
         }
         List<LivingEntity> entities = MODAO_ENTITY_STACK.get();
-        if (entities.isEmpty()) {
-            return;
+        LivingEntity entity = entities.isEmpty() ? null : entities.get(entities.size() - 1);
+        if (entity != null && ItemStack.isSameItemSameComponents(entity.getMainHandItem(), stack)) {
+            ModaoBladeReconstructor.renderOverlay(entity, poseStack, buffer, combinedLight);
         }
-        LivingEntity entity = entities.get(entities.size() - 1);
-        if (entity == null || !ItemStack.isSameItemSameComponents(entity.getMainHandItem(), stack)) {
-            return;
-        }
-        ModaoBladeReconstructor.renderOverlay(entity, poseStack, buffer, combinedLight);
+        ModaoBladeFlowRenderer.renderFlowOverlay(entity, stack, poseStack, buffer);
     }
 }

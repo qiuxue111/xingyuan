@@ -7,7 +7,7 @@
 
 ## 一、先说真实难度（不要对 AI 抱有“一键完美移植”的幻想）
 
-本仓库 5 个 NeoForge 1.21.1 模组合计约 **3.3 万行 Java**，并非普通注册物品的简单模组，而是包含 **18+ 个客户端底层 Mixin、大量 `PoseStack/VertexConsumer/RenderType` 手写渲染、165 骨 LBS 蒙皮计算与 Iris 光影反射兼容**。
+本仓库 6 个 NeoForge 1.21.1 模组合计约 **6.2 万行 Java**，并非普通注册物品的简单模组，而是包含 **34+ 个客户端底层 Mixin、大量 `PoseStack/VertexConsumer/RenderType` 手写渲染、自定义 GLSL 后处理着色器（`aris_world_contrast`）、165 骨 LBS 蒙皮计算、实时音乐节拍分析与 Iris 光影反射兼容**。
 
 请按你的目标对号入座：
 
@@ -61,12 +61,15 @@
 
 | Mixin 类型（涉及模组） | 1.21.1 目标类与方法 | 设计意图（为什么要钩这里？） | 跨版本替换思路 |
 | :--- | :--- | :--- | :--- |
-| **`*ItemRendererMixin`**<br>(firefly / castorice / cyrene / modao) | `ItemRenderer#render(..., BakedModel)` + `@ModifyArgs` 拦截 `renderModelLists` | **解决光影双 Pass 泛光**：Pass-1 保持武器本体 100% 不透明实心（避免草地/天空透穿），同时将光照拉满（`FULL_BRIGHT`）；当检测到 Iris 光影开启且不在阴影 Pass 时，Pass-2 叠加一层 `RenderType.eyes` / 加法混合顶点消费器（`*BloomVertexConsumer`）触发 Complementary/Iris HDR 泛光 | **1.20.1**：签名基本一致，仅微调参数。<br>**1.21.4+**：`BakedModel` 渲染入口已重构为 `ItemStackRenderState` / `SpecialModelRenderer`，**必须放弃拦截 `renderModelLists`**，改用新版的自定义 `SpecialModelRenderer` 或 `ItemModel` 提交双层 `RenderType`！ |
-| **`*ItemInHandRendererMixin`**<br>(firefly / castorice / cyrene / modao) | `ItemInHandRenderer#applyItemArmTransform`、`applyItemArmAttackTransform`、`renderArmWithItem` | **接管第一人称持握与连招挥砍**：在持有本模组武器并处于自定义连招/蓄力/碎刃状态时，取消原版呆板的挥手曲线，改为写入 `*SlashAnimator` 计算的 3D 关键帧位移与旋转矩阵 | **1.20.1**：类名和方法名几乎一致。<br>**1.21.4+ / 26.x**：参考本仓库 [FirstPersonHandsAndItemsRendererMixin.java](mods/fabric-26.4.1-reference/firefly_sword/src/client/java/com/fireflysword/client/mixin/FirstPersonHandsAndItemsRendererMixin.java)，注意类名与方法名变更（如 `applyItemSwingAnimation`）。 |
-| **`*HumanoidModelMixin`**<br>(firefly / castorice / modao / aris) | `HumanoidModel#setupAnim(LivingEntity, ...)`、`setupAttackAnimation` | **接管第三人称人物骨骼姿态**：让玩家双手持大剑/镰刀/举枪瞄准、播放三段连招挥砍姿态或爱丽丝飞行倾角 | **1.21.2+ / 26.x**：`setupAnim` 参数改为 `HumanoidRenderState`！直接参考本仓库 [HumanoidModelMixin.java (26.4.1)](mods/fabric-26.4.1-reference/firefly_sword/src/client/java/com/fireflysword/client/mixin/HumanoidModelMixin.java) 的写法，需同步在 `extractRenderState` 阶段把自定义动画状态塞进 RenderState。 |
-| **`ItemInHandLayerMixin`**<br>(firefly) | `ItemInHandLayer` | 微调第三人称手持大剑在手臂上的挂点偏移与旋转 | 1.21.2+ 改为从 `ArmedEntityRenderState` 读取物品与状态（可参考 `fabric-26.4.1-reference` 同名文件）。 |
-| **`*LivingEntitySwingMixin`**<br>(firefly / castorice / modao) | `LivingEntity#swing(InteractionHand, boolean)` | 监听玩家左键挥动触发自定义连招段数切换与客户端动画同步 | 该方法跨版本最稳定，1.20.1 ~ 26.x 几乎无需大改。 |
-| **`CyreneLocalPlayerMixin`**<br>(cyrene) | `LocalPlayer` (`@Redirect`) | 调整拉弓蓄力时的移动减速或视野/输入行为 | 升级版本前先查目标版本 `LocalPlayer#aiStep` 字节码，确认目标调用点是否改名（`@Redirect` 极易因小版本微调失效，建议优先换 `@WrapOperation` 或事件）。 |
+| **`*ItemRendererMixin` / `ArsenalOutlineItemRendererMixin`**<br>(firefly / castorice / cyrene / modao / aris / miku) | `ItemRenderer#render(..., BakedModel)` + `@ModifyArgs` 拦截 `renderModelLists` | **解决光影双 Pass 泛光与流光描边**：Pass-1 保持武器本体 100% 不透明实心（避免草地/天空透穿），同时将光照拉满（`FULL_BRIGHT`）；当检测到 Iris 光影开启且不在阴影 Pass 时，Pass-2 叠加一层 `RenderType.eyes` / 加法混合顶点消费器（`*BloomVertexConsumer`）触发 Complementary/Iris HDR 泛光 | **1.20.1**：签名基本一致，仅微调参数。<br>**1.21.4+**：`BakedModel` 渲染入口已重构为 `ItemStackRenderState` / `SpecialModelRenderer`，**必须放弃拦截 `renderModelLists`**，改用新版的自定义 `SpecialModelRenderer` 或 `ItemModel` 提交双层 `RenderType`！ |
+| **`*ItemInHandRendererMixin`**<br>(firefly / castorice / cyrene / modao / aris / miku) | `ItemInHandRenderer#applyItemArmTransform`、`applyItemArmAttackTransform`、`renderArmWithItem` | **接管第一人称持握与连招挥砍**：在持有本模组武器并处于自定义连招/蓄力/碎刃/双持反握状态时，取消原版呆板的挥手曲线，改为写入 `*SlashAnimator` 计算的 3D 关键帧位移与旋转矩阵 | **1.20.1**：类名和方法名几乎一致。<br>**1.21.4+ / 26.x**：参考本仓库 [FirstPersonHandsAndItemsRendererMixin.java](mods/fabric-26.4.1-reference/firefly_sword/src/client/java/com/fireflysword/client/mixin/FirstPersonHandsAndItemsRendererMixin.java)，注意类名与方法名变更（如 `applyItemSwingAnimation`）。 |
+| **`*HumanoidModelMixin`**<br>(firefly / castorice / cyrene / modao / aris / miku) | `HumanoidModel#setupAnim(LivingEntity, ...)`、`setupAttackAnimation` | **接管第三人称人物骨骼姿态**：让玩家双手持大剑/镰刀/双短唐刀/举炮瞄准、播放多段连招挥砍姿态或爱丽丝飞行倾角 | **1.21.2+ / 26.x**：`setupAnim` 参数改为 `HumanoidRenderState`！直接参考本仓库 [HumanoidModelMixin.java (26.4.1)](mods/fabric-26.4.1-reference/firefly_sword/src/client/java/com/fireflysword/client/mixin/HumanoidModelMixin.java) 的写法，需同步在 `extractRenderState` 阶段把自定义动画状态塞进 RenderState。 |
+| **`ItemInHandLayerMixin`**<br>(firefly / miku) | `ItemInHandLayer` | 微调第三人称手持大剑或双刃在左右手臂上的挂点偏移、反握与旋转 | 1.21.2+ 改为从 `ArmedEntityRenderState` 读取物品与状态（可参考 `fabric-26.4.1-reference` 同名文件）。 |
+| **`*ItemEntityRendererMixin`**<br>(modao / miku) | `ItemEntityRenderer` | 自定义武器掉落物在地面的竖立/流光展示渲染（`ArsenalGroundedDropRenderer`） | 1.21.2+ 需适配 `ItemEntityRenderState`；移植精简版时可直接跳过此 Mixin。 |
+| **`ArisCameraMixin` / `ArisPlayerRendererMixin` / `ArisAbstractClientPlayerMixin` / `ArisPlayerFlightMixin`**<br>(aris) | `Camera` / `PlayerRenderer` / `AbstractClientPlayer` / `Player` | 实现超新星主炮大招运镜、爱丽丝玩家皮肤/浮游层挂接与推进器无鞘翅滑翔物理 | 跨版本时相机和 `PlayerRenderer` 签名变动较大；建议先保证普通物品与浮游层跑通后再逐一接入运镜与着色器。 |
+| **`MikuEntityRenderDispatcherMixin`**<br>(miku) | `EntityRenderDispatcher` | 在玩家周围渲染光波双马尾与悬浮自动索敌双刃/双葱饰品层 | 1.21.2+ 可优先考虑使用 NeoForge/Fabric 标准的 `RenderLayer` 注册替代直接 Mixin 分发器。 |
+| **`*LivingEntitySwingMixin`**<br>(firefly / castorice / modao / miku) | `LivingEntity#swing(InteractionHand, boolean)` | 监听玩家左键挥动触发自定义连招段数切换与客户端动画同步 | 该方法跨版本最稳定，1.20.1 ~ 26.x 几乎无需大改。 |
+| **`CyreneLocalPlayerMixin` / `ModaoLocalPlayerMixin`**<br>(cyrene / modao) | `LocalPlayer` (`@Redirect` / `@Inject`) | 调整拉弓蓄力或挥刀时的移动减速与输入行为 | 升级版本前先查目标版本 `LocalPlayer#aiStep` 字节码，确认目标调用点是否改名（`@Redirect` 极易因小版本微调失效，建议优先换 `@WrapOperation` 或事件）。 |
 
 ---
 

@@ -30,7 +30,7 @@ public class ModaoQianrenMod {
         modEventBus.addListener(ModNetworking::onRegisterPayloads);
 
         NeoForge.EVENT_BUS.register(ModaoCombatEngine.class);
-        LOGGER.info("Initialized Thousand Demon Daggers (魔刀千刃) v1.4.22 All-in-One Arsenal for MC 1.21.1 NeoForge");
+        LOGGER.info("Initialized Thousand Demon Daggers (魔刀千刃) v1.4.25 All-in-One Arsenal for MC 1.21.1 NeoForge");
     }
 
     private void addCreativeTabItems(BuildCreativeModeTabContentsEvent event) {

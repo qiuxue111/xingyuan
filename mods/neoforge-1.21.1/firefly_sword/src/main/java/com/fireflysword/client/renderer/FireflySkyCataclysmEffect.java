@@ -100,6 +100,9 @@ public final class FireflySkyCataclysmEffect {
 	 * 1. Shifts the world fog & horizon color into Abyssal Eclipse Indigo -> Blazing Supernova Emerald-Gold!
 	 */
 	public static void onComputeFogColor(ViewportEvent.ComputeFogColor event) {
+		if (!com.fireflysword.client.FireflyVfxSettings.skyCataclysm()) {
+			return;
+		}
 		ActiveCataclysm cat = sampleActive((float) event.getPartialTick());
 		if (cat == null || cat.strength <= 0.01F) {
 			return;
@@ -128,6 +131,9 @@ public final class FireflySkyCataclysmEffect {
 	 * 2. Pulls dramatic apocalyptic storm fog closer to heighten the world-ending atmosphere.
 	 */
 	public static void onRenderFog(ViewportEvent.RenderFog event) {
+		if (!com.fireflysword.client.FireflyVfxSettings.skyCataclysm()) {
+			return;
+		}
 		ActiveCataclysm cat = sampleActive((float) event.getPartialTick());
 		if (cat == null || cat.strength <= 0.02F) {
 			return;
@@ -145,6 +151,9 @@ public final class FireflySkyCataclysmEffect {
 	 */
 	public static void onRenderSkyDome(RenderLevelStageEvent event) {
 		if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_SKY) {
+			return;
+		}
+		if (!com.fireflysword.client.FireflyVfxSettings.skyCataclysm()) {
 			return;
 		}
 		float partialTicks = event.getPartialTick().getGameTimeDeltaPartialTick(true);
@@ -237,6 +246,9 @@ public final class FireflySkyCataclysmEffect {
 	 * 4. Applies cinematic damped impact tremor to the camera when the sky splits & orbital lances hit!
 	 */
 	public static void onComputeCameraAngles(ViewportEvent.ComputeCameraAngles event) {
+		if (!com.fireflysword.client.FireflyVfxSettings.cameraShake()) {
+			return;
+		}
 		ActiveCataclysm cat = sampleActive((float) event.getPartialTick());
 		if (cat == null || cat.shake <= 0.01F) {
 			return;
@@ -256,6 +268,9 @@ public final class FireflySkyCataclysmEffect {
 	 * 5. Brief blinding supernova screen flash + subtle cosmic-eclipse border vignette during the cataclysm!
 	 */
 	public static void onRenderScreenOverlay(RenderGuiEvent.Post event) {
+		if (!com.fireflysword.client.FireflyVfxSettings.skyCataclysm()) {
+			return;
+		}
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.options.hideGui) {
 			return;

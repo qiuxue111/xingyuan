@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "miku_twinblades:item/miku_leek_3d"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "miku_twinblades:item/miku_twin_leek_gui_icon"
+    }
+  }
+}

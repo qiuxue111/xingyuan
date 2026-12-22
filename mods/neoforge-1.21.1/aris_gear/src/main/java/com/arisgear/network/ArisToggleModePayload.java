@@ -1,6 +1,7 @@
 package com.arisgear.network;
 
 import com.arisgear.ArisGearMod;
+import com.arisgear.compat.ArisYsmMorphController;
 import com.arisgear.flight.ArisFlightController;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -10,7 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record ArisToggleModePayload(int action) implements CustomPacketPayload {
-    public static final int ACTION_TOGGLE_AVATAR = 1;
+    public static final int ACTION_TOGGLE_YSM_MORPH = 1;
     public static final int ACTION_TOGGLE_STEVE_BOOTS = 2;
 
     public static final Type<ArisToggleModePayload> TYPE =
@@ -27,8 +28,8 @@ public record ArisToggleModePayload(int action) implements CustomPacketPayload {
     public static void handleServer(ArisToggleModePayload payload, IPayloadContext context) {
         context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer serverPlayer) {
-                if (payload.action() == ACTION_TOGGLE_AVATAR) {
-                    ArisFlightController.toggleAvatarMode(serverPlayer);
+                if (payload.action() == ACTION_TOGGLE_YSM_MORPH) {
+                    ArisYsmMorphController.toggleMorph(serverPlayer);
                 } else if (payload.action() == ACTION_TOGGLE_STEVE_BOOTS) {
                     ArisFlightController.toggleSteveBootsVisible(serverPlayer);
                 }

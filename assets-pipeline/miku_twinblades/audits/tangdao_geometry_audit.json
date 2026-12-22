@@ -1,0 +1,107 @@
+{
+  "parts": {
+    "pommel_cap": {
+      "vertices": 38,
+      "triangles": 64,
+      "min_tri_area": 0.031542,
+      "closed_positive_volume": true,
+      "watertight_manifold": true
+    },
+    "grip_body": {
+      "vertices": 104,
+      "triangles": 192,
+      "min_tri_area": 0.0084906,
+      "closed_positive_volume": true,
+      "watertight_manifold": true
+    },
+    "hilt_collar": {
+      "vertices": 38,
+      "triangles": 64,
+      "min_tri_area": 0.0152397,
+      "closed_positive_volume": true,
+      "watertight_manifold": true
+    },
+    "guard_plate": {
+      "vertices": 38,
+      "triangles": 64,
+      "min_tri_area": 0.0531926,
+      "closed_positive_volume": true,
+      "watertight_manifold": true
+    },
+    "blade_collar_habaki": {
+      "vertices": 72,
+      "triangles": 68,
+      "min_tri_area": 0.013475,
+      "closed_positive_volume": true,
+      "watertight_manifold": true
+    },
+    "grip_glow_pos": {
+      "vertices": 24,
+      "triangles": 12,
+      "min_tri_area": 0.004025,
+      "closed_positive_volume": true,
+      "watertight_manifold": true
+    },
+    "grip_glow_neg": {
+      "vertices": 24,
+      "triangles": 12,
+      "min_tri_area": 0.004025,
+      "closed_positive_volume": true,
+      "watertight_manifold": true
+    },
+    "guard_cyan_rim": {
+      "vertices": 20,
+      "triangles": 32,
+      "min_tri_area": 0.036185,
+      "closed_positive_volume": true,
+      "watertight_manifold": true
+    },
+    "collar_pink_ring": {
+      "vertices": 20,
+      "triangles": 32,
+      "min_tri_area": 0.0213522,
+      "closed_positive_volume": true,
+      "watertight_manifold": true
+    },
+    "badge_01_pos": {
+      "vertices": 24,
+      "triangles": 12,
+      "min_tri_area": 0.00288,
+      "closed_positive_volume": true,
+      "watertight_manifold": true
+    },
+    "badge_01_neg": {
+      "vertices": 24,
+      "triangles": 12,
+      "min_tri_area": 0.00288,
+      "closed_positive_volume": true,
+      "watertight_manifold": true
+    },
+    "frosted_tangdao_blade": {
+      "vertices": 160,
+      "triangles": 188,
+      "min_tri_area": 0.0001991,
+      "closed_positive_volume": true,
+      "watertight_manifold": true
+    }
+  },
+  "totals": {
+    "body_triangles": 452,
+    "trim_glow_triangles": 112,
+    "blade_triangles": 188,
+    "single_blade_total_triangles": 752,
+    "dual_wield_total_triangles": 1504,
+    "single_blade_total_vertices": 586,
+    "bbox_min": [
+      -1.058,
+      -8.8,
+      -2.098
+    ],
+    "bbox_max": [
+      1.058,
+      24.2,
+      2.098
+    ],
+    "total_length_bb_units": 33.0
+  }
+}

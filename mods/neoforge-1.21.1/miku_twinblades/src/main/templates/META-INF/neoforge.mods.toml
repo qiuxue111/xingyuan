@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Miku Twin Tang-Dao · 01 (初音未来·苍律双刃)"
+authors="${mod_authors}"
+description='''Adds the Hatsune Miku Future Sci-Fi Short Tang-Dao Twin Blades for Minecraft 1.21.1 NeoForge: three-channel pearl-white & frosted leek-teal translucent flowing OBJ mesh, automatic single-slot dual reverse-grip stance (right forward, left rear), curved boomerang spinning-blade throw-and-catch combat loop with hold/tap left-hand chain follow-up, Iris HDR bloom pass, and YSM soft compatibility.'''
+
+[[mixins]]
+config="miku_twinblades.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

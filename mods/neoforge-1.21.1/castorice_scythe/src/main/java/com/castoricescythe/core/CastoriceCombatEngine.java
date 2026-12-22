@@ -30,6 +30,7 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -41,6 +42,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -84,6 +87,9 @@ public final class CastoriceCombatEngine {
     private static final Map<UUID, Long> LAST_SIPHON_TICK = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> LAST_NORMAL_SWING_TICK = new ConcurrentHashMap<>();
     private static final Map<UUID, Integer> NORMAL_COMBO_STEP = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> ULT_PRIME_UNTIL = new ConcurrentHashMap<>();
+    private static final Map<UUID, Boolean> ULT_CHARGING = new ConcurrentHashMap<>();
+    private static final long ULT_PRIME_WINDOW_TICKS = 24L;
     private static final Queue<ScheduledAction> SCHEDULED_ACTIONS = new ConcurrentLinkedQueue<>();
 
     private record ScheduledAction(ServerLevel level, long runAtTick, Runnable action) {
@@ -95,6 +101,46 @@ public final class CastoriceCombatEngine {
     // =========================================================================
     // Inventory & Tier Helpers
     // =========================================================================
+
+    public static void startUltimateKeyCharge(ServerPlayer player) {
+        if (player == null || tierOf(player.getMainHandItem()) < 3) {
+            return;
+        }
+        long now = player.level().getGameTime();
+        ULT_PRIME_UNTIL.put(player.getUUID(), now);
+        ULT_CHARGING.put(player.getUUID(), Boolean.TRUE);
+    }
+
+    public static void cancelUltimateKeyCharge(ServerPlayer player) {
+        if (player == null) return;
+        ULT_PRIME_UNTIL.remove(player.getUUID());
+        ULT_CHARGING.remove(player.getUUID());
+    }
+
+    public static void releaseUltimateKeyCharge(ServerPlayer player) {
+        if (player == null) return;
+        UUID id = player.getUUID();
+        Long startTick = ULT_PRIME_UNTIL.remove(id);
+        boolean wasCharging = Boolean.TRUE.equals(ULT_CHARGING.remove(id));
+        if (!wasCharging || startTick == null || tierOf(player.getMainHandItem()) < 3) {
+            return;
+        }
+        long elapsed = player.level().getGameTime() - startTick;
+        if (elapsed < 9L) {
+            return;
+        }
+        boolean isJust = elapsed >= 14L && elapsed <= 24L;
+        player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
+        castChargedAbility(player.serverLevel(), player, isJust, 3);
+    }
+
+    public static boolean isUltimateCharging(Player player) {
+        return player != null && Boolean.TRUE.equals(ULT_CHARGING.get(player.getUUID()));
+    }
+
+    public static boolean consumeUltimateCharge(Player player) {
+        return player != null && Boolean.TRUE.equals(ULT_CHARGING.remove(player.getUUID()));
+    }
 
     public static int getHighestScytheTier(Player player) {
         if (player == null) {
@@ -147,11 +193,6 @@ public final class CastoriceCombatEngine {
         NEWBUD.put(player.getUUID(), next);
 
         if (prev < 100 && next >= 100 && getHighestScytheTier(player) >= 2) {
-            player.displayClientMessage(
-                    Component.translatable("castorice_scythe.hud.newbud_full")
-                            .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD),
-                    true
-            );
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.90F, 1.55F);
             level.sendParticles(ParticleTypes.WITCH, player.getX(), player.getY() + 1.0, player.getZ(),
@@ -306,17 +347,6 @@ public final class CastoriceCombatEngine {
                 : player.getEyePosition().add(look.scale(2.5)).add(0.0, -0.20, 0.0);
         ScytheSlashVfxEntity.spawn(level, spawnPos, player.getYRot(), player.getXRot(), style, vfxScale);
 
-        // Subtle forward dash-step feel on Beat 1 horizontal sweep (Video 1 #02-#04!)
-        if (step == 0 && player.onGround()) {
-            Vec3 horiz = new Vec3(look.x, 0.0, look.z);
-            if (horiz.lengthSqr() > 1.0E-4) {
-                horiz = horiz.normalize();
-                Vec3 cur = player.getDeltaMovement();
-                player.setDeltaMovement(cur.x + horiz.x * 0.24, cur.y, cur.z + horiz.z * 0.24);
-                player.hurtMarked = true;
-            }
-        }
-
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.88F, step == 0 ? 1.18F : 0.84F);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
@@ -465,103 +495,61 @@ public final class CastoriceCombatEngine {
         LivingEntity locked = getLockedTarget(level, player);
         PolluxDragonEntity existing = getActiveDragon(level, player);
 
-        // Video 2 & Image 2 forward lunge cleave momentum + colossal black-violet iridescent void-cleft slash!
-        Vec3 aimDir = resolveAimDir(player, locked);
-        Vec3 horiz = new Vec3(aimDir.x, 0.0, aimDir.z);
-        horiz = horiz.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0.0F, player.getYRot()) : horiz.normalize();
-        double lunge = isJust ? 1.15 : 0.88;
-        player.setDeltaMovement(horiz.x * lunge, player.onGround() ? 0.16 : Math.max(player.getDeltaMovement().y * 0.3, 0.08), horiz.z * lunge);
-        player.hurtMarked = true;
+        // Tier 3 (Thanatos) Ultimate: PURE Nether Realm & Spectral Dragon Pollux summon (or Early Dive Detonation) —
+        // NEVER triggers the normal RMB charged Void-Cleft slash, forward lunge, or quick butterflies!
+        if (tier >= 3) {
+            if (existing != null && !existing.isDiving()) {
+                existing.triggerEarlyDetonation();
+                return;
+            }
 
-        Vec3 eyePos = player.getEyePosition();
-        Vec3 desiredCenter = (locked != null && locked.distanceToSqr(player) <= 22.0 * 22.0)
-                ? locked.getBoundingBox().getCenter()
-                : eyePos.add(aimDir.scale(10.2)).add(0.0, 0.25, 0.0);
-        // Wall-collision raycast: Tier 2/3 void-cleft reaches +3m further (10.2m) in open space,
-        // yet stops cleanly in front of solid walls instead of passing through walls!
-        BlockHitResult wallHit = level.clip(new ClipContext(
-                eyePos, desiredCenter, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player
-        ));
-        Vec3 cleftCenter = desiredCenter;
-        if (wallHit.getType() == HitResult.Type.BLOCK) {
-            Vec3 toHit = wallHit.getLocation().subtract(eyePos);
-            double hitDist = toHit.length();
-            double safeDist = Math.max(0.85, hitDist - 0.65);
-            cleftCenter = hitDist > 1.0E-4
-                    ? eyePos.add(toHit.scale(safeDist / hitDist))
-                    : wallHit.getLocation();
+            setNewbud(level, player, 0);
+            Vec3 rawCenter = resolveTargetPos(level, player, locked, 96.0);
+            Vec3 center = findGroundBelow(level, rawCenter, player, 256.0);
+            float radius = isJust ? 64.0F : 48.0F;
+            PolluxDragonEntity dragon = PolluxDragonEntity.spawn(level, player, center, radius, isJust, true);
+            ACTIVE_DRAGON_IDS.put(player.getUUID(), dragon.getId());
+
+            level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.ENDER_DRAGON_GROWL, SoundSource.PLAYERS, 0.85F, 1.15F);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.90F, 1.35F);
+
+            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 4, false, false, false));
+            if (player.getHealth() < player.getMaxHealth()) {
+                player.heal(player.getMaxHealth());
+            }
+            syncHud(level, player);
+            return;
         }
+
+        // Tier 2 (and Tier 3 standalone direct RMB hold): colossal Void-Cleft slash + butterflies (no forced forward lunge!)
+        Vec3 cleftCenter = resolveVoidCleftCenter(level, player, locked);
         boolean drained = tryMildSafeDrain(level, player);
         double t2 = CastoricePowerScanner.getTier2Attack();
         int curNewbud = getNewbud(player.getUUID());
-        boolean tier2Overdrive = (tier == 2) && (curNewbud >= 100 || player.isCreative());
+        boolean tier2Overdrive = (curNewbud >= 100 || player.isCreative());
 
-        float cleftDmg = tier >= 3
-                ? 99999.0F
-                : (float) Math.max(42.0, t2 * (tier2Overdrive ? 2.65 : 1.55) * (isJust ? 1.35 : 1.0) * (drained ? 1.30 : 1.0));
-        float cleftScale = tier >= 3 ? 1.40F : (tier2Overdrive ? 1.28F : (isJust ? 1.14F : 1.02F));
+        float cleftDmg = (float) Math.max(42.0, t2 * (tier2Overdrive ? 2.65 : 1.55) * (isJust ? 1.35 : 1.0) * (drained ? 1.30 : 1.0));
+        float cleftScale = tier2Overdrive ? 1.28F : (isJust ? 1.14F : 1.02F);
 
-        // Always unleash the signature Image 2 & Video 2 Torn Space + 3D Spherical Dragon Eye Cleave!
-        VoidCleftSlashEntity.spawn(level, player, cleftCenter, player.getYRot(), player.getXRot(), cleftScale, cleftDmg, isJust || tier2Overdrive, tier >= 3);
+        VoidCleftSlashEntity.spawn(level, player, cleftCenter, player.getYRot(), player.getXRot(), cleftScale, cleftDmg, isJust || tier2Overdrive, false);
 
-        // Scatter glowing homing amethyst butterflies alongside the cleave (Image 2 right!)
-        int bCount = tier >= 3 ? 6 : (tier2Overdrive ? 6 : 4);
-        float bDmg = tier >= 3 ? 99999.0F : (float) Math.max(14.0, t2 * (tier2Overdrive ? 0.78 : 0.58));
+        int bCount = tier2Overdrive ? 6 : 4;
+        float bDmg = (float) Math.max(14.0, t2 * (tier2Overdrive ? 0.78 : 0.58));
         for (int i = 0; i < bCount; i++) {
-            level.addFreshEntity(NetherButterflyEntity.create(level, player, locked, i, 2 + i * 2, bDmg, tier >= 3, !drained));
+            level.addFreshEntity(NetherButterflyEntity.create(level, player, locked, i, 2 + i * 2, bDmg, false, !drained));
         }
 
-        // Tier 2 (Pollux): PURE Space-Tear + Spherical Dragon Eye (NO dragon summon on Tier 2!)
-        if (tier == 2) {
-            if (tier2Overdrive) {
-                setNewbud(level, player, 0);
-                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 50, 1, false, false, false));
-                if (player.getHealth() < player.getMaxHealth()) {
-                    player.heal(isJust ? 6.0F : 4.0F);
-                }
-                player.displayClientMessage(
-                        Component.translatable(isJust ? "castorice_scythe.hud.tier2_overdrive_just" : "castorice_scythe.hud.tier2_overdrive")
-                                .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD),
-                        true
-                );
-            } else {
-                int updated = addNewbud(level, player, drained ? 34 : 22);
-                player.displayClientMessage(
-                        Component.translatable("castorice_scythe.hud.flower_burst", updated)
-                                .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD),
-                        true
-                );
+        if (tier2Overdrive) {
+            setNewbud(level, player, 0);
+            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 50, 1, false, false, false));
+            if (player.getHealth() < player.getMaxHealth()) {
+                player.heal(isJust ? 6.0F : 4.0F);
             }
-            return;
+        } else {
+            addNewbud(level, player, drained ? 34 : 22);
         }
-
-        // Tier 3 (Thanatos): If Pollux dragon is already hovering, trigger early dive detonation; else summon 48~64 block Nether Realm!
-        if (existing != null && !existing.isDiving()) {
-            existing.triggerEarlyDetonation();
-            player.displayClientMessage(
-                    Component.translatable("castorice_scythe.hud.dive_cast")
-                            .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD),
-                    true
-            );
-            return;
-        }
-
-        setNewbud(level, player, 0);
-        Vec3 center = resolveTargetPos(level, player, locked, 96.0);
-        float radius = isJust ? 64.0F : 48.0F;
-        PolluxDragonEntity dragon = PolluxDragonEntity.spawn(level, player, center, radius, isJust, true);
-        ACTIVE_DRAGON_IDS.put(player.getUUID(), dragon.getId());
-
-        player.displayClientMessage(
-                Component.translatable(isJust ? "castorice_scythe.hud.ultimate_just_cast" : "castorice_scythe.hud.ultimate_cast")
-                        .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD),
-                true
-        );
-        player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 4, false, false, false));
-        if (player.getHealth() < player.getMaxHealth()) {
-            player.heal(player.getMaxHealth());
-        }
-        syncHud(level, player);
     }
 
     public static void detonateFlowerRift(
@@ -696,11 +684,6 @@ public final class CastoriceCombatEngine {
         }
 
         addNewbud(level, player, 35);
-        player.displayClientMessage(
-                Component.translatable("castorice_scythe.hud.mooncocoon_triggered")
-                        .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD),
-                true
-        );
         level.sendParticles(ParticleTypes.FLASH, player.getX(), player.getY() + 1.1, player.getZ(), 1, 0, 0, 0, 0);
         level.sendParticles(ParticleTypes.WITCH, player.getX(), player.getY() + 1.0, player.getZ(), 28, 0.8, 0.8, 0.8, 0.08);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
@@ -733,11 +716,6 @@ public final class CastoriceCombatEngine {
                 event.setCanceled(true);
                 if (tryConsumeCooldown(LAST_PERFECT_DODGE_TICK, player.getUUID(), now, STEP_IFRAME_TICKS)) {
                     addNewbud(level, player, 25);
-                    player.displayClientMessage(
-                            Component.translatable("castorice_scythe.hud.perfect_dodge")
-                                    .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD),
-                            true
-                    );
                     level.sendParticles(ParticleTypes.FLASH, player.getX(), player.getY() + 1.0, player.getZ(), 1, 0, 0, 0, 0);
                     level.sendParticles(ParticleTypes.WITCH, player.getX(), player.getY() + 1.0, player.getZ(), 16, 0.6, 0.5, 0.6, 0.06);
                     level.playSound(null, player.getX(), player.getY(), player.getZ(),
@@ -889,7 +867,27 @@ public final class CastoriceCombatEngine {
         return player.getLookAngle().normalize();
     }
 
-    public static Vec3 resolveTargetPos(ServerLevel level, Player player, LivingEntity lockedTarget, double range) {
+    public static Vec3 resolveVoidCleftCenter(Level level, Player player, LivingEntity locked) {
+        Vec3 aimDir = resolveAimDir(player, locked);
+        Vec3 eyePos = player.getEyePosition();
+        Vec3 desiredCenter = (locked != null && locked.isAlive() && locked.distanceToSqr(player) <= 22.0 * 22.0)
+                ? locked.getBoundingBox().getCenter()
+                : eyePos.add(aimDir.scale(10.2)).add(0.0, 0.25, 0.0);
+        BlockHitResult wallHit = level.clip(new ClipContext(
+                eyePos, desiredCenter, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player
+        ));
+        if (wallHit.getType() == HitResult.Type.BLOCK) {
+            Vec3 toHit = wallHit.getLocation().subtract(eyePos);
+            double hitDist = toHit.length();
+            double safeDist = Math.max(0.85, hitDist - 0.65);
+            return hitDist > 1.0E-4
+                    ? eyePos.add(toHit.scale(safeDist / hitDist))
+                    : wallHit.getLocation();
+        }
+        return desiredCenter;
+    }
+
+    public static Vec3 resolveTargetPos(Level level, Player player, LivingEntity lockedTarget, double range) {
         if (lockedTarget != null && lockedTarget.isAlive() && lockedTarget.distanceToSqr(player) <= 72.0 * 72.0) {
             return lockedTarget.position();
         }
@@ -922,6 +920,42 @@ public final class CastoriceCombatEngine {
         return eye.add(look.scale(openDist)).add(0.0, -0.8, 0.0);
     }
 
+    public static Vec3 findGroundBelow(Level level, Vec3 pos, Player context, double maxDrop) {
+        int bx = Mth.floor(pos.x);
+        int bz = Mth.floor(pos.z);
+        int minY = level.getMinBuildHeight();
+        int maxY = level.getMaxBuildHeight() - 1;
+        int startY = Mth.clamp(Mth.floor(pos.y + 0.5), minY, maxY);
+        int botY = Math.max(minY, startY - Math.max(32, (int) Math.ceil(maxDrop)));
+
+        net.minecraft.core.BlockPos.MutableBlockPos cursor = new net.minecraft.core.BlockPos.MutableBlockPos(bx, startY, bz);
+        if (!level.isLoaded(cursor)) {
+            return pos;
+        }
+        for (int y = startY; y >= botY; y--) {
+            cursor.set(bx, y, bz);
+            var st = level.getBlockState(cursor);
+            if (st.isAir()) continue;
+            if (!st.getFluidState().isEmpty()) {
+                return new Vec3(pos.x, y + Mth.clamp(st.getFluidState().getHeight(level, cursor), 0.125F, 1.0F), pos.z);
+            }
+            if (st.is(net.minecraft.tags.BlockTags.LEAVES)) continue;
+            var shape = st.getCollisionShape(level, cursor);
+            if (!shape.isEmpty()) {
+                return new Vec3(pos.x, y + Math.min(1.0, shape.max(net.minecraft.core.Direction.Axis.Y)), pos.z);
+            }
+        }
+        int topY = Math.min(maxY, startY + 24);
+        for (int y = startY + 1; y <= topY; y++) {
+            cursor.set(bx, y, bz);
+            var st = level.getBlockState(cursor);
+            if (st.isAir() || st.getCollisionShape(level, cursor).isEmpty()) {
+                return new Vec3(pos.x, y, pos.z);
+            }
+        }
+        return pos;
+    }
+
     public static void schedule(ServerLevel level, long runAtTick, Runnable action) {
         SCHEDULED_ACTIONS.add(new ScheduledAction(level, runAtTick, action));
     }
@@ -943,6 +977,46 @@ public final class CastoriceCombatEngine {
                 task.action().run();
             }
         }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        UUID id = event.getEntity().getUUID();
+        NEWBUD.remove(id);
+        LOCKED_TARGET_IDS.remove(id);
+        ACTIVE_DRAGON_IDS.remove(id);
+        COCOON_READY_TICK.remove(id);
+        COCOON_IFRAME_UNTIL.remove(id);
+        STEP_IFRAME_UNTIL.remove(id);
+        LAST_STEP_TICK.remove(id);
+        LAST_PERFECT_DODGE_TICK.remove(id);
+        LAST_QUICK_SKILL_TICK.remove(id);
+        LAST_HEAL_CHARGE_TICK.remove(id);
+        LAST_SIPHON_TICK.remove(id);
+        LAST_NORMAL_SWING_TICK.remove(id);
+        NORMAL_COMBO_STEP.remove(id);
+        ULT_PRIME_UNTIL.remove(id);
+        ULT_CHARGING.remove(id);
+    }
+
+    @SubscribeEvent
+    public static void onServerStopping(ServerStoppingEvent event) {
+        NEWBUD.clear();
+        LOCKED_TARGET_IDS.clear();
+        ACTIVE_DRAGON_IDS.clear();
+        COCOON_READY_TICK.clear();
+        COCOON_IFRAME_UNTIL.clear();
+        STEP_IFRAME_UNTIL.clear();
+        LAST_STEP_TICK.clear();
+        LAST_PERFECT_DODGE_TICK.clear();
+        LAST_QUICK_SKILL_TICK.clear();
+        LAST_HEAL_CHARGE_TICK.clear();
+        LAST_SIPHON_TICK.clear();
+        LAST_NORMAL_SWING_TICK.clear();
+        NORMAL_COMBO_STEP.clear();
+        ULT_PRIME_UNTIL.clear();
+        ULT_CHARGING.clear();
+        SCHEDULED_ACTIONS.clear();
     }
 
     private static boolean tryConsumeCooldown(Map<UUID, Long> map, UUID id, long now, long cooldownTicks) {

@@ -1,6 +1,7 @@
 package com.cyrenebow.client.renderer;
 
 import com.cyrenebow.CyreneBowMod;
+import com.cyrenebow.client.CyreneVfxSettings;
 import com.cyrenebow.entity.InfinityNovaEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -156,8 +157,11 @@ public class InfinityNovaRenderer extends EntityRenderer<InfinityNovaEntity> {
             return;
         }
 
-        // Incremental zero-stutter 60m terrain + plant pre-scan during the 10s sky hover!
-        if (age >= 90.0F) {
+        boolean groundEnabled = CyreneVfxSettings.groundEffect();
+        boolean skyEnabled = CyreneVfxSettings.skyInfinity();
+
+        // Incremental zero-stutter 60m terrain + plant pre-scan during the 10s sky hover (skipped when ground VFX OFF!)
+        if (groundEnabled && age >= 90.0F) {
             PatchCache cache = getOrCreateCache(entity);
             if (cache.nextCellIdx < TOTAL_CELLS) {
                 int budget = (age < InfinityNovaEntity.IMPACT_TICK - 8.0F) ? 4 : 18;
@@ -171,7 +175,7 @@ public class InfinityNovaRenderer extends EntityRenderer<InfinityNovaEntity> {
         // =====================================================================
         // Phase 1 & 2: High-Translucency Flowing Sky 3D 「∞」 (Hover 0..200 -> Fall 200..222)
         // =====================================================================
-        if (age < InfinityNovaEntity.IMPACT_TICK + 4.0F) {
+        if (skyEnabled && age < InfinityNovaEntity.IMPACT_TICK + 4.0F) {
             float open = Mth.clamp(age / 16.0F, 0.0F, 1.0F);
             float easeOpen = 1.0F - (1.0F - open) * (1.0F - open) * (1.0F - open);
 
@@ -228,9 +232,9 @@ public class InfinityNovaRenderer extends EntityRenderer<InfinityNovaEntity> {
         }
 
         // =====================================================================
-        // Phase 3 & 4: 60m Ground + Plants/Foliage Iridescent Stream -> 20s Hold -> Outside-In Dissolve!
+        // Phase 3 & 4: 60m Ground Poetic Starlight Filigree + Plants + Impact Ripples!
         // =====================================================================
-        if (age >= InfinityNovaEntity.IMPACT_TICK) {
+        if (groundEnabled && age >= InfinityNovaEntity.IMPACT_TICK) {
             float activeR = entity.computeActiveGroundRadius(age);
             if (activeR > 0.15F) {
                 PatchCache cache = getOrCreateCache(entity);
@@ -275,15 +279,23 @@ public class InfinityNovaRenderer extends EntityRenderer<InfinityNovaEntity> {
         }
         if (visibleCells.isEmpty()) return;
 
-        float scrollU = (ageSec * 0.062F) % 1.0F;
-        float scrollV = (ageSec * 0.040F) % 1.0F;
-
         float m00 = pm.m00(), m01 = pm.m10(), m02 = pm.m20(), m03 = pm.m30();
         float m10 = pm.m01(), m11 = pm.m11(), m12 = pm.m21(), m13 = pm.m31();
         float m20 = pm.m02(), m21 = pm.m12(), m22 = pm.m22(), m23 = pm.m32();
 
+        // Enable smooth bilinear filtering on our 1024x1024 stained-glass floral & silk-ribbon filigree!
+        Minecraft mc = Minecraft.getInstance();
+        mc.getTextureManager().getTexture(GROUND_TEX).setFilter(true, false);
+        mc.getTextureManager().getTexture(GROUND_GLOW_TEX).setFilter(true, false);
+
+        float driftU = (ageSec * 0.011F) % 1.0F;
+        float driftV = (ageSec * 0.007F) % 1.0F;
+        float glowDriftU = (-ageSec * 0.009F) % 1.0F;
+        if (glowDriftU < 0.0F) glowDriftU += 1.0F;
+        float glowDriftV = (ageSec * 0.006F) % 1.0F;
+
         // =====================================================================
-        // Pass 1: 4x4 Greedy-Merged Ground Surface + Step Walls (level-15 self-emissive iridescent carpet!)
+        // Pass 1: 4x4 Greedy-Merged Soft Moonlit Aurora Caustics & Drifting Sakura Petals (32x32 airy scale!)
         // =====================================================================
         VertexConsumer baseVc = buffer.getBuffer(RenderType.entityTranslucentEmissive(GROUND_TEX));
         int terrainLight = LightTexture.FULL_BRIGHT;
@@ -299,10 +311,10 @@ public class InfinityNovaRenderer extends EntityRenderer<InfinityNovaEntity> {
                 float f2 = smoothRadialFade(activeR, q.d2, rimBand);
                 float f3 = smoothRadialFade(activeR, q.d3, rimBand);
 
-                int a0 = Math.round(238.0F * f0);
-                int a1 = Math.round(238.0F * f1);
-                int a2 = Math.round(238.0F * f2);
-                int a3 = Math.round(238.0F * f3);
+                int a0 = Math.round(240.0F * f0);
+                int a1 = Math.round(240.0F * f1);
+                int a2 = Math.round(240.0F * f2);
+                int a3 = Math.round(240.0F * f3);
                 if ((a0 | a1 | a2 | a3) <= 3) continue;
 
                 float ax = m00 * q.x0 + m01 * q.y0 + m02 * q.z0 + m03;
@@ -321,11 +333,8 @@ public class InfinityNovaRenderer extends EntityRenderer<InfinityNovaEntity> {
                 float dy = m10 * q.x3 + m11 * q.y3 + m12 * q.z3 + m13;
                 float dz = m20 * q.x3 + m21 * q.y3 + m22 * q.z3 + m23;
 
-                float u0 = q.u0 + scrollU;
-                float u1 = q.u1 + scrollU;
-                float v0 = q.v0 + scrollV;
-                float v1 = q.v1 + scrollV;
-
+                float u0 = q.u0 + driftU, u1 = q.u1 + driftU;
+                float v0 = q.v0 + driftV, v1 = q.v1 + driftV;
                 baseVc.addVertex(ax, ay, az, (a0 << 24) | 0xFFFFFF, u0, v0, OverlayTexture.NO_OVERLAY, terrainLight, q.nx, q.ny, q.nz);
                 baseVc.addVertex(bx, by, bz, (a1 << 24) | 0xFFFFFF, u0, v1, OverlayTexture.NO_OVERLAY, terrainLight, q.nx, q.ny, q.nz);
                 baseVc.addVertex(cx, cy, cz, (a2 << 24) | 0xFFFFFF, u1, v1, OverlayTexture.NO_OVERLAY, terrainLight, q.nx, q.ny, q.nz);
@@ -334,12 +343,9 @@ public class InfinityNovaRenderer extends EntityRenderer<InfinityNovaEntity> {
         }
 
         // =====================================================================
-        // Pass 2: Soft Ground Self-Emissive Shimmer + Bright Dissolving Rim Wave (eyes pass!)
+        // Pass 2: Gentle Counter-Drifting Starlight Water-Caustic Shimmer + Breathing Pulse (eyes pass!)
         // =====================================================================
         VertexConsumer glowVc = buffer.getBuffer(RenderType.eyes(GROUND_GLOW_TEX));
-        float scrollGU = (ageSec * 0.088F) % 1.0F;
-        float scrollGV = (-ageSec * 0.046F) % 1.0F;
-        if (scrollGV < 0.0F) scrollGV += 1.0F;
 
         for (int c = 0, cn = visibleCells.size(); c < cn; c++) {
             List<GroundQuad> gQuads = visibleCells.get(c).groundQuads;
@@ -347,10 +353,13 @@ public class InfinityNovaRenderer extends EntityRenderer<InfinityNovaEntity> {
                 GroundQuad q = gQuads.get(i);
                 if (q.minDist > activeR) continue;
 
-                int g0 = computeGroundGlowByte(activeR, q.d0, rimBand);
-                int g1 = computeGroundGlowByte(activeR, q.d1, rimBand);
-                int g2 = computeGroundGlowByte(activeR, q.d2, rimBand);
-                int g3 = computeGroundGlowByte(activeR, q.d3, rimBand);
+                float radialWave = 0.50F + 0.50F * Mth.sin(q.minDist * 0.24F - ageSec * 2.2F);
+                float pulseBoost = 0.58F + 0.52F * radialWave;
+
+                int g0 = Mth.clamp(Math.round(computeGroundGlowByte(activeR, q.d0, rimBand) * pulseBoost), 0, 255);
+                int g1 = Mth.clamp(Math.round(computeGroundGlowByte(activeR, q.d1, rimBand) * pulseBoost), 0, 255);
+                int g2 = Mth.clamp(Math.round(computeGroundGlowByte(activeR, q.d2, rimBand) * pulseBoost), 0, 255);
+                int g3 = Mth.clamp(Math.round(computeGroundGlowByte(activeR, q.d3, rimBand) * pulseBoost), 0, 255);
                 if ((g0 | g1 | g2 | g3) <= 8) continue;
 
                 float offX = q.nx * 0.004F;
@@ -378,16 +387,13 @@ public class InfinityNovaRenderer extends EntityRenderer<InfinityNovaEntity> {
                 float dy = m10 * x3 + m11 * y3 + m12 * z3 + m13;
                 float dz = m20 * x3 + m21 * y3 + m22 * z3 + m23;
 
-                float gu0 = q.u0 + scrollGU;
-                float gu1 = q.u1 + scrollGU;
-                float gv0 = q.v0 + scrollGV;
-                float gv1 = q.v1 + scrollGV;
-
                 int c0 = (g0 << 24) | (g0 << 16) | (g0 << 8) | g0;
                 int c1 = (g1 << 24) | (g1 << 16) | (g1 << 8) | g1;
                 int c2 = (g2 << 24) | (g2 << 16) | (g2 << 8) | g2;
                 int c3 = (g3 << 24) | (g3 << 16) | (g3 << 8) | g3;
 
+                float gu0 = q.u0 + glowDriftU, gu1 = q.u1 + glowDriftU;
+                float gv0 = q.v0 + glowDriftV, gv1 = q.v1 + glowDriftV;
                 glowVc.addVertex(ax, ay, az, c0, gu0, gv0, OverlayTexture.NO_OVERLAY, LightTexture.FULL_BRIGHT, q.nx, q.ny, q.nz);
                 glowVc.addVertex(bx, by, bz, c1, gu0, gv1, OverlayTexture.NO_OVERLAY, LightTexture.FULL_BRIGHT, q.nx, q.ny, q.nz);
                 glowVc.addVertex(cx, cy, cz, c2, gu1, gv1, OverlayTexture.NO_OVERLAY, LightTexture.FULL_BRIGHT, q.nx, q.ny, q.nz);
@@ -606,8 +612,8 @@ public class InfinityNovaRenderer extends EntityRenderer<InfinityNovaEntity> {
         List<GroundQuad> groundQuads = new ArrayList<>(32);
         List<PlantQuad> plantQuads = new ArrayList<>(48);
         boolean[][] visited = new boolean[w][h];
-        // Wide 24-block seamless aurora tile (3x broader / 9x less dense than 8-block tiling!)
-        int tileBlocks = 24;
+        // Vast 32-block airy seamless moonlit aurora water-caustic & sakura petal tile (zero repetitive grid!)
+        int tileBlocks = 32;
         float tileScale = 1.0F / tileBlocks;
 
         double minWorldX = Double.POSITIVE_INFINITY, minWorldY = Double.POSITIVE_INFINITY, minWorldZ = Double.POSITIVE_INFINITY;

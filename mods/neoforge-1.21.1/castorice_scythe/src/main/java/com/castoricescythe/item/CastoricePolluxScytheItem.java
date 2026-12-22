@@ -76,26 +76,11 @@ public class CastoricePolluxScytheItem extends CastoriceScytheItem {
         }
 
         if (elapsed == CHARGE_READY_TICKS) {
-            boolean hasDragon = getScytheTier() >= 3 && CastoriceCombatEngine.getActiveDragon(serverLevel, player) != null;
-            boolean fullNewbud = player.isCreative() || CastoriceCombatEngine.getNewbud(player.getUUID()) >= 100;
-            String key;
-            if (hasDragon) {
-                key = "castorice_scythe.hud.dive_ready";
-            } else if (getScytheTier() >= 3) {
-                key = "castorice_scythe.hud.domain_ready";
-            } else {
-                key = fullNewbud ? "castorice_scythe.hud.tier2_overdrive_ready" : "castorice_scythe.hud.flower_ready";
-            }
-            player.displayClientMessage(Component.translatable(key).withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD), true);
             serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.75F, 1.30F);
         }
 
         if (elapsed == JUST_START_TICKS) {
-            player.displayClientMessage(
-                    Component.translatable("castorice_scythe.hud.just_ready").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-                    true
-            );
             serverLevel.sendParticles(ParticleTypes.FLASH, player.getX(), player.getY() + 1.2, player.getZ(), 1, 0, 0, 0, 0);
             serverLevel.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.1, player.getZ(), 10, 0.55, 0.45, 0.55, 0.06);
             serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
@@ -110,6 +95,7 @@ public class CastoricePolluxScytheItem extends CastoriceScytheItem {
         }
         int elapsed = getUseDuration(stack, living) - timeLeft;
         InteractionHand hand = player.getUsedItemHand();
+
         if (elapsed < CHARGE_READY_TICKS) {
             player.swing(hand, true);
             if (level instanceof ServerLevel serverLevel) {
@@ -125,7 +111,12 @@ public class CastoricePolluxScytheItem extends CastoriceScytheItem {
 
         boolean isJust = elapsed >= JUST_START_TICKS && elapsed <= JUST_END_TICKS;
         if (level instanceof ServerLevel serverLevel) {
-            CastoriceCombatEngine.castChargedAbility(serverLevel, player, isJust, getScytheTier());
+            int effectiveTier = getScytheTier();
+            if (effectiveTier >= 3) {
+                boolean hasDragon = CastoriceCombatEngine.getActiveDragon(serverLevel, player) != null;
+                effectiveTier = hasDragon ? 3 : 2;
+            }
+            CastoriceCombatEngine.castChargedAbility(serverLevel, player, isJust, effectiveTier);
         }
     }
 

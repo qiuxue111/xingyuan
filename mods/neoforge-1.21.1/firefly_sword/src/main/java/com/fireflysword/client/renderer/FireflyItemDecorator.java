@@ -31,6 +31,9 @@ public final class FireflyItemDecorator implements IItemDecorator {
 
 	@Override
 	public boolean render(GuiGraphics gui, Font font, ItemStack stack, int xOffset, int yOffset) {
+		if (!com.fireflysword.client.FireflyVfxSettings.itemGlow()) {
+			return false;
+		}
 		boolean ultimate = stack.getItem() instanceof FireflyUltimateSwordItem;
 		boolean upgraded = stack.getItem() instanceof FireflyResonantSwordItem;
 

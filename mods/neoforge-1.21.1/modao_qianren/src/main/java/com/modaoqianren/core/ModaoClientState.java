@@ -52,7 +52,7 @@ public final class ModaoClientState {
     }
 
     public static void markClientComboPrimed() {
-        clientComboPrimeUntilNanos = animationNanos() + 800_000_000L;
+        clientComboPrimeUntilNanos = animationNanos() + 1_200_000_000L;
     }
 
     public static boolean consumeClientComboPrime() {

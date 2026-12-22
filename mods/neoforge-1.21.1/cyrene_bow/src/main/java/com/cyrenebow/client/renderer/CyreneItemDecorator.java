@@ -28,6 +28,9 @@ public final class CyreneItemDecorator implements IItemDecorator {
 
     @Override
     public boolean render(GuiGraphics gui, Font font, ItemStack stack, int xOffset, int yOffset) {
+        if (!com.cyrenebow.client.CyreneVfxSettings.itemGlow()) {
+            return false;
+        }
         if (!(stack.getItem() instanceof CyreneBowOriginItem bow)) {
             return false;
         }

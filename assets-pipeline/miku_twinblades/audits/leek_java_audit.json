@@ -1,0 +1,41 @@
+{
+  "path": "miku_twinblades_neoforge_1211\\src\\main\\resources\\assets\\miku_twinblades\\models\\item\\miku_leek_3d.json",
+  "profile": "java-legacy",
+  "kind": "java-model",
+  "structural_errors_absent": true,
+  "dependencies_complete": true,
+  "counts": {
+    "elements": 12,
+    "plane_elements": 0,
+    "inverted_elements": 0,
+    "rotated_elements": 6,
+    "declared_export_faces": 72
+  },
+  "textures": {
+    "miku_twinblades:item/miku_leek_block": {
+      "size": [
+        32,
+        32
+      ],
+      "pixels": 1024,
+      "rgba_base_bytes": 4096,
+      "transparent_pixels": 0,
+      "partial_alpha_pixels": 0,
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 1,
+      "animation_metadata_checked": false
+    }
+  },
+  "texture_pixels": 1024,
+  "errors": [],
+  "warnings": [],
+  "limitations": [
+    "No Minecraft client render or FPS measurement",
+    "No full schema validation or arbitrary overlap/hidden-face proof",
+    "No custom animation expansion, bone transform baking or outline pairing verification",
+    "Pack version, item definitions and display contexts require separate checks"
+  ]
+}

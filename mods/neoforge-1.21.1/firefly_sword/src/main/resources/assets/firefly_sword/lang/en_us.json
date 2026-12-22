@@ -1,6 +1,7 @@
 {
   "key.categories.firefly_sword": "Firefly Sword",
   "key.firefly_sword.dodge": "SAM Dodge Dash / Locked Air-Trick",
+  "key.firefly_sword.ultimate": "Cast Ultimate [Scorched Star Apocalypse] (Hold)",
   "entity.firefly_sword.firefly_drive": "Firefly Crescent Sword Wave",
   "entity.firefly_sword.firefly_phantom_sword": "SAM Phantom Firefly Blade",
   "entity.firefly_sword.firefly_nova": "Scorched Starlight Rift",
@@ -13,7 +14,7 @@
   "item.firefly_sword.firefly_sword_resonant.skill_tip": "RMB: Cross Wave / Hold [Dying Star Overload] · V: SAM Dodge · Shift: Lock-On",
   "item.firefly_sword.firefly_sword_ultimate": "Firefly's Final Missive \"Scorched Star Apocalypse\"",
   "item.firefly_sword.firefly_sword_ultimate.tooltip": "Final Form · Scorched Star Apocalypse",
-  "item.firefly_sword.firefly_sword_ultimate.skill_tip": "RMB: Annihilation Waves / Hold [Scorched Star Apocalypse] · V: SAM Dodge · Shift: Lock-On",
+  "item.firefly_sword.firefly_sword_ultimate.skill_tip": "RMB: Annihilation Waves / Hold [Dying Star] · Hold Mouse5: [Scorched Star Apocalypse] · V: Dodge · Shift: Lock",
   "firefly_sword.tooltip.power_sync": "✦ Modpack Power Sync: Top [%s] %s ATK -> This Tier %s ATK (%s, min %s)",
   "firefly_sword.tooltip.ultimate_apocalypse_line": "✦ Finale: Scorched Star Apocalypse",
   "firefly_sword.tooltip.ultimate_annihilate_line": "✦ Passive: Absolute Verdict",

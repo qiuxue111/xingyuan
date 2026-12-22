@@ -156,4 +156,36 @@ public final class ModaoRenderTypes extends RenderType {
     public static RenderType guiAdditiveGlow(ResourceLocation texture) {
         return GUI_ADDITIVE_GLOW.apply(texture);
     }
+
+    /** Universal Arsenal Pass-1 Crisp Inverted-Hull Silhouette Outline Core (CULL + reversed winding -> outer silhouette only!). */
+    public static final RenderType ARSENAL_OUTLINE_CORE = RenderType.create(
+            "arsenal_outline_core",
+            DefaultVertexFormat.POSITION_COLOR,
+            VertexFormat.Mode.QUADS,
+            4096,
+            false,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(RenderStateShard.RENDERTYPE_LIGHTNING_SHADER)
+                    .setWriteMaskState(RenderStateShard.COLOR_WRITE)
+                    .setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
+                    .setCullState(RenderStateShard.CULL)
+                    .createCompositeState(false)
+    );
+
+    /** Universal Arsenal Pass-2 HDR Additive Flowing Silhouette Halo (CULL + reversed winding -> flowing light & Iris bloom!). */
+    public static final RenderType ARSENAL_OUTLINE_FLOW = RenderType.create(
+            "arsenal_outline_flow",
+            DefaultVertexFormat.POSITION_COLOR,
+            VertexFormat.Mode.QUADS,
+            4096,
+            false,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(RenderStateShard.RENDERTYPE_LIGHTNING_SHADER)
+                    .setWriteMaskState(RenderStateShard.COLOR_WRITE)
+                    .setTransparencyState(RenderStateShard.LIGHTNING_TRANSPARENCY)
+                    .setCullState(RenderStateShard.CULL)
+                    .createCompositeState(false)
+    );
 }

@@ -7,10 +7,11 @@ run/
 *.log
 hs_err_pid*
 
-# Binary Deliverables & Archives (keep Gradle wrapper jar only)
+# Binary Deliverables & Archives (keep Gradle wrapper jar & runtime YSM chibi pack only)
 *.jar
 !**/gradle/wrapper/gradle-wrapper.jar
 *.zip
+!mods/neoforge-1.21.1/aris_gear/src/main/resources/aris_gear_ysm/aris_chibi.zip
 *.7z
 *.rar
 backup_old_jars/

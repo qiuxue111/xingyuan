@@ -36,13 +36,14 @@ import java.util.concurrent.ConcurrentHashMap;
  * - Provides 24m / 60m smart target filtering (prioritizing hostile monsters)
  */
 public final class ModaoCombatEngine {
-    private static final long COMBO_WINDOW_TICKS = 16L;
+    private static final long COMBO_WINDOW_TICKS = 24L;
     private static final long STAGE1_DEBOUNCE_NANOS = 140_000_000L;     // 0.14s anti-double-trigger guard (NO cooldown!)
     private static final long STAGE1_FAST_CHAIN_NANOS = 780_000_000L;   // Brisk beat-to-beat follow-up within 0.78s triggers Fast 1.38x tempo!
     private static final long STAGE1_COMBO_RESET_NANOS = 1_650_000_000L;// Pause cleanly up to 1.65s to continue Beat 2/3, or stop longer to reset to Beat 1!
     private static final long STAGE3_COOLDOWN_TICKS = 160L; // 8s in survival; 0s in creative
 
     private static final Map<UUID, Long> COMBO_PRIME_UNTIL = new ConcurrentHashMap<>();
+    private static final Map<UUID, Boolean> ULT_CHARGING = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> STAGE1_LAST_CAST_NANOS = new ConcurrentHashMap<>();
     private static final Map<UUID, Integer> STAGE1_COMBO_STEP = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> ULT_COOLDOWN_UNTIL = new ConcurrentHashMap<>();
@@ -55,6 +56,7 @@ public final class ModaoCombatEngine {
     public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         UUID id = event.getEntity().getUUID();
         COMBO_PRIME_UNTIL.remove(id);
+        ULT_CHARGING.remove(id);
         STAGE1_LAST_CAST_NANOS.remove(id);
         STAGE1_COMBO_STEP.remove(id);
         ULT_COOLDOWN_UNTIL.remove(id);
@@ -78,32 +80,45 @@ public final class ModaoCombatEngine {
         }
     }
 
-    public static void primeTier3Combo(ServerPlayer player) {
-        if (!(player.getMainHandItem().getItem() instanceof ModaoQianrenItem item)) {
+    public static void startUltimateKeyCharge(ServerPlayer player) {
+        if (!(player.getMainHandItem().getItem() instanceof ModaoQianrenItem item) || item.getWeaponTier() < 3) {
             return;
         }
-        if (player.isUsingItem() || getActiveSwarm(player.serverLevel(), player) != null) {
-            return;
-        }
-        if (item.getWeaponTier() < 3) {
+        if (getActiveSwarm(player.serverLevel(), player) != null) {
             return;
         }
         long now = player.level().getGameTime();
-        COMBO_PRIME_UNTIL.put(player.getUUID(), now + COMBO_WINDOW_TICKS);
-        player.displayClientMessage(Component.translatable("modao_qianren.hud.combo_ready"), true);
+        COMBO_PRIME_UNTIL.put(player.getUUID(), now);
+        ULT_CHARGING.put(player.getUUID(), Boolean.TRUE);
     }
 
-    public static boolean isComboPrimed(ServerPlayer player) {
-        long until = COMBO_PRIME_UNTIL.getOrDefault(player.getUUID(), -1L);
-        return player.level().getGameTime() <= until;
-    }
-
-    public static boolean consumeComboPrime(ServerPlayer player) {
-        if (!isComboPrimed(player)) {
-            return false;
-        }
+    public static void cancelUltimateKeyCharge(ServerPlayer player) {
         COMBO_PRIME_UNTIL.remove(player.getUUID());
-        return true;
+        ULT_CHARGING.remove(player.getUUID());
+    }
+
+    public static void releaseUltimateKeyCharge(ServerPlayer player) {
+        UUID id = player.getUUID();
+        Long startTick = COMBO_PRIME_UNTIL.remove(id);
+        boolean was = Boolean.TRUE.equals(ULT_CHARGING.remove(id));
+        if (!was || startTick == null) {
+            return;
+        }
+        if (!(player.getMainHandItem().getItem() instanceof ModaoQianrenItem item) || item.getWeaponTier() < 3) {
+            return;
+        }
+        long elapsed = player.level().getGameTime() - startTick;
+        if (elapsed >= 9L) {
+            triggerStage3Ultimate(player.serverLevel(), player);
+        }
+    }
+
+    public static boolean isUltimateCharging(ServerPlayer player) {
+        return Boolean.TRUE.equals(ULT_CHARGING.get(player.getUUID()));
+    }
+
+    public static boolean consumeUltimateCharge(ServerPlayer player) {
+        return Boolean.TRUE.equals(ULT_CHARGING.remove(player.getUUID()));
     }
 
     public static ThousandBladesEntity getActiveSwarm(ServerLevel level, Player player) {
@@ -262,8 +277,6 @@ public final class ModaoCombatEngine {
         if (!player.isCreative()) {
             long readyAt = ULT_COOLDOWN_UNTIL.getOrDefault(player.getUUID(), 0L);
             if (now < readyAt) {
-                int secs = (int) Math.ceil((readyAt - now) / 20.0);
-                player.displayClientMessage(Component.translatable("modao_qianren.hud.cooldown", secs), true);
                 return false;
             }
             ULT_COOLDOWN_UNTIL.put(player.getUUID(), now + STAGE3_COOLDOWN_TICKS);
@@ -281,7 +294,6 @@ public final class ModaoCombatEngine {
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.TRIDENT_RIPTIDE_3.value(), SoundSource.PLAYERS, 1.25F, 1.35F);
         player.swing(InteractionHand.MAIN_HAND, true);
-        player.displayClientMessage(Component.translatable("modao_qianren.hud.ult_phase_cone"), true);
         return true;
     }
 

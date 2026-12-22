@@ -25,17 +25,20 @@ public final class ModaoItemDecorator implements IItemDecorator {
     private static final ResourceLocation GLOW_ORB_TEX = ModaoQianrenMod.id("textures/entity/modao_glow_orb.png");
     private static final ResourceLocation STAR_FLARE_TEX = ModaoQianrenMod.id("textures/entity/modao_star_flare.png");
 
-    // Exact [0..16] slot coordinates measured directly from the rendered 128x128 Tang-dao GUI icons
-    private static final float BLADE_TIP_X = 14.63F;
-    private static final float BLADE_TIP_Y = 2.28F;
-    private static final float GUARD_CORE_X = 3.67F;
-    private static final float GUARD_CORE_Y = 12.33F;
+    // Exact [0..16] slot coordinates measured directly from the rendered 128x128 elongated-hilt Tang-dao GUI icons
+    private static final float BLADE_TIP_X = 14.82F;
+    private static final float BLADE_TIP_Y = 2.08F;
+    private static final float GUARD_CORE_X = 4.41F;
+    private static final float GUARD_CORE_Y = 11.59F;
 
     private ModaoItemDecorator() {
     }
 
     @Override
     public boolean render(GuiGraphics gui, Font font, ItemStack stack, int xOffset, int yOffset) {
+        if (!com.modaoqianren.client.ArsenalVfxConfig.isEnabled(com.modaoqianren.client.ArsenalVfxConfig.ARSENAL_ITEM_GLOW)) {
+            return false;
+        }
         if (!(stack.getItem() instanceof ModaoQianrenItem item)) {
             return false;
         }

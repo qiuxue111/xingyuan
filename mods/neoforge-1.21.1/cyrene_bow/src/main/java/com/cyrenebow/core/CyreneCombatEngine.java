@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -29,6 +30,8 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -60,7 +63,14 @@ public final class CyreneCombatEngine {
     private static final Map<UUID, Integer> ACTIVE_ULT_NOVA_ID = new ConcurrentHashMap<>();
     private static final Map<UUID, Integer> ACTIVE_ULT_ARROW_ID = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> ULT_ACTIVE_UNTIL_TICK = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> ULT_PRIME_UNTIL = new ConcurrentHashMap<>();
+    private static final Map<UUID, Boolean> ULT_CHARGING = new ConcurrentHashMap<>();
+    private static final long ULT_PRIME_WINDOW_TICKS = 24L;
 
+    private record AimSample(Vec3 point, long gameTime) {
+    }
+
+    private static final Map<UUID, AimSample> CLIENT_AIM_TARGETS = new ConcurrentHashMap<>();
     private static final ThreadLocal<Boolean> APPLYING_TRUE_DAMAGE = ThreadLocal.withInitial(() -> Boolean.FALSE);
 
     private CyreneCombatEngine() {
@@ -110,7 +120,7 @@ public final class CyreneCombatEngine {
         }
         long now = level.getGameTime();
         long until = ULT_ACTIVE_UNTIL_TICK.getOrDefault(id, 0L);
-        if (now < until) {
+        if (now < until && (until - now) <= InfinityNovaEntity.TOTAL_DURATION_TICKS + 40L) {
             return (int) (until - now);
         }
         // Clean stale lock markers cleanly
@@ -139,10 +149,6 @@ public final class CyreneCombatEngine {
         if (sp != null) {
             syncHud(sp);
             if (canCastUltimate(sp)) {
-                sp.displayClientMessage(
-                        Component.translatable("cyrene_bow.hud.ult_ready").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-                        true
-                );
                 level.playSound(null, sp.getX(), sp.getY(), sp.getZ(),
                         SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.85F, 1.55F);
             }
@@ -155,8 +161,80 @@ public final class CyreneCombatEngine {
     }
 
     public static boolean isInRippleState(ServerPlayer player) {
+        long now = player.level().getGameTime();
         long until = RIPPLE_UNTIL_TICK.getOrDefault(player.getUUID(), 0L);
-        return player.level().getGameTime() < until;
+        return now < until && (until - now) <= InfinityNovaEntity.TOTAL_DURATION_TICKS + 40L;
+    }
+
+    public static void startUltimateKeyCharge(ServerPlayer player) {
+        if (player == null || getHeldTier(player) < 3 || !canCastUltimate(player)) {
+            return;
+        }
+        long now = player.level().getGameTime();
+        ULT_PRIME_UNTIL.put(player.getUUID(), now);
+        ULT_CHARGING.put(player.getUUID(), Boolean.TRUE);
+    }
+
+    public static void cancelUltimateKeyCharge(ServerPlayer player) {
+        if (player == null) return;
+        ULT_PRIME_UNTIL.remove(player.getUUID());
+        ULT_CHARGING.remove(player.getUUID());
+    }
+
+    public static void updateClientAimTarget(ServerPlayer player, Vec3 target) {
+        if (player == null || target == null) return;
+        if (!Double.isFinite(target.x) || !Double.isFinite(target.y) || !Double.isFinite(target.z)) return;
+        if (target.distanceToSqr(player.getEyePosition()) <= 112.0 * 112.0) {
+            CLIENT_AIM_TARGETS.put(player.getUUID(), new AimSample(target, player.serverLevel().getGameTime()));
+        }
+    }
+
+    private static Vec3 resolveValidatedAimTarget(ServerLevel level, ServerPlayer player, Vec3 explicitAim, double fallbackRange) {
+        Vec3 eye = player.getEyePosition();
+        Vec3 look = player.getLookAngle().normalize();
+
+        Vec3 candidate = explicitAim;
+        if (candidate == null) {
+            AimSample cached = CLIENT_AIM_TARGETS.get(player.getUUID());
+            if (cached != null && (level.getGameTime() - cached.gameTime()) <= 12L) {
+                candidate = cached.point();
+            }
+        }
+        if (candidate != null
+                && Double.isFinite(candidate.x) && Double.isFinite(candidate.y) && Double.isFinite(candidate.z)) {
+            double dSq = candidate.distanceToSqr(eye);
+            if (dSq >= 1.5 * 1.5 && dSq <= 112.0 * 112.0) {
+                return candidate;
+            }
+        }
+        // Fallback: server raycast from eye along look vector
+        Vec3 farEnd = eye.add(look.scale(fallbackRange));
+        var clip = level.clip(new net.minecraft.world.level.ClipContext(
+                eye, farEnd,
+                net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE,
+                player
+        ));
+        return clip.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK ? clip.getLocation() : farEnd;
+    }
+
+    public static void releaseUltimateKeyCharge(ServerPlayer player, Vec3 clientLanding) {
+        if (player == null) return;
+        UUID id = player.getUUID();
+        Long startTick = ULT_PRIME_UNTIL.remove(id);
+        boolean was = Boolean.TRUE.equals(ULT_CHARGING.remove(id));
+        if (!was || startTick == null) return;
+        if (!(player.getMainHandItem().getItem() instanceof CyreneBowOriginItem bow) || bow.getTier() < 3) {
+            return;
+        }
+        long elapsed = player.level().getGameTime() - startTick;
+        if (elapsed >= bow.getUltimateDrawTicks() - 1L && canCastUltimate(player)) {
+            castUltimateOathOfInfinity(player.serverLevel(), player, bow, clientLanding);
+        }
+    }
+
+    public static boolean isUltimateCharging(ServerPlayer player) {
+        return player != null && Boolean.TRUE.equals(ULT_CHARGING.get(player.getUUID()));
     }
 
     public static void onChargeStarted(ServerPlayer player) {
@@ -173,10 +251,6 @@ public final class CyreneCombatEngine {
         RECOLLECTION.put(id, next);
 
         if (prev < thresh && next >= thresh && !isUltimateActive(player.serverLevel(), id)) {
-            player.displayClientMessage(
-                    Component.translatable("cyrene_bow.hud.ult_ready").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-                    true
-            );
             player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.9F, 1.6F);
         }
@@ -217,24 +291,29 @@ public final class CyreneCombatEngine {
     }
 
     // =========================================================================
-    // Tier 2 & Tier 3 Infinite Charge -> Left-Click Detached Iridescent Stream (Launches from Bow Arrow Rest!)
+    // Tier 1 Precision Charge (RMB+LMB) & Tier 2/3 Free-Flow Infinite Charge Detached Iridescent Stream
     // =========================================================================
-    public static void fireIridescentStream(ServerPlayer player, boolean perfect, Vec3 clientBowOrigin) {
-        if (!player.isUsingItem() || !(player.getUseItem().getItem() instanceof CyreneBowOriginItem bow) || bow.getTier() < 2) {
+    public static void fireIridescentStream(ServerPlayer player, boolean perfect, Vec3 clientBowOrigin, Vec3 clientAimTarget) {
+        if (!player.isUsingItem() || !(player.getUseItem().getItem() instanceof CyreneBowOriginItem bow) || bow.getTier() < 1) {
+            return;
+        }
+        // Strictly block Iridescent Stream during Tier 3 LMB -> Hold RMB Ultimate Charge!
+        if (isUltimateCharging(player)) {
             return;
         }
         ServerLevel level = player.serverLevel();
         long now = level.getGameTime();
         UUID id = player.getUUID();
-        if (now < STREAM_CD_UNTIL.getOrDefault(id, 0L)) {
+        long streamCdUntil = STREAM_CD_UNTIL.getOrDefault(id, 0L);
+        if (now < streamCdUntil && (streamCdUntil - now) <= 20L) {
             return;
         }
         STREAM_CD_UNTIL.put(id, now + 6L); // server-side anti-spam guard (~0.3s)
         STREAM_FIRED_THIS_HOLD.put(id, Boolean.TRUE);
 
         int tier = bow.getTier();
-        // Precision-bar minigame removed on BOTH Tier 2 & Tier 3 — every LMB click fires full Super Stream!
-        boolean isSuper = true;
+        // Tier 1 uses precision timing bar (perfect = Super Stream, miss = Normal Stream); Tier 2/3 always Super Stream!
+        boolean isSuper = (tier >= 2) || perfect;
 
         Vec3 look = player.getLookAngle().normalize();
         Vec3 right = look.cross(new Vec3(0, 1, 0));
@@ -254,32 +333,22 @@ public final class CyreneCombatEngine {
             origin = clientBowOrigin;
         }
 
-        // Aim stream from bow arrow rest smoothly onto the player's exact crosshair target!
-        Vec3 eye = player.getEyePosition();
-        Vec3 farAim = eye.add(look.scale(64.0));
-        net.minecraft.world.phys.HitResult clip = level.clip(new net.minecraft.world.level.ClipContext(
-                eye, farAim,
-                net.minecraft.world.level.ClipContext.Block.COLLIDER,
-                net.minecraft.world.level.ClipContext.Fluid.NONE,
-                player
-        ));
-        Vec3 aimTarget = (clip.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK
-                && clip.getLocation().distanceToSqr(eye) > 9.0)
-                ? clip.getLocation()
-                : farAim;
+        // Aim stream from bow arrow rest smoothly onto the player's exact screen-center crosshair target!
+        Vec3 aimTarget = resolveValidatedAimTarget(level, player, clientAimTarget, 84.0);
         Vec3 streamDir = aimTarget.subtract(origin);
         streamDir = (streamDir.lengthSqr() > 1e-4) ? streamDir.normalize() : look;
 
         double tierBase = CyrenePowerScanner.getTierDamage(tier);
-        float pulseDmg = (float) (tierBase * 1.05);
+        float pulseDmg = (float) (tierBase * (isSuper ? 1.05 : 0.68));
 
         IridescentStreamEntity stream = IridescentStreamEntity.create(level, player, origin, streamDir, isSuper, tier, pulseDmg);
         level.addFreshEntity(stream);
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.90F, 1.65F);
+                isSuper ? SoundEvents.BEACON_ACTIVATE : SoundEvents.AMETHYST_BLOCK_CHIME,
+                SoundSource.PLAYERS, isSuper ? 0.90F : 0.80F, isSuper ? 1.65F : 1.45F);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.TRIDENT_RIPTIDE_3.value(), SoundSource.PLAYERS, 0.60F, 1.55F);
+                SoundEvents.TRIDENT_RIPTIDE_3.value(), SoundSource.PLAYERS, isSuper ? 0.60F : 0.42F, isSuper ? 1.55F : 1.35F);
         level.sendParticles(ParticleTypes.FLASH, origin.x, origin.y, origin.z, 1, 0, 0, 0, 0);
 
         // Only Tier 3 accumulates Recollection toward Ultimate (+4 per stream!)
@@ -295,15 +364,12 @@ public final class CyreneCombatEngine {
         int tier = bow.getTier();
         boolean firedStream = Boolean.TRUE.equals(STREAM_FIRED_THIS_HOLD.remove(player.getUUID()));
 
-        // Strictly ONLY Tier 3 has Ultimate!
-        boolean ultReady = tier >= 3 && usedTicks >= bow.getUltimateDrawTicks() && canCastUltimate(player);
-        if (ultReady) {
-            castUltimateOathOfInfinity(level, player, bow);
+        if (usedTicks < 3) {
             return;
         }
 
-        // If Tier 2/3 already poured streams during this infinite hold, releasing RMB simply finishes charging cleanly!
-        if (tier >= 2 && firedStream) {
+        // If any tier (Tier 1 precision stream or Tier 2/3 free-flow stream) fired during this hold, release finishes cleanly!
+        if (firedStream) {
             return;
         }
 
@@ -311,7 +377,10 @@ public final class CyreneCombatEngine {
         double baseDmg = CyrenePowerScanner.getTierDamage(tier) * (0.55 + 0.65 * power);
 
         Vec3 look = player.getLookAngle().normalize();
-        Vec3 spawnPos = player.getEyePosition().add(look.scale(0.65)).add(0.0, -0.10, 0.0);
+        Vec3 spawnPos = player.getEyePosition().add(look.scale(0.65)).add(0.0, -0.06, 0.0);
+        Vec3 aimTarget = resolveValidatedAimTarget(level, player, null, 72.0);
+        Vec3 fireDir = aimTarget.subtract(spawnPos);
+        fireDir = fireDir.lengthSqr() > 1.0E-4 ? fireDir.normalize() : look;
 
         int mode = (inRipple || (tier >= 3 && power >= 0.99F))
                 ? StarlightArrowEntity.MODE_ENHANCED
@@ -320,17 +389,17 @@ public final class CyreneCombatEngine {
         float finalDmg = (float) (mode == StarlightArrowEntity.MODE_ENHANCED ? baseDmg * 1.35 : baseDmg);
 
         StarlightArrowEntity arrow = StarlightArrowEntity.create(
-                level, player, spawnPos, look.scale(speed), finalDmg, mode, tier
+                level, player, spawnPos, fireDir.scale(speed), finalDmg, mode, tier
         );
         level.addFreshEntity(arrow);
 
         // Tier 3 in Ripple state launches a twin flanking crystal-petal arrow!
         if (tier >= 3 && inRipple) {
-            Vec3 right = look.cross(new Vec3(0, 1, 0));
+            Vec3 right = fireDir.cross(new Vec3(0, 1, 0));
             if (right.lengthSqr() < 1e-4) right = new Vec3(1, 0, 0);
             right = right.normalize();
             for (int sign : new int[]{-1, 1}) {
-                Vec3 dir = look.add(right.scale(sign * 0.06)).normalize();
+                Vec3 dir = fireDir.add(right.scale(sign * 0.06)).normalize();
                 StarlightArrowEntity petal = StarlightArrowEntity.create(
                         level, player, spawnPos.add(right.scale(sign * 0.28)), dir.scale(3.4),
                         (float) (baseDmg * 0.55), StarlightArrowEntity.MODE_PETAL_HOMING, tier
@@ -354,18 +423,22 @@ public final class CyreneCombatEngine {
     // =========================================================================
     public static void performQuickStarArc(ServerLevel level, ServerPlayer player, CyreneBowOriginItem bow) {
         long now = level.getGameTime();
-        if (now < QUICK_ARC_CD_UNTIL.getOrDefault(player.getUUID(), 0L)) {
+        long quickUntil = QUICK_ARC_CD_UNTIL.getOrDefault(player.getUUID(), 0L);
+        if (now < quickUntil && (quickUntil - now) <= 20L) {
             return;
         }
         QUICK_ARC_CD_UNTIL.put(player.getUUID(), now + 8L);
 
         Vec3 look = player.getLookAngle().normalize();
         Vec3 origin = player.getEyePosition().add(look.scale(0.8));
+        Vec3 aimTarget = resolveValidatedAimTarget(level, player, null, 48.0);
+        Vec3 dartDir = aimTarget.subtract(origin);
+        dartDir = dartDir.lengthSqr() > 1.0E-4 ? dartDir.normalize() : look;
         float dmg = (float) (CyrenePowerScanner.getTierDamage(bow.getTier()) * 0.55);
 
-        // Quick homing crystal feather dart
+        // Quick homing crystal feather dart aimed dead-on screen center!
         StarlightArrowEntity dart = StarlightArrowEntity.create(
-                level, player, origin, look.scale(2.75), dmg, StarlightArrowEntity.MODE_PETAL_HOMING, bow.getTier()
+                level, player, origin, dartDir.scale(2.75), dmg, StarlightArrowEntity.MODE_PETAL_HOMING, bow.getTier()
         );
         level.addFreshEntity(dart);
 
@@ -395,12 +468,7 @@ public final class CyreneCombatEngine {
         ServerLevel level = player.serverLevel();
         long now = level.getGameTime();
         long cdUntil = DOMAIN_CD_UNTIL.getOrDefault(player.getUUID(), 0L);
-        if (now < cdUntil) {
-            long sec = Math.max(1L, (cdUntil - now + 19L) / 20L);
-            player.displayClientMessage(
-                    Component.translatable("cyrene_bow.hud.domain_cd", sec).withStyle(ChatFormatting.LIGHT_PURPLE),
-                    true
-            );
+        if (now < cdUntil && (cdUntil - now) <= 240L) {
             return;
         }
 
@@ -408,10 +476,6 @@ public final class CyreneCombatEngine {
         spawnOrRefreshDomain(level, player, tier, isInRippleState(player));
         addRecollection(player, 3);
 
-        player.displayClientMessage(
-                Component.translatable("cyrene_bow.hud.domain_cast").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD),
-                true
-        );
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 0.95F, 1.45F);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
@@ -438,7 +502,7 @@ public final class CyreneCombatEngine {
     // =========================================================================
     // Ultimate: 《诗的「◦」誓约的「∞」》 Golden Starburst Celestial Arrow + Ripples + Team Refresh!
     // =========================================================================
-    private static void castUltimateOathOfInfinity(ServerLevel level, ServerPlayer player, CyreneBowOriginItem bow) {
+    private static void castUltimateOathOfInfinity(ServerLevel level, ServerPlayer player, CyreneBowOriginItem bow, Vec3 clientLanding) {
         UUID id = player.getUUID();
         // Strict single-active-ultimate rule: cannot cast again until previous 60m ground iridescent field fully dissipates!
         if (isUltimateActive(level, id)) {
@@ -457,14 +521,29 @@ public final class CyreneCombatEngine {
         ULT_ACTIVE_UNTIL_TICK.put(id, lockUntil);
         RIPPLE_UNTIL_TICK.put(id, lockUntil);
 
-        // Fire the iconic Ref Image 3 colossal piercing golden-white starburst celestial arrow!
+        // Fire the iconic colossal piercing golden-white starburst celestial arrow synced 1:1 to exact screen-center landing point!
         Vec3 look = player.getLookAngle().normalize();
         Vec3 spawnPos = player.getEyePosition().add(look.scale(0.85)).add(0.0, -0.05, 0.0);
         float ultDmg = (float) (CyrenePowerScanner.getTierDamage(tier) * (tier >= 3 ? 4.8 : 3.2));
 
+        Vec3 groundPos;
+        if (clientLanding != null
+                && Double.isFinite(clientLanding.x) && Double.isFinite(clientLanding.y) && Double.isFinite(clientLanding.z)
+                && clientLanding.distanceToSqr(player.position()) <= 96.0 * 96.0) {
+            groundPos = CyreneTargetResolver.findGroundBelow(level, clientLanding.add(0.0, 1.5, 0.0), player, 256.0, clientLanding);
+        } else {
+            CyreneTargetResolver.LandingPreview landing = CyreneTargetResolver.resolveUltimateLanding(level, player, 1.0F);
+            groundPos = landing.groundPos();
+        }
+        Vec3 arrowDir = groundPos.add(0.0, 0.85, 0.0).subtract(spawnPos);
+        arrowDir = arrowDir.lengthSqr() > 1.0E-4 ? arrowDir.normalize() : look;
+        double travelDist = Math.max(4.8, spawnPos.distanceTo(groundPos));
+        int detonateTick = Mth.clamp((int) Math.round(travelDist / 4.8), 1, 16);
+
         StarlightArrowEntity ultArrow = StarlightArrowEntity.create(
-                level, player, spawnPos, look.scale(4.8), ultDmg, StarlightArrowEntity.MODE_ULTIMATE, tier
+                level, player, spawnPos, arrowDir.scale(4.8), ultDmg, StarlightArrowEntity.MODE_ULTIMATE, tier
         );
+        ultArrow.setPlannedNovaTarget(groundPos, detonateTick);
         level.addFreshEntity(ultArrow);
         ACTIVE_ULT_ARROW_ID.put(id, ultArrow.getId());
 
@@ -478,19 +557,9 @@ public final class CyreneCombatEngine {
         for (LivingEntity entity : nearby) {
             if (isFriendlyEntity(entity)) {
                 applyFriendlyMaxBuffs(level, entity, true);
-                if (entity instanceof Player ally && ally != player) {
-                    ally.displayClientMessage(
-                            Component.translatable("cyrene_bow.hud.team_activate").withStyle(ChatFormatting.GOLD),
-                            true
-                    );
-                }
             }
         }
 
-        player.displayClientMessage(
-                Component.translatable("cyrene_bow.hud.ultimate_cast").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-                true
-        );
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.END_PORTAL_SPAWN, SoundSource.PLAYERS, 0.75F, 1.45F);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
@@ -745,5 +814,45 @@ public final class CyreneCombatEngine {
         if (heldTier >= 1 && now % 10 == 0) {
             syncHud(sp);
         }
+    }
+
+    private static void clearPlayerState(UUID id) {
+        RECOLLECTION.remove(id);
+        HAS_CAST_FIRST_ULT.remove(id);
+        RIPPLE_UNTIL_TICK.remove(id);
+        DOMAIN_CD_UNTIL.remove(id);
+        QUICK_ARC_CD_UNTIL.remove(id);
+        STREAM_CD_UNTIL.remove(id);
+        STREAM_FIRED_THIS_HOLD.remove(id);
+        ACTIVE_DOMAIN_ID.remove(id);
+        ACTIVE_ULT_NOVA_ID.remove(id);
+        ACTIVE_ULT_ARROW_ID.remove(id);
+        ULT_ACTIVE_UNTIL_TICK.remove(id);
+        ULT_PRIME_UNTIL.remove(id);
+        ULT_CHARGING.remove(id);
+        CLIENT_AIM_TARGETS.remove(id);
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        clearPlayerState(event.getEntity().getUUID());
+    }
+
+    @SubscribeEvent
+    public static void onServerStopping(ServerStoppingEvent event) {
+        RECOLLECTION.clear();
+        HAS_CAST_FIRST_ULT.clear();
+        RIPPLE_UNTIL_TICK.clear();
+        DOMAIN_CD_UNTIL.clear();
+        QUICK_ARC_CD_UNTIL.clear();
+        STREAM_CD_UNTIL.clear();
+        STREAM_FIRED_THIS_HOLD.clear();
+        ACTIVE_DOMAIN_ID.clear();
+        ACTIVE_ULT_NOVA_ID.clear();
+        ACTIVE_ULT_ARROW_ID.clear();
+        ULT_ACTIVE_UNTIL_TICK.clear();
+        ULT_PRIME_UNTIL.clear();
+        ULT_CHARGING.clear();
+        CLIENT_AIM_TARGETS.clear();
     }
 }

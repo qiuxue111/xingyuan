@@ -21,7 +21,12 @@ public final class ModNetworking {
                 LeftClickPrimePayload.STREAM_CODEC,
                 (payload, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer serverPlayer) {
-                        ModaoCombatEngine.primeTier3Combo(serverPlayer);
+                        switch (payload.action()) {
+                            case LeftClickPrimePayload.ACTION_START -> ModaoCombatEngine.startUltimateKeyCharge(serverPlayer);
+                            case LeftClickPrimePayload.ACTION_RELEASE -> ModaoCombatEngine.releaseUltimateKeyCharge(serverPlayer);
+                            case LeftClickPrimePayload.ACTION_CANCEL -> ModaoCombatEngine.cancelUltimateKeyCharge(serverPlayer);
+                            default -> {}
+                        }
                     }
                 })
         );

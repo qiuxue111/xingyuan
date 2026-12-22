@@ -1,6 +1,11 @@
 package com.castoricescythe.client.renderer;
 
+import com.castoricescythe.client.CastoriceClientControls;
+import com.castoricescythe.core.CastoriceCombatEngine;
+import com.castoricescythe.core.ClientNewbudHudState;
+import com.castoricescythe.entity.PolluxDragonEntity;
 import com.castoricescythe.item.CastoricePolluxScytheItem;
+import com.castoricescythe.item.CastoriceThanatosScytheItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -9,7 +14,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
@@ -33,6 +40,9 @@ public final class CastoriceChargeVfxRenderer {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
             return;
         }
+        if (!com.castoricescythe.client.CastoriceVfxSettings.chargeAura()) {
+            return;
+        }
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) {
             return;
@@ -44,18 +54,251 @@ public final class CastoriceChargeVfxRenderer {
         boolean firstPerson = mc.options.getCameraType().isFirstPerson();
 
         for (Player player : mc.level.players()) {
-            if (!player.isAlive() || !player.isUsingItem()) {
+            if (!player.isAlive()) {
                 continue;
             }
-            if (!(player.getUseItem().getItem() instanceof CastoricePolluxScytheItem)) {
+            boolean localUlt = (player == mc.player)
+                    && player.getMainHandItem().getItem() instanceof CastoriceThanatosScytheItem
+                    && com.castoricescythe.client.CastoriceClientUltState.isUltCharging();
+            boolean rmbCharge = player.isUsingItem()
+                    && player.getUseItem().getItem() instanceof CastoricePolluxScytheItem;
+            if (!localUlt && !rmbCharge) {
                 continue;
             }
-            float ticks = player.getTicksUsingItem() + partialTicks;
+            float ticks = localUlt
+                    ? com.castoricescythe.client.CastoriceClientUltState.getChargeTicks(partialTicks)
+                    : (player.getTicksUsingItem() + partialTicks);
             if (ticks < 1.0F) {
                 continue;
             }
             boolean localFp = firstPerson && player == mc.player;
             renderPlayerChargeHalo(poseStack, buffer, camPos, player, ticks, partialTicks, localFp);
+            if (localUlt) {
+                renderLocalLandingSigil(poseStack, buffer, camPos, mc, mc.player, ticks, partialTicks);
+            }
+        }
+    }
+
+    /**
+     * Renders Castorice's live 3D Nether Realm / Spectral Dragon Pollux / Void-Cleft landing sigil & sky beacon
+     * matched 1:1 to `CastoriceCombatEngine.castChargedAbility(...)`:
+     * - Tier 3 (Thanatos) summoning Nether Realm: 96m range 6-petal Death-Flower sigil + 36m Nether abyss pillar
+     * - Tier 3 (Thanatos) with active hovering Pollux dragon: Early Dive Detonation warning sigil under Pollux + front Void-Cleft reticle
+     * - Tier 2 (Pollux): Void-Cleft Dragon-Eye impact reticle & ground projection
+     */
+    private static void renderLocalLandingSigil(
+            PoseStack poseStack,
+            MultiBufferSource.BufferSource buffer,
+            Vec3 camPos,
+            Minecraft mc,
+            LocalPlayer player,
+            float ticks,
+            float partialTicks
+    ) {
+        boolean isTier3 = com.castoricescythe.client.CastoriceClientUltState.isUltCharging()
+                || player.getUseItem().getItem() instanceof CastoriceThanatosScytheItem;
+        float ramp = Mth.clamp(ticks / CHARGE_READY, 0.0F, 1.0F);
+        float smooth = ramp * ramp * (3.0F - 2.0F * ramp);
+        boolean ready = ticks >= CHARGE_READY;
+        boolean inJust = ticks >= JUST_START && ticks <= JUST_END;
+        float pulse = inJust ? (0.86F + 0.14F * Mth.sin((ticks - JUST_START) * 1.25F)) : 1.0F;
+        float alpha = Mth.clamp(ticks / 2.8F, 0.0F, 1.0F) * (inJust ? 0.96F : (ready ? 0.88F : 0.70F));
+
+        LivingEntity locked = CastoriceClientControls.getLockedEntity(mc, player);
+
+        if (!isTier3) {
+            // Tier 2: Void-Cleft Dragon-Eye Tear landing reticle (10.2m / 22m lock-on)
+            Vec3 cleftCenter = CastoriceCombatEngine.resolveVoidCleftCenter(mc.level, player, locked);
+            Vec3 groundPos = CastoriceCombatEngine.findGroundBelow(mc.level, cleftCenter, player, 24.0);
+            renderVoidCleftPreview(poseStack, buffer, camPos, cleftCenter, groundPos, ticks, smooth, ready, inJust, alpha);
+            return;
+        }
+
+        // Tier 3: Check whether the player already has an active hovering Pollux dragon (Early Dive Detonation mode!)
+        PolluxDragonEntity hoveringDragon = findActiveHoveringDragon(mc, player);
+        if (hoveringDragon != null) {
+            Vec3 dragonPos = hoveringDragon.getPosition(partialTicks);
+            Vec3 diveGround = CastoriceCombatEngine.findGroundBelow(mc.level, dragonPos, player, 256.0);
+            renderNetherDomainBeacon(poseStack, buffer, camPos, player, partialTicks, dragonPos, diveGround,
+                    ticks, smooth, ready, inJust, pulse, alpha, true);
+            return;
+        }
+
+        // Tier 3 Primary Ultimate: Summon 48~64m Nether Realm & Spectral Dragon Pollux strictly anchored to ground!
+        Vec3 epicenter = CastoriceCombatEngine.resolveTargetPos(mc.level, player, locked, 96.0);
+        Vec3 groundPos = CastoriceCombatEngine.findGroundBelow(mc.level, epicenter, player, 256.0);
+        renderNetherDomainBeacon(poseStack, buffer, camPos, player, partialTicks, epicenter, groundPos,
+                ticks, smooth, ready, inJust, pulse, alpha, false);
+    }
+
+    private static PolluxDragonEntity findActiveHoveringDragon(Minecraft mc, LocalPlayer player) {
+        if (ClientNewbudHudState.getDomainRemaining() <= 0 || mc.level == null) {
+            return null;
+        }
+        AABB box = player.getBoundingBox().inflate(160.0);
+        PolluxDragonEntity best = null;
+        double bestDist = Double.MAX_VALUE;
+        for (PolluxDragonEntity d : mc.level.getEntitiesOfClass(PolluxDragonEntity.class, box,
+                ent -> ent.isAlive() && ent.isUltimate() && !ent.isDiving())) {
+            double d2 = d.distanceToSqr(player);
+            if (d2 < bestDist) {
+                bestDist = d2;
+                best = d;
+            }
+        }
+        return best;
+    }
+
+    private static void renderNetherDomainBeacon(
+            PoseStack poseStack,
+            MultiBufferSource.BufferSource buffer,
+            Vec3 camPos,
+            LocalPlayer player,
+            float partialTicks,
+            Vec3 epicenter,
+            Vec3 groundPos,
+            float ticks,
+            float smooth,
+            boolean ready,
+            boolean inJust,
+            float pulse,
+            float alpha,
+            boolean isDiveMode
+    ) {
+        double dist = player.getEyePosition(partialTicks).distanceTo(groundPos);
+        float distScale = 1.0F + Mth.clamp(((float) dist - 16.0F) / 52.0F, 0.0F, 1.40F);
+
+        int mainR = isDiveMode ? 255 : (inJust ? 255 : (ready ? 236 : 196));
+        int mainG = isDiveMode ? 86  : (inJust ? 186 : (ready ? 104 : 84));
+        int mainB = isDiveMode ? 228 : 255;
+
+        int accR = inJust ? 72  : 196;
+        int accG = inJust ? 236 : 78;
+        int accB = 255;
+
+        double gx = groundPos.x - camPos.x;
+        double gy = groundPos.y + 0.08 - camPos.y;
+        double gz = groundPos.z - camPos.z;
+
+        float innerR = Mth.lerp(smooth, 3.6F, 2.45F) * pulse * distScale;
+        float outerR = Mth.lerp(smooth, 6.8F, 5.9F) * distScale;
+
+        // Pass 1: Dark obsidian-amethyst abyssal ground seal
+        VertexConsumer dark = buffer.getBuffer(CastoriceRenderTypes.AMETHYST_GLASS);
+        poseStack.pushPose();
+        poseStack.translate(gx, gy, gz);
+        drawRingXZ(poseStack.last().pose(), dark, outerR * 0.94F, innerR * 0.35F, 28, 6, 56, Math.round(alpha * 155.0F));
+        poseStack.popPose();
+        buffer.endLastBatch();
+
+        // Pass 2: Glowing neon amethyst-magenta / Just cyan-pink Death-Flower sigil & Nether descent sky pillar!
+        VertexConsumer add = buffer.getBuffer(CastoriceRenderTypes.ADDITIVE_VOID);
+        poseStack.pushPose();
+        poseStack.translate(gx, gy, gz);
+
+        // 1. Inner dragon-eye contracting ring + 6-petal Nether Death-Flower star sigil!
+        poseStack.pushPose();
+        poseStack.mulPose(Axis.YP.rotationDegrees(ticks * (inJust ? 5.8F : 3.4F)));
+        drawRingXZ(poseStack.last().pose(), add, innerR, innerR - 0.28F * distScale, mainR, mainG, mainB, Math.round(alpha * 235.0F));
+        drawNetherFlowerPetalsXZ(poseStack.last().pose(), add, innerR * 0.92F, outerR * 0.96F, 0.24F * distScale, 6,
+                mainR, mainG, mainB, accR, accG, accB, Math.round(alpha * 210.0F));
+        poseStack.popPose();
+
+        // 2. Counter-rotating outer Nether Realm compass ring + 8 outward 48~64m domain boundary chevrons
+        poseStack.pushPose();
+        poseStack.mulPose(Axis.YP.rotationDegrees(-ticks * 2.2F));
+        drawRingXZ(poseStack.last().pose(), add, outerR, outerR - 0.22F * distScale, accR, accG, accB, Math.round(alpha * 195.0F));
+        drawNetherFlowerPetalsXZ(poseStack.last().pose(), add, outerR * 1.03F, outerR * 1.34F, 0.14F * distScale, 8,
+                255, 240, 255, mainR, mainG, mainB, Math.round(alpha * 195.0F));
+        poseStack.popPose();
+
+        // 3. Tall 34m Nether Abyss Descent Pillar + 2 descending Pollux dive rings!
+        float pillarH = (26.0F + 9.0F * smooth) * Math.min(1.5F, distScale);
+        float pillarR = (isDiveMode ? 0.42F : 0.32F) * (inJust ? 1.22F : 1.0F) * distScale;
+        drawNetherPillar(poseStack.last().pose(), add, pillarR, pillarH, mainR, mainG, mainB, Math.round(alpha * 185.0F));
+        drawNetherPillar(poseStack.last().pose(), add, pillarR * 0.40F, pillarH * 0.84F, 255, 238, 255, Math.round(alpha * 225.0F));
+
+        for (int k = 0; k < 2; k++) {
+            float drop = ((ticks * (isDiveMode ? 0.085F : 0.048F)) + k * 0.5F) % 1.0F;
+            float ry = (1.0F - drop) * (pillarH * 0.54F) + 0.22F;
+            float rr = Mth.lerp(drop, innerR * 0.50F, innerR * 1.04F);
+            int ra = Math.round(alpha * Mth.sin(drop * Mth.PI) * 205.0F);
+            if (ra > 6) {
+                poseStack.pushPose();
+                poseStack.translate(0.0F, ry, 0.0F);
+                drawRingXZ(poseStack.last().pose(), add, rr, rr - 0.18F * distScale, accR, accG, accB, ra);
+                poseStack.popPose();
+            }
+        }
+
+        poseStack.popPose();
+        buffer.endLastBatch();
+    }
+
+    private static void renderVoidCleftPreview(
+            PoseStack poseStack,
+            MultiBufferSource.BufferSource buffer,
+            Vec3 camPos,
+            Vec3 cleftCenter,
+            Vec3 groundPos,
+            float ticks,
+            float smooth,
+            boolean ready,
+            boolean inJust,
+            float alpha
+    ) {
+        int mainR = inJust ? 255 : (ready ? 236 : 196);
+        int mainG = inJust ? 186 : 96;
+        int mainB = 255;
+
+        VertexConsumer add = buffer.getBuffer(CastoriceRenderTypes.ADDITIVE_VOID);
+        poseStack.pushPose();
+        poseStack.translate(groundPos.x - camPos.x, groundPos.y + 0.08 - camPos.y, groundPos.z - camPos.z);
+
+        float rad = Mth.lerp(smooth, 2.55F, 1.80F);
+        poseStack.pushPose();
+        poseStack.mulPose(Axis.YP.rotationDegrees(ticks * 4.2F));
+        drawRingXZ(poseStack.last().pose(), add, rad, rad - 0.20F, mainR, mainG, mainB, Math.round(alpha * 210.0F));
+        drawNetherFlowerPetalsXZ(poseStack.last().pose(), add, rad * 1.02F, rad * 1.42F, 0.12F, 4,
+                255, 240, 255, mainR, mainG, mainB, Math.round(alpha * 195.0F));
+        poseStack.popPose();
+
+        float tetherH = Math.max(4.5F, (float) (cleftCenter.y - groundPos.y) + 2.2F);
+        drawNetherPillar(poseStack.last().pose(), add, 0.14F, tetherH, mainR, mainG, mainB, Math.round(alpha * 155.0F));
+
+        poseStack.popPose();
+        buffer.endLastBatch();
+    }
+
+    private static void drawNetherFlowerPetalsXZ(
+            Matrix4f m, VertexConsumer vc, float r0, float r1, float halfW, int petals,
+            int rCore, int gCore, int bCore, int rTip, int gTip, int bTip, int a
+    ) {
+        float rMid = Mth.lerp(0.42F, r0, r1);
+        for (int i = 0; i < petals; i++) {
+            float ang = (float) (Math.PI * 2.0 * i / petals);
+            float dx = Mth.cos(ang), dz = Mth.sin(ang);
+            float px = -dz * halfW, pz = dx * halfW;
+
+            vc.addVertex(m, dx * r0, 0.015F, dz * r0).setColor(rCore, gCore, bCore, a);
+            vc.addVertex(m, dx * rMid + px, 0.015F, dz * rMid + pz).setColor(rTip, gTip, bTip, a);
+            vc.addVertex(m, dx * r1, 0.015F, dz * r1).setColor(rTip, gTip, bTip, 0);
+            vc.addVertex(m, dx * rMid - px, 0.015F, dz * rMid - pz).setColor(rTip, gTip, bTip, a);
+        }
+    }
+
+    private static void drawNetherPillar(Matrix4f m, VertexConsumer vc, float radius, float height, int r, int g, int b, int a) {
+        int sides = 10;
+        for (int i = 0; i < sides; i++) {
+            float a0 = (float) (Math.PI * 2.0 * i / sides);
+            float a1 = (float) (Math.PI * 2.0 * (i + 1) / sides);
+            float x0 = Mth.cos(a0) * radius, z0 = Mth.sin(a0) * radius;
+            float x1 = Mth.cos(a1) * radius, z1 = Mth.sin(a1) * radius;
+
+            vc.addVertex(m, x0, 0.0F, z0).setColor(r, g, b, a);
+            vc.addVertex(m, x0 * 0.45F, height, z0 * 0.45F).setColor(r, g, b, 0);
+            vc.addVertex(m, x1 * 0.45F, height, z1 * 0.45F).setColor(r, g, b, 0);
+            vc.addVertex(m, x1, 0.0F, z1).setColor(r, g, b, a);
         }
     }
 
@@ -136,15 +379,25 @@ public final class CastoriceChargeVfxRenderer {
     }
 
     public static void renderFirstPersonChargeOverlay(RenderGuiEvent.Post event) {
+        if (!com.castoricescythe.client.CastoriceVfxSettings.chargeAura()) {
+            return;
+        }
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.options.hideGui || !player.isUsingItem()) {
+        if (player == null || mc.options.hideGui) {
             return;
         }
-        if (!(player.getUseItem().getItem() instanceof CastoricePolluxScytheItem)) {
+        boolean localUlt = player.getMainHandItem().getItem() instanceof CastoriceThanatosScytheItem
+                && com.castoricescythe.client.CastoriceClientUltState.isUltCharging();
+        boolean rmbCharge = player.isUsingItem()
+                && player.getUseItem().getItem() instanceof CastoricePolluxScytheItem;
+        if (!localUlt && !rmbCharge) {
             return;
         }
-        float ticks = player.getTicksUsingItem() + event.getPartialTick().getGameTimeDeltaPartialTick(true);
+        float partial = event.getPartialTick().getGameTimeDeltaPartialTick(true);
+        float ticks = localUlt
+                ? com.castoricescythe.client.CastoriceClientUltState.getChargeTicks(partial)
+                : (player.getTicksUsingItem() + partial);
         float ramp = Mth.clamp(ticks / CHARGE_READY, 0.0F, 1.0F);
         boolean inJust = ticks >= JUST_START && ticks <= JUST_END;
         if (ramp <= 0.05F) {

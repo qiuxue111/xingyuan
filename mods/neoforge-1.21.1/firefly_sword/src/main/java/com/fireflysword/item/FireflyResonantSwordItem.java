@@ -83,34 +83,18 @@ public class FireflyResonantSwordItem extends FireflySwordItem {
 			}
 		}
 
-		// Standard SA charge ready cue
+		// Standard SA charge ready cue (clean audio cue, zero subtitle clutter!)
 		if (elapsed == SA_CHARGE_TICKS) {
-			player.displayClientMessage(
-					Component.translatable("firefly_sword.hud.sa_charged").withStyle(ChatFormatting.AQUA),
-					true
-			);
 			serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
 					SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.60F, 1.30F);
 		}
 
-		// Golden Just-Frame window cue (reminiscent of SlashBlade's Just-Judgement glint!)
+		// Golden Just-Frame window cue
 		if (elapsed == JUST_WINDOW_START) {
-			player.displayClientMessage(
-					Component.translatable("firefly_sword.hud.sa_just_ready").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-					true
-			);
 			serverLevel.sendParticles(ParticleTypes.FLASH, player.getX(), player.getY() + 1.2, player.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
 			serverLevel.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.1, player.getZ(), 10, 0.55, 0.45, 0.55, 0.06);
 			serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
 					SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.95F, 1.85F);
-		}
-
-		// Just window ended -> back to regular SA ready
-		if (elapsed == JUST_WINDOW_END + 1) {
-			player.displayClientMessage(
-					Component.translatable("firefly_sword.hud.sa_charged").withStyle(ChatFormatting.AQUA),
-					true
-			);
 		}
 	}
 

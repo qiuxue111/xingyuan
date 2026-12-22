@@ -16,6 +16,7 @@ import com.castoricescythe.core.ClientNewbudHudState;
 import com.castoricescythe.item.CastoricePolluxScytheItem;
 import com.castoricescythe.item.CastoriceScytheItem;
 import com.castoricescythe.item.CastoriceThanatosScytheItem;
+import com.castoricescythe.network.CastoriceUltPrimePayload;
 import com.castoricescythe.registry.ModEntities;
 import com.castoricescythe.registry.ModItems;
 import com.castoricescythe.util.CastoriceTextGradient;
@@ -29,6 +30,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterNamedRenderTypesEvent;
@@ -78,6 +80,7 @@ public final class CastoriceScytheClient {
     @SubscribeEvent
     public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(CastoriceClientControls.KEY_BUTTERFLY_STEP);
+        event.register(CastoriceClientControls.KEY_ULTIMATE);
     }
 
     @SubscribeEvent
@@ -92,12 +95,14 @@ public final class CastoriceScytheClient {
 
     @SubscribeEvent
     public static void onClientLogin(ClientPlayerNetworkEvent.LoggingIn event) {
+        CastoriceClientUltState.reset();
         ClientNewbudHudState.reset();
         CastoricePowerScanner.rescan();
     }
 
     @SubscribeEvent
     public static void onClientLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        CastoriceClientUltState.reset();
         ClientNewbudHudState.reset();
     }
 

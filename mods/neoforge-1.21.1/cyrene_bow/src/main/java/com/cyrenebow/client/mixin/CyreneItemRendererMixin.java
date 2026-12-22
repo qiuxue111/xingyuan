@@ -25,15 +25,18 @@ import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.List;
 
 /**
  * Hooks ItemRenderer for Cyrene's Bow across 1st-person, 3rd-person Vanilla, 3rd-person YSM 2.6.5, ground & frames:
- * 1) Pass-1 solid opaque base (HAND_CUTOUT / ENTITIES_CUTOUT, zero grass/sky bleed-through!) at FULL_BRIGHT.
- * 2) Pass-2 Iris HDR additive bloom overlay (gbuffers_spidereyes + SRC_ALPHA, ONE + POLYGON_OFFSET_LAYERING)
+ * 1) 3rd-person-only smooth charge enlargement around hand grip (1st-person stays clean and unobstructed!).
+ * 2) Pass-1 solid opaque base (HAND_CUTOUT / ENTITIES_CUTOUT, zero grass/sky bleed-through!) at FULL_BRIGHT.
+ * 3) Pass-2 Iris HDR additive bloom overlay (gbuffers_spidereyes + SRC_ALPHA, ONE + POLYGON_OFFSET_LAYERING)
  *    when an Iris shaderpack is active, delivering true luminous glow + Complementary bloom halo day & night!
- * 3) Live animated bowstring pull & nocked crystal/golden arrow in [0..1] OBJ space.
+ * 4) Live animated bowstring pull & nocked crystal/golden arrow in [0..1] OBJ space.
  */
 @Mixin(ItemRenderer.class)
 public abstract class CyreneItemRendererMixin {
@@ -45,6 +48,9 @@ public abstract class CyreneItemRendererMixin {
 
     @Unique
     private static final ThreadLocal<List<LivingEntity>> CYRENE_ENTITY_STACK = ThreadLocal.withInitial(ArrayList::new);
+
+    @Unique
+    private static final ThreadLocal<Deque<Boolean>> CYRENE_SCALE_PUSH_STACK = ThreadLocal.withInitial(ArrayDeque::new);
 
     @Unique
     private static final ThreadLocal<SoftEmissiveVertexConsumer> CYRENE_SOFT_EMISSIVE_VC =
@@ -67,6 +73,21 @@ public abstract class CyreneItemRendererMixin {
             CallbackInfo ci
     ) {
         CYRENE_ENTITY_STACK.get().add(entity);
+        boolean pushedScale = false;
+        if (entity != null
+                && stack != null
+                && !stack.isEmpty()
+                && stack.getItem() instanceof CyreneBowOriginItem bow
+                && (displayContext == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
+                    || displayContext == ItemDisplayContext.THIRD_PERSON_LEFT_HAND)) {
+            float chargeScale = CyreneBowDrawRenderer.sampleThirdPersonChargeScale(entity, stack, bow);
+            if (chargeScale > 1.001F) {
+                poseStack.pushPose();
+                poseStack.scale(chargeScale, chargeScale, chargeScale);
+                pushedScale = true;
+            }
+        }
+        CYRENE_SCALE_PUSH_STACK.get().push(pushedScale);
     }
 
     @Inject(
@@ -78,6 +99,10 @@ public abstract class CyreneItemRendererMixin {
             PoseStack poseStack, MultiBufferSource buffer, Level level, int combinedLight, int combinedOverlay, int seed,
             CallbackInfo ci
     ) {
+        Deque<Boolean> scaleStack = CYRENE_SCALE_PUSH_STACK.get();
+        if (!scaleStack.isEmpty() && Boolean.TRUE.equals(scaleStack.pop())) {
+            poseStack.popPose();
+        }
         List<LivingEntity> list = CYRENE_ENTITY_STACK.get();
         if (!list.isEmpty()) {
             list.remove(list.size() - 1);
