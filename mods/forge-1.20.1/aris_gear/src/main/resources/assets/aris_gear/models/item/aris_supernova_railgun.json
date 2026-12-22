@@ -1,0 +1,12 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "aris_gear:item/aris_supernova_railgun_3d"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "aris_gear:item/aris_supernova_railgun_gui_icon"
+    }
+  }
+}

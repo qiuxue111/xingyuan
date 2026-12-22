@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ENE",
+    "SBS",
+    "ENE"
+  ],
+  "key": {
+    "B": {
+      "item": "cyrene_bow:cyrene_bow_elysium"
+    },
+    "E": {
+      "item": "minecraft:end_crystal"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "S": {
+      "item": "minecraft:netherite_ingot"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "cyrene_bow:cyrene_bow_infinity"
+  }
+}

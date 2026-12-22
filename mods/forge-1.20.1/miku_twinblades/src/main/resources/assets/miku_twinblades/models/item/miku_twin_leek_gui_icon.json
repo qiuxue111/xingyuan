@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "miku_twinblades:item/miku_twin_leek_gui_icon"
+  }
+}

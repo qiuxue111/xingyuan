@@ -12,6 +12,7 @@ hs_err_pid*
 !**/gradle/wrapper/gradle-wrapper.jar
 *.zip
 !mods/neoforge-1.21.1/aris_gear/src/main/resources/aris_gear_ysm/aris_chibi.zip
+!mods/forge-1.20.1/aris_gear/src/main/resources/aris_gear_ysm/aris_chibi.zip
 *.7z
 *.rar
 backup_old_jars/
@@ -31,6 +32,9 @@ source/
 work/
 references/
 tools/
+# Runtime data-pack tag path shares the directory name "tools" (must not be swallowed by tools/ above)
+!mods/forge-1.20.1/cyrene_bow/src/main/resources/data/c/tags/items/tools/
+!mods/forge-1.20.1/cyrene_bow/src/main/resources/data/c/tags/items/tools/bow.json
 *.blend
 *.blend1
 *.pmx

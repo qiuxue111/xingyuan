@@ -1,0 +1,90 @@
+package com.arisgear.registry;
+
+import com.arisgear.ArisGearMod;
+import com.arisgear.item.ArisArmorItem;
+import com.arisgear.item.ArisRailgunItem;
+import com.arisgear.item.ArisSupernovaRailgunItem;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
+
+public final class ModItems {
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, ArisGearMod.MOD_ID);
+
+    public static final RegistryObject<ArisArmorItem> ARIS_HELMET = ITEMS.register(
+            "aris_helmet",
+            () -> new ArisArmorItem(
+                    ModArmorMaterials.ARIS_ALLOY,
+                    ArmorItem.Type.HELMET,
+                    new Item.Properties().durability(11 * 42).rarity(Rarity.EPIC).fireResistant(),
+                    0
+            )
+    );
+
+    public static final RegistryObject<ArisArmorItem> ARIS_CHESTPLATE = ITEMS.register(
+            "aris_chestplate",
+            () -> new ArisArmorItem(
+                    ModArmorMaterials.ARIS_ALLOY,
+                    ArmorItem.Type.CHESTPLATE,
+                    new Item.Properties().durability(16 * 42).rarity(Rarity.EPIC).fireResistant(),
+                    30
+            )
+    );
+
+    public static final RegistryObject<ArisArmorItem> ARIS_LEGGINGS = ITEMS.register(
+            "aris_leggings",
+            () -> new ArisArmorItem(
+                    ModArmorMaterials.ARIS_ALLOY,
+                    ArmorItem.Type.LEGGINGS,
+                    new Item.Properties().durability(15 * 42).rarity(Rarity.EPIC).fireResistant(),
+                    10
+            )
+    );
+
+    public static final RegistryObject<ArisArmorItem> ARIS_BOOTS = ITEMS.register(
+            "aris_boots",
+            () -> new ArisArmorItem(
+                    ModArmorMaterials.ARIS_ALLOY,
+                    ArmorItem.Type.BOOTS,
+                    new Item.Properties().durability(13 * 42).rarity(Rarity.EPIC).fireResistant(),
+                    5
+            )
+    );
+
+    public static final RegistryObject<ArisRailgunItem> ARIS_RAILGUN = ITEMS.register(
+            "aris_railgun",
+            () -> new ArisRailgunItem(
+                    new Item.Properties().stacksTo(1).durability(2400).rarity(Rarity.EPIC).fireResistant()
+            )
+    );
+
+    public static final RegistryObject<ArisSupernovaRailgunItem> ARIS_SUPERNOVA_RAILGUN = ITEMS.register(
+            "aris_supernova_railgun",
+            () -> new ArisSupernovaRailgunItem(
+                    1,
+                    new Item.Properties().stacksTo(1).durability(2400).rarity(Rarity.EPIC).fireResistant()
+            )
+    );
+
+    public static final RegistryObject<ArisSupernovaRailgunItem> ARIS_SUPERNOVA_RAILGUN_T2 = ITEMS.register(
+            "aris_supernova_railgun_t2",
+            () -> new ArisSupernovaRailgunItem(
+                    2,
+                    new Item.Properties().stacksTo(1).durability(3200).rarity(Rarity.EPIC).fireResistant()
+            )
+    );
+
+    public static final RegistryObject<ArisSupernovaRailgunItem> ARIS_SUPERNOVA_RAILGUN_T3 = ITEMS.register(
+            "aris_supernova_railgun_t3",
+            () -> new ArisSupernovaRailgunItem(
+                    3,
+                    new Item.Properties().stacksTo(1).durability(4800).rarity(Rarity.EPIC).fireResistant()
+            )
+    );
+
+    private ModItems() {
+    }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "miku_twinblades:item/miku_twin_tangdao_gui_icon"
+  }
+}

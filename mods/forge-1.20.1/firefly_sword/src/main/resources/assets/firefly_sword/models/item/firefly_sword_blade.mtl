@@ -1,0 +1,15 @@
+# Firefly Sword 1.21.1 NeoForge MTL (firefly_sword_blade)
+
+newmtl blade_mat
+Ka 1.0000 1.0000 1.0000
+Kd 1.0000 1.0000 1.0000
+Ks 0.0000 0.0000 0.0000
+d 1.0000
+map_Kd #1
+
+newmtl glow_mat
+Ka 1.0000 1.0000 1.0000
+Kd 1.0000 1.0000 1.0000
+Ks 0.0000 0.0000 0.0000
+d 1.0000
+map_Kd #2

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ENE",
+    "JMJ",
+    "ABA"
+  ],
+  "key": {
+    "M": {
+      "item": "miku_twinblades:miku_twin_tangdao_stage2"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "J": {
+      "item": "minecraft:jukebox"
+    },
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "B": {
+      "item": "minecraft:beacon"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "miku_twinblades:miku_twin_tangdao_stage3"
+  }
+}

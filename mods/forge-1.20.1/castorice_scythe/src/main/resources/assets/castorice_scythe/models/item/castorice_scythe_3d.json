@@ -1,0 +1,177 @@
+{
+  "loader": "forge:composite",
+  "gui_light": "front",
+  "textures": {
+    "particle": "castorice_scythe:item/castorice_scythe_body"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        -162,
+        86,
+        6
+      ],
+      "translation": [
+        0.6,
+        0.4,
+        1.4
+      ],
+      "scale": [
+        0.74,
+        0.74,
+        0.74
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        -162,
+        86,
+        6
+      ],
+      "translation": [
+        0.6,
+        0.4,
+        1.4
+      ],
+      "scale": [
+        0.74,
+        0.74,
+        0.74
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        -12,
+        -62,
+        18
+      ],
+      "translation": [
+        -0.8,
+        1.5,
+        -1.6
+      ],
+      "scale": [
+        0.48,
+        0.48,
+        0.48
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -12,
+        -62,
+        18
+      ],
+      "translation": [
+        -0.8,
+        1.5,
+        -1.6
+      ],
+      "scale": [
+        0.48,
+        0.48,
+        0.48
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        -32
+      ],
+      "translation": [
+        0,
+        5.2,
+        0
+      ],
+      "scale": [
+        0.34,
+        0.34,
+        0.34
+      ]
+    },
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        -51
+      ],
+      "translation": [
+        -1.589,
+        -0.6603,
+        0
+      ],
+      "scale": [
+        0.4084,
+        0.4084,
+        0.4084
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        -35
+      ],
+      "translation": [
+        0,
+        12,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        -51
+      ],
+      "translation": [
+        1.589,
+        -0.6603,
+        0
+      ],
+      "scale": [
+        0.4084,
+        0.4084,
+        0.4084
+      ]
+    }
+  },
+  "children": {
+    "body": {
+      "loader": "forge:obj",
+      "model": "castorice_scythe:models/item/castorice_scythe_body.obj",
+      "render_type": "castorice_scythe:item_emissive_body",
+      "automatic_culling": false,
+      "shade_quads": false,
+      "flip_v": false,
+      "emissive_ambient": true,
+      "textures": {
+        "0": "castorice_scythe:item/castorice_scythe_body",
+        "particle": "castorice_scythe:item/castorice_scythe_body"
+      }
+    },
+    "blade": {
+      "loader": "forge:obj",
+      "model": "castorice_scythe:models/item/castorice_scythe_blade.obj",
+      "render_type": "castorice_scythe:item_emissive_blade",
+      "automatic_culling": false,
+      "shade_quads": false,
+      "flip_v": false,
+      "emissive_ambient": true,
+      "textures": {
+        "1": "castorice_scythe:item/castorice_scythe_blade",
+        "particle": "castorice_scythe:item/castorice_scythe_blade"
+      }
+    }
+  },
+  "item_render_order": [
+    "body",
+    "blade"
+  ]
+}

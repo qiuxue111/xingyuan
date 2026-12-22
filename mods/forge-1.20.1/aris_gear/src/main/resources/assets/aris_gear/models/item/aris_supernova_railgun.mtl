@@ -1,0 +1,14 @@
+# Aris Original - Sword of Light: Supernova (Hand-Carried Edition)
+newmtl aris_supernova_body
+Ka 0 0 0
+Kd 1 1 1
+Ks 0 0 0
+d 1
+map_Kd #0
+
+newmtl aris_supernova_emissive
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1
+map_Kd #0

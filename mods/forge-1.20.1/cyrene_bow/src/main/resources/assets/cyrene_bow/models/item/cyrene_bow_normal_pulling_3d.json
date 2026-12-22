@@ -1,0 +1,191 @@
+{
+  "loader": "forge:composite",
+  "gui_light": "front",
+  "textures": {
+    "particle": "cyrene_bow:item/cyrene_bow_normal_body"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        5.08,
+        -0.87,
+        9.96
+      ],
+      "translation": [
+        -0.89,
+        -2.42,
+        1.32
+      ],
+      "scale": [
+        0.585,
+        0.585,
+        0.585
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        5.08,
+        -0.87,
+        9.96
+      ],
+      "translation": [
+        -0.89,
+        -2.42,
+        1.32
+      ],
+      "scale": [
+        0.585,
+        0.585,
+        0.585
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        20.0,
+        0.0,
+        0.0
+      ],
+      "translation": [
+        1.13,
+        3.11,
+        0.19
+      ],
+      "scale": [
+        0.445,
+        0.445,
+        0.445
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        20.0,
+        0.0,
+        0.0
+      ],
+      "translation": [
+        1.13,
+        3.11,
+        0.19
+      ],
+      "scale": [
+        0.445,
+        0.445,
+        0.445
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "translation": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "scale": [
+        0.42,
+        0.42,
+        0.42
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        90,
+        -35
+      ],
+      "translation": [
+        0.0,
+        12.0,
+        0.0
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        -35
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    },
+    "gui": {
+      "rotation": [
+        0,
+        90,
+        -38
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.48,
+        0.48,
+        0.48
+      ]
+    }
+  },
+  "children": {
+    "body": {
+      "loader": "forge:obj",
+      "model": "cyrene_bow:models/item/cyrene_bow_body.obj",
+      "render_type": "cyrene_bow:item_soft_emissive_wings",
+      "automatic_culling": false,
+      "shade_quads": false,
+      "flip_v": false,
+      "emissive_ambient": true,
+      "textures": {
+        "0": "cyrene_bow:item/cyrene_bow_normal_body",
+        "particle": "cyrene_bow:item/cyrene_bow_normal_body"
+      }
+    },
+    "wings": {
+      "loader": "forge:obj",
+      "model": "cyrene_bow:models/item/cyrene_bow_wings.obj",
+      "render_type": "cyrene_bow:item_soft_emissive_wings",
+      "automatic_culling": false,
+      "shade_quads": false,
+      "flip_v": false,
+      "emissive_ambient": true,
+      "textures": {
+        "1": "cyrene_bow:item/cyrene_bow_normal_wings",
+        "particle": "cyrene_bow:item/cyrene_bow_normal_wings"
+      }
+    },
+    "prism": {
+      "loader": "forge:obj",
+      "model": "cyrene_bow:models/item/cyrene_bow_prism.obj",
+      "render_type": "cyrene_bow:item_emissive_wings",
+      "automatic_culling": false,
+      "shade_quads": false,
+      "flip_v": false,
+      "emissive_ambient": true,
+      "textures": {
+        "3": "cyrene_bow:item/cyrene_bow_normal_prism",
+        "particle": "cyrene_bow:item/cyrene_bow_normal_prism"
+      }
+    }
+  },
+  "item_render_order": [
+    "body",
+    "wings",
+    "prism"
+  ]
+}

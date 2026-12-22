@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "firefly_sword:firefly_sword",
+    {
+      "id": "firefly_sword:firefly_sword_resonant",
+      "required": false
+    }
+  ]
+}

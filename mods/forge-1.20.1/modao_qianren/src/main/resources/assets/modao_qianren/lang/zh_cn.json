@@ -1,0 +1,22 @@
+{
+  "key.categories.modao_qianren": "星穹千刃武库 / 魔刀千刃",
+  "key.modao_qianren.ultimate": "释放三阶终焉【万刃乱舞】（长按蓄力）",
+  "key.modao_qianren.vfx_settings": "打开武库特效控制中心 UI（或指令 /vfx）",
+  "itemGroup.modao_qianren.arsenal": "星愿",
+  "item.modao_qianren.modao_qianren_tier1": "魔刀千刃-1阶",
+  "item.modao_qianren.modao_qianren_tier2": "魔刀千刃-2阶",
+  "item.modao_qianren.modao_qianren_tier3": "魔刀千刃-3阶",
+  "entity.modao_qianren.thousand_blades": "魔刀千刃 · 碎片风暴",
+  "modao_qianren.tooltip.tagline": "「只攻不防，天下无双」",
+  "modao_qianren.tooltip.controls": "左键：唐刀三连斩",
+  "modao_qianren.tooltip.tier1.skill": "右键：裂刃三段斩",
+  "modao_qianren.tooltip.tier2.skill": "长按右键：千刃环身索魂 / 千刃爆裂",
+  "modao_qianren.tooltip.tier3.skill": "长按鼠标侧键5蓄力：恶灵终焉 · 万刃乱舞",
+  "modao_qianren.hud.combo_ready": "§d✦ 千刃已引 §f— §5长按鼠标侧键5蓄力释放三阶终焉！",
+  "modao_qianren.hud.ult_phase_cone": "§d✦ 千刃解放 · 圆锥碎裂喷射！",
+  "modao_qianren.hud.ult_phase_orbit": "§5✦ 千刃环身 · 60米全域索敌锁定（%s 目标）",
+  "modao_qianren.hud.ult_phase_storm": "§d✦ 万刃乱舞 · 60米直线穿刺绝杀！",
+  "modao_qianren.hud.ult_phase_reform": "§d✦ 万刃散尽 · 千刃重聚",
+  "modao_qianren.hud.stage1_cooldown": "§d✦ 裂刃挥砍冷却中：%s 秒",
+  "modao_qianren.hud.cooldown": "§c终焉冷却中：%s 秒"
+}

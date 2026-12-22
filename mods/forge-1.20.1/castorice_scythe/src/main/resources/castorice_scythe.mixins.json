@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.castoricescythe.client.mixin",
+  "refmap": "castorice_scythe.refmap.json",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "CastoriceItemInHandRendererMixin",
+    "CastoriceHumanoidModelMixin",
+    "CastoriceItemRendererMixin",
+    "CastoriceLivingEntitySwingMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

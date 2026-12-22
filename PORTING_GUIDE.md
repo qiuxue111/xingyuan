@@ -1,5 +1,7 @@
 # 跨版本与跨加载器移植指南（写给 AI 与开发者）
 
+> **更新（v1.5.0）**：本仓库已完成 **Forge 1.20.1 / Java 17 / Forge 47.4.0** 六合一移植首版，实际源码与逐模组落地说明见 [mods/forge-1.20.1/](mods/forge-1.20.1/README.md)。下文保留为最初移植前的难度评估与通用设计意图参考；真实踩坑与最终方案（无参 `@Mod` 构造、`SimpleChannel`、`JAVA_17`、`@ModifyArgs`→`@Redirect`、Mixin 配置显式 `refmap`、`VertexConsumer` pull 式 API、额外独立模型注册等）见各 Forge 子目录的 `FORGE_PORT_NOTES.md`。
+
 这份文档专门面向**希望使用 AI（或手动）将本仓库模组适配到其他 Minecraft 版本 / 加载器**的开发者。  
 先给出务实预期，再提供逐模块的移植地图，避免把时间浪费在盲目修改编译报错上。
 

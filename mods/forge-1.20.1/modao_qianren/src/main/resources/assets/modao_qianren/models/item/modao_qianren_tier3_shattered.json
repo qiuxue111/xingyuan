@@ -1,0 +1,12 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "modao_qianren:item/modao_qianren_shattered"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "modao_qianren:item/modao_qianren_tier3_gui_icon"
+    }
+  }
+}

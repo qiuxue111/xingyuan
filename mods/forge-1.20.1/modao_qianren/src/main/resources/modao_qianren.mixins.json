@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.modaoqianren.client.mixin",
+  "refmap": "modao_qianren.refmap.json",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "ArsenalItemEntityRendererMixin",
+    "ArsenalOutlineItemRendererMixin",
+    "ModaoItemInHandRendererMixin",
+    "ModaoHumanoidModelMixin",
+    "ModaoItemRendererMixin",
+    "ModaoLivingEntitySwingMixin",
+    "ModaoLocalPlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

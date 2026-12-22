@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.arisgear.client.mixin",
+  "refmap": "aris_gear.refmap.json",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "ArisPlayerFlightMixin"
+  ],
+  "client": [
+    "ArisCameraMixin",
+    "ArisGameRendererAccessor",
+    "ArisHumanoidModelMixin",
+    "ArisItemInHandRendererMixin",
+    "ArisItemRendererMixin",
+    "ArisPlayerRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

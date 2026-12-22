@@ -1,0 +1,191 @@
+{
+  "loader": "forge:composite",
+  "gui_light": "front",
+  "textures": {
+    "particle": "miku_twinblades:item/miku_tangdao_body"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.0,
+        5.2,
+        1.0
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.0,
+        5.2,
+        1.0
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.0,
+        5.888,
+        0.0
+      ],
+      "scale": [
+        0.46,
+        0.46,
+        0.46
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.0,
+        5.888,
+        0.0
+      ],
+      "scale": [
+        0.46,
+        0.46,
+        0.46
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "translation": [
+        0.0,
+        3.4,
+        0.0
+      ],
+      "scale": [
+        0.36,
+        0.36,
+        0.36
+      ]
+    },
+    "gui": {
+      "rotation": [
+        0,
+        90,
+        -45
+      ],
+      "translation": [
+        -1.2,
+        -1.2,
+        0.0
+      ],
+      "scale": [
+        0.44,
+        0.44,
+        0.44
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        90,
+        -45
+      ],
+      "translation": [
+        0.0,
+        11.0,
+        0.0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        -90,
+        45
+      ],
+      "translation": [
+        1.2,
+        -1.2,
+        0.0
+      ],
+      "scale": [
+        0.46,
+        0.46,
+        0.46
+      ]
+    }
+  },
+  "children": {
+    "body": {
+      "loader": "forge:obj",
+      "model": "miku_twinblades:models/item/miku_tangdao_body.obj",
+      "render_type": "minecraft:solid",
+      "automatic_culling": false,
+      "shade_quads": true,
+      "flip_v": false,
+      "emissive_ambient": false,
+      "textures": {
+        "0": "miku_twinblades:item/miku_tangdao_body",
+        "particle": "miku_twinblades:item/miku_tangdao_body"
+      }
+    },
+    "trim_glow": {
+      "loader": "forge:obj",
+      "model": "miku_twinblades:models/item/miku_tangdao_trim_glow.obj",
+      "render_type": "minecraft:translucent",
+      "automatic_culling": false,
+      "shade_quads": false,
+      "flip_v": false,
+      "emissive_ambient": true,
+      "textures": {
+        "1": "miku_twinblades:item/miku_tangdao_trim_glow",
+        "particle": "miku_twinblades:item/miku_tangdao_body"
+      }
+    },
+    "blade": {
+      "loader": "forge:obj",
+      "model": "miku_twinblades:models/item/miku_tangdao_blade.obj",
+      "render_type": "minecraft:translucent",
+      "automatic_culling": false,
+      "shade_quads": false,
+      "flip_v": false,
+      "emissive_ambient": true,
+      "textures": {
+        "2": "miku_twinblades:item/miku_tangdao_blade",
+        "particle": "miku_twinblades:item/miku_tangdao_blade"
+      }
+    }
+  },
+  "item_render_order": [
+    "body",
+    "trim_glow",
+    "blade"
+  ]
+}

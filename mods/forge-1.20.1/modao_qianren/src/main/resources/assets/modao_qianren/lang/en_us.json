@@ -1,0 +1,22 @@
+{
+  "key.categories.modao_qianren": "Starlight Arsenal / Thousand Demon Daggers",
+  "key.modao_qianren.ultimate": "Tier III Ultimate (Hold to Charge)",
+  "key.modao_qianren.vfx_settings": "Open Arsenal VFX Settings UI (or /vfx)",
+  "itemGroup.modao_qianren.arsenal": "星愿",
+  "item.modao_qianren.modao_qianren_tier1": "Thousand Demon Daggers · Tier I",
+  "item.modao_qianren.modao_qianren_tier2": "Thousand Demon Daggers · Tier II",
+  "item.modao_qianren.modao_qianren_tier3": "Thousand Demon Daggers · Tier III",
+  "entity.modao_qianren.thousand_blades": "Thousand Demon Daggers Swarm",
+  "modao_qianren.tooltip.tagline": "\"Only offense, no defense — peerless under heaven.\"",
+  "modao_qianren.tooltip.controls": "LMB: 3-Hit Tang-Dao Combo",
+  "modao_qianren.tooltip.tier1.skill": "RMB: 3-Beat Shatter Slash",
+  "modao_qianren.tooltip.tier2.skill": "Hold RMB: Thousand-Blade Homing Swarm / Radial Burst",
+  "modao_qianren.tooltip.tier3.skill": "LMB → RMB: Demon's Finale · Thousand-Blade Storm",
+  "modao_qianren.hud.combo_ready": "§d✦ Blades Primed §f— §5Right-Click NOW for Tier III Ultimate!",
+  "modao_qianren.hud.ult_phase_cone": "§d✦ Cone Shatter Burst!",
+  "modao_qianren.hud.ult_phase_orbit": "§5✦ Orbiting Guard · Locking targets within 60m (%s locked)",
+  "modao_qianren.hud.ult_phase_storm": "§d✦ Thousand-Blade 60m Storm!",
+  "modao_qianren.hud.ult_phase_reform": "§d✦ Shards Dispersed · Reforming Blade",
+  "modao_qianren.hud.stage1_cooldown": "§d✦ Shatter Slash Cooldown: %ss",
+  "modao_qianren.hud.cooldown": "§cUltimate Cooldown: %ss"
+}
